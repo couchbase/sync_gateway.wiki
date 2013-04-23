@@ -11,6 +11,8 @@ So there are two things we need to do: first, track at what sequence number a do
 
 ## Document
 
+### The Story So Far
+
 The Gateway metadata (`_sync` field) of a document includes a field called `access` whose value is a map from user (or role) names to lists of channels. For example:
 
     {
@@ -28,3 +30,23 @@ This field's _raison d'être_ is to be used as input for the `access` view's map
 
 ...which are then queried when rebuilding a user's set of available channels.
 
+### What To Do
+
+We need to attach a sequence number to every {username, channel} pair. When updating the document's `access` field, compare it against the previous value of the field. Any changed pairs should be given the current sequence number. What we'd have then is like
+
+                "alice": {"ABC": 17, "CBS": 233, "MTV": 96],
+                "bob": {"Cinemax": 208, "CBS": -234},
+
+The extra {bob, CBS} pair indicates (by its negative sequence) that Bob _lost_ access to CBS at sequence 234.
+
+This will then get emitted into the `access` view as
+
+    ["alice", "ABC"] --> 17
+    ["alice", "CBS"] --> 233
+    ["alice", "MTV"] --> 96
+    ["bob", "Cinemax"] --> 208
+    ["bob", "CBS"] --> -234
+
+We can now add a reduce function that returns the minimum value, and query the view with a group level of 2. This will return a list of unique [user, channel] keys, the value of which is the sequence number at which the user got access to the channel.
+
+(The reduce isn't actually as simple as a normal `min()` function. It actually has to treat negative numbers as larger than positive numbers, so that access removals have lower priority.)
