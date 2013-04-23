@@ -47,6 +47,6 @@ This will then get emitted into the `access` view as
     ["bob", "Cinemax"] --> 208
     ["bob", "CBS"] --> -234
 
-We can now add a reduce function that returns the minimum value, and query the view with a group level of 2. This will return a list of unique [user, channel] keys, the value of which is the sequence number at which the user got access to the channel.
+We can now add a reduce function that returns the minimum value, and query the view with a group level of 2. This will return a list of unique [user, channel] keys, the value of each of which is the sequence number at which the user got (or lost) access to the channel.
 
-(The reduce isn't actually as simple as a normal `min()` function. It actually has to treat negative numbers as larger than positive numbers, so that access removals have lower priority.)
+(The reduce isn't actually quite as simple as a normal `min()` function. It actually has to treat negative numbers as larger than positive numbers, so that access removals have lower priority.)
