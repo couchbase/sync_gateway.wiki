@@ -1,1 +1,1 @@
-Welcome to the basecouch wiki!
+Welcome to the Sync Gateway wiki!
