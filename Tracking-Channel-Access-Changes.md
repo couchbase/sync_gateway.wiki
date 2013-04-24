@@ -1,4 +1,4 @@
-The Gateway needs to be able to track when users gain and lose access to channels, primarily when it generates the `_changes` feed:
+**Problem:** The Gateway needs to be able to track when users gain and lose access to channels, primarily when it generates the `_changes` feed:
 
 * When a user is given access to a channel, the feed needs to add all documents in that channel, even those with sequence numbers predating the feed's `since` parameter.
 * When a user loses access to a channel, a continuous or long-poll feed needs to ignore all further changes to documents that belong only to that channel.
