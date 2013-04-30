@@ -1,4 +1,17 @@
 Smart Clients are built to connect to a JSON API for cluster configuration information. Smart Clients speak the memcached protocol for document access. Smart Clients can load balance across a cluster or be session bound. Smart Clients will have two modes they might be in.
 
+Customers want to access their data from a traditional web tier. But they are willing to let the Sync Gateway drive their schema and access control.
+
+Currently the Sync Gateway needs to handle all writes. There is bookkeeping and validation it must do (we could move that to the application server as an SDK. We persist the channels for a document onto the document itself, or a metadata field if you want to think about it that way. We also persist user documents with the list of channels each user can access.
+
+So, this system is what you would sync all your mobile clients through. And it handles the data routing and access control.
+
+But the web tier may be read-only against Couchbase Server, with writes through the Sync Gateway. You can do this today by using a CouchDB client against Sync Gateway, but customers want to use the Couchbase SDK for reads and writes.
+
+I'm thinking we need to make it so existing Couchbase Smart Clients can interface with Sync Gateway in 2 modes: 
+
+1 is they see the documents just like a sync client would, with access control applied and validation on writes.
+
+2 is they can read the raw underlying documents including the metadata we add about channel membership and access grants. I still think writes should go through the Sync Gateway apparatus.
 
 
