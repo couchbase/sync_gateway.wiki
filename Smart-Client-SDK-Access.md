@@ -10,8 +10,6 @@ But the web tier may be read-only against Couchbase Server, with writes through 
 
 I'm thinking we need to make it so existing Couchbase Smart Clients can interface with Sync Gateway in 2 modes: 
 
-1 is they see the documents just like a sync client would, with access control applied and validation on writes.
+In mode 1 they see the documents just like a sync client would, with access control applied and validation on writes. In mode 1 the metadata fields are invisible and you can't access user or other sync gateway bookkeeping documents.
 
-2 is they can read the raw underlying documents including the metadata we add about channel membership and access grants. I still think writes should go through the Sync Gateway apparatus.
-
-
+In mode 2 they can read the raw underlying documents including the metadata we add about channel membership and access grants. I still think writes should go through the Sync Gateway apparatus. For mode 2 we'd need to ignore/strip metadata fields on writes and have Sync Gateway recreate them according to it's bookkeeping.
