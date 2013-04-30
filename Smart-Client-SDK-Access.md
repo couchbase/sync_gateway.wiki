@@ -13,3 +13,17 @@ I'm thinking we need to make it so existing Couchbase Smart Clients can interfac
 In mode 1 they see the documents just like a sync client would, with access control applied and validation on writes. In mode 1 the metadata fields are invisible and you can't access user or other sync gateway bookkeeping documents.
 
 In mode 2 they can read the raw underlying documents including the metadata we add about channel membership and access grants. I still think writes should go through the Sync Gateway apparatus. For mode 2 we'd need to ignore/strip metadata fields on writes and have Sync Gateway recreate them according to it's bookkeeping.
+
+## Implementation hints
+
+Some Couchbase Server frontend behavior is implemented in CBGB here...
+
+- [memcached protocol](https://github.com/couchbaselabs/cbgb/blob/master/server.go#L26)
+- [couchdb protocol](https://github.com/couchbaselabs/cbgb/blob/master/rest_couch.go#L48)
+- [NS protocol](https://github.com/couchbaselabs/cbgb/blob/master/rest_ns.go#L301)
+
+But, cbgb isn't doing a proxy thing (which is what I think what you're looking for).
+
+I did start writing a couchbase proxy/router in 100% golang, but kind of put it on hold to work on cbgb...
+
+  https://github.com/steveyen/grouter
