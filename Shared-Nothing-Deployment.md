@@ -26,7 +26,6 @@ These won't need to make view queries, just key value interactions. However they
 
 Writers also handle validation and data routing. CPU intensive and results in view updates.
 
-They need to agree about sequence numbers.
+They need to agree about sequence numbers. But sequence numbers don't have to be unique. 10 docs in a row can all get the same one, at the cost of some duplication of effort on sync client reconnect. So we could use "slow INCR" with fully persistent writes, without slowing down inserts. It would just make changes feed startkeys "chunkier."
 
 Q. Should writers send event notifications to changes readers or let all that come from the TAP feed of Couchbase Server?
-
