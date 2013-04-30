@@ -1,6 +1,6 @@
 ## Problem
 
-In order to scale Sync Gateway it is necessary to run it across more than one machine. In practical terms, this means we need to be intentional about what kinds of agreement we require between the distributed processes.
+In order to scale Sync Gateway it is necessary to run it across more than one machine. In practical terms, this means we need to be intentional about what kinds of agreement we require between the distributed processes. Needs to work with Couchbase Server 2.0.
 
 ### Readers and Writers
 
