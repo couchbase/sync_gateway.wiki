@@ -1,4 +1,15 @@
 
+[COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
+[TOUCHDB]: https://github.com/couchbaselabs/TouchDB-iOS
+[COUCHDB]: http://couchdb.apache.org
+[COUCHDB_API]: http://wiki.apache.org/couchdb/Complete_HTTP_API_Reference
+[COUCHBASE_SERVER]: http://www.couchbase.com/couchbase-server/overview
+[WALRUS]: https://github.com/couchbaselabs/walrus
+[HTTPIE]: http://httpie.org
+[MAILING_LIST]: https://groups.google.com/forum/?fromgroups#!forum/mobile-couchbase
+[ISSUE_TRACKER]: https://github.com/couchbaselabs/sync_gateway/issues?state=open
+[MAC_STABLE_BUILD]: http://cbfs-ext.hq.couchbase.com/mobile/SyncGateway/SyncGateway-Mac.zip
+
 # Channels: Access Control and Data Routing with the Sync Function
 
 Channels are the intermediaries between documents and users. Every document belongs to a set of channels, and every user has a set of channels s/he is allowed to access. Additionally, a replication from Sync Gateway specifies what channels it wants to replicate; documents not in any of these channels will be ignored (even if the user has access to them.)
@@ -53,18 +64,23 @@ Note that in cases where the user's access to a channel is revoked, this will no
 
 
 
+## Authorization
 
-## Channels Authorization
+The `all_channels` property of a user account determines what channels that user may access. Its value is derived from the union of:
 
-The `all_channels` property of a user account determines what channels that user may access.
+* The user's `admin_channels` property (which is settable via the admin REST API);
+* The channels that user has been given access to by `access()` calls from `sync` functions invoked for current revisions of documents (see "Programmatic Authorization" below);
+* The `all_channels` properties of all roles the user belongs to. (Which are themselves computed according to the above two rules.)
 
-Any GET request to a document not assigned to one or more of the user's available channels will fail with a 403.
+The only documents a user can access are ones whose current revisions are assigned to one or more channels the user has access to:
 
-Accessing a `_changes` feed with any channel names that are not available to the user will fail with a 403.
+* Any GET/PUT/DELETE request to a document not assigned to one or more of the user's available channels will fail with a 403.
+* `_all_docs` is filtered to return only documents that are visible to the user.
+* `_changes` ignores requests (via the `channels` parameter) for channels not visible to the user.
 
-Write protection is done by document validation functions, as in CouchDB: the function can look at the current user and determine whether that user should be able to make the change; if not, it throws an exception with a 403 Forbidden status code.
+Write protection -- access control of document PUTs or DELETEs -- is done by document validation, as in CouchDB, although that job is done by the sync function rather than a separate validation function. (See below.)
 
-There is currently an edge case where after a user is granted access to a new channel, their client will not automatically sync with pre-existing documents in that channel (that they didn't have access to before.) The workaround is for the client to do a one-shot sync from only that new channel, which having no checkpoint will start over from the beginning and fetch all the old documents.
+After a user is granted access to a new channel, the changes feed will incorporate all the existing documents in that channel, even those from earlier sequences than the client's `since` parameter. That way the next client pull will retrieve all those documents the user now has access to.
 
 ### Programmatic Authorization
 
@@ -84,7 +100,9 @@ In this example, a chat room is represented by a document with a "type" property
 
 `access()` can also operate on roles: if a username string begins with `role:` then the remainder of the string is interpreted as a role name. (There's no ambiguity here, since ":" is an illegal character in a user or role name.)
 
-## Validation: Authorizing Document Updates
+Since anonymous requests are authenticated as the user "GUEST", you can make a channel and its documents public by calling `access` with a username of `GUEST`.
+
+### Authorizing Document Updates
 
 As mentioned earlier, sync functions can also authorize document updates. Just like a CouchDB validation function, a sync function can reject the document by throwing an exception:
 

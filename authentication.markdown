@@ -1,4 +1,3 @@
-
 # Authentication & Authorization
 
 Sync Gateway supports user accounts that are allowed to access only a subset of channels (and hence documents).
@@ -7,10 +6,10 @@ Sync Gateway supports user accounts that are allowed to access only a subset of 
 
 Accounts are managed through a parallel REST interface that runs on port 4985 (by default, but this can be customized via the `authaddr` command-line argument). This interface is privileged and for internal use only; instead, we assume you have some other server-side mechanism for users to manage accounts, which will call through to this API.
 
-The URL for a user account is simply "/_database_/user/_name_" where _name_ is the username and _database_ is the configured name of the database. The typical GET, PUT and DELETE methods apply. The contents of the resource are a JSON object with the properties:
+The URL for a user account is simply "/*databasename*/user/*name*" where _name_ is the username and _databasename_ is the configured name of the database. The typical GET, PUT and DELETE methods apply. The contents of the resource are a JSON object with the properties:
 
 * "name": The user name (same as in the URL path). Names must consist of alphanumeric ASCII characters or underscores.
-* "admin_channels": An array of strings -- the channels that the user is granted access to by the administrator. The name "*" means "all channels". An empty array or missing property denies access to all channels.
+* "admin_channels": Describes the channels that the user is granted access to by the administrator. Its format is a dictionary/object whose keys are channel names and values are integers. Each value represents the database sequence number at which the user got access to that channel.
 * "all_channels": Like "admin_channels" but also includes channels the user is given access to by other documents via a sync function. (This is a derived property and changes to it will be ignored.)
 * "roles": An optional array of strings -- the roles (q.v.) the user belongs to.
 * "password": In a PUT or POST request, put the user's password here. It will not be returned by a GET.
@@ -18,13 +17,16 @@ The URL for a user account is simply "/_database_/user/_name_" where _name_ is t
 * "disabled": Normally missing; if set to `true`, disables access for that account.
 * "email": The user's email address. Optional, but Persona login (q.v.) needs it.
 
-You can create a new user either with a PUT to its URL, or by POST to `/$DB/user/`.
+You can create a new user either with a PUT to its URL, or by POST to `/$DB/user/`. (On the admin port, remember.)
 
-There is a special account named `GUEST` that applies to unauthenticated requests. Any request to the public API that does not have an `Authorization` header is treated as the `GUEST` user. The default `admin_channels` property of the guest user is `["*"]`, which gives access to all channels. In other words, it's the equivalent of CouchDB's "admin party". If you want any channels to be read-protected, you'll need to change this first.
+A note on changing a user's `admin_channels` property: If you add channels to the dictionary, set the associated sequence number to 0. When saved it will be changed to the database's current maximum sequence. This ensures that the user's changes feed will correctly send the documents with that channel.
 
-To disable all guest access, set the guest user's `disabled` property:
+### Anonymous/Guest Access
 
-    curl -X PUT localhost:4985/$DB/user/GUEST --data '{"disabled":true, "channels":[]}'
+There is a special user account named `GUEST` that applies to unauthenticated requests. Any request to the public API that does not have an `Authorization` header or a session cookie is treated as coming from the `GUEST` account. This account (and hence, all anonymous access) is disabled by default; to enable it you can clear its `disabled` property. You'll probably also want to give it access to some channels, else anonymous requests won't be able to access any documents:
+
+    curl -X PUT localhost:4985/$DB/user/GUEST --data \
+        '{"disabled":false, "admin_channels":["public"]}'
 
 ## Roles
 
@@ -61,5 +63,3 @@ Clients log in by POSTing to `/dbname/_persona`, with a JSON body containing an 
 An app server can also create a session for a user by POSTing to `/dbname/_session` on the privileged port-4985 REST interface. The request body should be a JSON document with two properties: `name` (the user name) and `ttl` time-to-live measured in seconds. The response will be a JSON document with properties `cookie_name` (the name of the session cookie the client should send), `session_id` (the value of the session cookie) and `expires` (the time the session expires).
 
 This allows the app server to optionally do its own authentication: the client sends credentials to it, and then it uses this API to generate a login session and send the cookie data back to the client, which can then send it in requests to Sync Gateway.
-
-
