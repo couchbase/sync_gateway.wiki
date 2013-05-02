@@ -69,6 +69,8 @@ Note that in cases where the user's access to a channel is revoked, this will no
 
 ## Authorization
 
+If you haven't read the [CouchChat data model tour it's a good intro to this API](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model)
+
 The `all_channels` property of a user account determines what channels that user may access. Its value is derived from the union of:
 
 * The user's `admin_channels` property (which is settable via the admin REST API);
