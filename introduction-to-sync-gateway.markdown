@@ -1,4 +1,3 @@
-
 [COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
 [TOUCHDB]: https://github.com/couchbaselabs/TouchDB-iOS
 [COUCHDB]: http://couchdb.apache.org
@@ -29,6 +28,12 @@ It also provides a mechanism called _channels_ that makes it feasible to share a
 * Only a subset of the CouchDB REST API is supported: this is intentional. The gateway is _not_ a CouchDB replacement, rather a compatible sync endpoint.
 * Explicit garbage collection is required to free up space, via a REST call to `/_vacuum`. This is not yet scheduled automatically, so you'll have to call it yourself.
 * Performance is probably not that great. We'll be optimizing more later.
+
+### Architecture
+
+The Sync Gateway provides an HTTP front-end for Couchbase Server, that syncs with Couchbase Lite.
+
+![Couchbase Mobile Architecture](http://jchris.ic.ht/files/slides/mobile-arch.png)
 
 ### License
 
