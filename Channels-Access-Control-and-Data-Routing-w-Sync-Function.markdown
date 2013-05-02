@@ -65,11 +65,11 @@ This could seem weird ("why am I downloading documents I don't need?") but it en
 
 Note that in cases where the user's access to a channel is revoked, this will not remove documents from the user's device which are part of the revoked channels but have already been synced.
 
-
-
 ## Authorization
 
-If you haven't read the [CouchChat data model tour it's a good intro to this API](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model)
+**NOTE** distributed systems are tricky, and access control and authorization become interesting when clients are occasionally connected. Sync Gateway can only control the data it shares with client, not what clients do with it once they have it.
+
+If you haven't read the [CouchChat data model tour it's a good intro to this API](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model).
 
 The `all_channels` property of a user account determines what channels that user may access. Its value is derived from the union of:
 
