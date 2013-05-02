@@ -1,4 +1,3 @@
-
 [COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
 [TOUCHDB]: https://github.com/couchbaselabs/TouchDB-iOS
 [COUCHDB]: http://couchdb.apache.org
@@ -9,6 +8,8 @@
 [MAILING_LIST]: https://groups.google.com/forum/?fromgroups#!forum/mobile-couchbase
 [ISSUE_TRACKER]: https://github.com/couchbaselabs/sync_gateway/issues?state=open
 [MAC_STABLE_BUILD]: http://cbfs-ext.hq.couchbase.com/mobile/SyncGateway/SyncGateway-Mac.zip
+
+[There is also a tour of the CouchChat data model that is a good introduction to access control and data routing.](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model)
 
 # Channels: Access Control and Data Routing with the Sync Function
 
