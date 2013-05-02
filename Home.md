@@ -2,7 +2,7 @@ Welcome to the Sync Gateway wiki!
 
 Here are the pages that go into the official docs.
 
-* [[Introduction-To-Sync-Gateway]]
+* [[Introduction-to-Sync-Gateway]]
 * [[Installing-and-Upgrading]]
 * [[Administration-Basics]]
 * [[Channels-Access-Control-and-Data-Routing-w-Sync-Function]]
