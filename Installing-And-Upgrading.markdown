@@ -66,3 +66,5 @@ Using a real Couchbase server, once you've got one set up, is as easy as changin
 ```
 
 If you want to use a different name for the bucket, or listen on a different port, you can do that with command-line options. Use the `--help` flag to see a list of options.
+
+**NEXT: [[Administration Basics]]**

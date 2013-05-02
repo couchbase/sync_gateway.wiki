@@ -120,3 +120,5 @@ To validate a document you often need to know which user is changing it, and som
     function(doc, oldDoc, user) { ... }
 
 `oldDoc` is the old revision of the document (or empty if this is a new document.) `user` is an object with properties `name` (the username), `roles` (an array of the names of the user's roles), and `channels` (an array of all channels the user has access to.)
+
+**NEXT: [[Authentication]]**

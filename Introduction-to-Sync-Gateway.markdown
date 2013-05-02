@@ -39,3 +39,4 @@ The Sync Gateway provides an HTTP front-end for Couchbase Server, that syncs wit
 
 Apache 2 license, like all Couchbase stuff.
 
+**NEXT: [[Installing And Upgrading]]**

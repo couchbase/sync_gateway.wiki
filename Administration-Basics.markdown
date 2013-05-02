@@ -36,3 +36,5 @@ Here's an example configuration file that starts a server with the default setti
     }
 
 If you want to run multiple databases you can either add more entries to the `databases` property in the config file, or you can put each of them in its own config file (just like above) and list each of the config files on the command line.
+
+**NEXT: [[Channels And Access Control|Channels-Access-Control-and-Data-Routing-w-Sync-Function]]**
