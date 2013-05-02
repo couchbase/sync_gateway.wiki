@@ -2,20 +2,20 @@ Welcome to the Sync Gateway wiki!
 
 Here are the pages that go into the official docs.
 
-* [[introduction-to-sync-gateway]]
-* [[installing-and-upgrading]]
-* [[administration-basics]]
-* [[channels-access-control-and-data-routing-w-sync-function]]
-* [[authentication]]
-* [[couchbase-server-smart-client-sdks]]
-* [[admin-rest-api]]
-* [[sync-rest-api]]
-* [[changes-worker-pattern]]
-* [[state-machine-document-pattern]]
-* [[scaling-sync-gateway]]
-* [[troubleshooting]]
-* [[contributing]]
-* [[community-resources]]
+* [[Introduction-To-Sync-Gateway]]
+* [[Installing-and-Upgrading]]
+* [[Administration-Basics]]
+* [[Channels-Access-Control-and-Data-Routing-w-Sync-Function]]
+* [[Authentication]]
+* [[Couchbase-Server-Smart-Client-SDKs]]
+* [[Admin-REST-API]]
+* [[Sync-REST-API]]
+* [[Changes-Worker-Pattern]]
+* [[State-Machine-Document-Pattern]]
+* [[Scaling-Sync-Gateway]]
+* [[Troubleshooting]]
+* [[Contributing]]
+* [[Community-Resources]]
 
 There are also pages for design and implementation questions:
 
