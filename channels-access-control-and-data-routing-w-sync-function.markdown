@@ -13,6 +13,8 @@
 
 **Example Code:** There is also a [tour of the CouchChat data model that is a good introduction to access control and data routing.](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model)
 
+## What are Channels?
+
 Channels are the intermediaries between documents and users. Every document belongs to a set of channels, and every user has a set of channels s/he is allowed to access. Additionally, a replication from Sync Gateway specifies what channels it wants to replicate; documents not in any of these channels will be ignored (even if the user has access to them.)
 
 Thus, channels have three purposes:
