@@ -11,7 +11,6 @@ Here are the pages that go into the official docs.
 * [[Admin-REST-API]]
 * [[Sync-REST-API]]
 * [[Changes-Worker-Pattern]]
-* [[State-Machine-Document-Pattern]]
 * [[Scaling-Sync-Gateway]]
 * [[Troubleshooting]]
 * [[Contributing]]
