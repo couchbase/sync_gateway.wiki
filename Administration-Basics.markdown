@@ -1,4 +1,3 @@
-
 [COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
 [TOUCHDB]: https://github.com/couchbaselabs/TouchDB-iOS
 [COUCHDB]: http://couchdb.apache.org
@@ -36,5 +35,7 @@ Here's an example configuration file that starts a server with the default setti
     }
 
 If you want to run multiple databases you can either add more entries to the `databases` property in the config file, or you can put each of them in its own config file (just like above) and list each of the config files on the command line.
+
+You can see a more complex [configuration file in the CouchChat-iOS example app](https://github.com/couchbaselabs/CouchChat-iOS/blob/master/sync-gateway-config.json).
 
 **NEXT: [[Channels And Access Control|Channels-Access-Control-and-Data-Routing-w-Sync-Function]]**
