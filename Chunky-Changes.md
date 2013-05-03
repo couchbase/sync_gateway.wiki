@@ -4,3 +4,5 @@ What is this useful for?
 
 * If we want to track sequence numbers with a globally-watch observed-write INCR, it may only roll over a few times a second, regardless of global document write-rate. So the fact that a few writes per channel may share a sequence just means they'll be redundantly checked in the next sync.
 * To avoid missing channels on resync, we'll need observe the highest persisted sequence number that is returning from view queries, and mask the output seq number with that until it resolves.
+
+_Jens: I don't think this will work with longpoll mode: client gets the changes feed, server hands it the last dozen or so docs, client finds out it has all of them already, client gets changes feed again, server hands it the same last dozen docs, client has all of them already..._
