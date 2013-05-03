@@ -7,3 +7,5 @@ It also has everything that's available on the standard :4984 port but without r
 ## Don't Open :4985 Publicly
 
 This port belongs behind your firewall.
+
+For now [the source code is the best place to look for URL layout](https://github.com/couchbaselabs/sync_gateway/blob/master/rest/authrest.go#L188)
