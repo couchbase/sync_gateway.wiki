@@ -14,7 +14,11 @@
 
 ## Command-line arguments
 
+If your configuration file is called config.json just pass it on the command line:
 
+``
+$ sync_gateway config.json  
+``
 
 ## Configuration files
 
