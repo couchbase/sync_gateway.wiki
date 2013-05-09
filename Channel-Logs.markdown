@@ -13,3 +13,7 @@ Gateway nodes use the TAP feed to observe changes in channel logs. When a node i
 ## Questions
 
 * Should the log be sorted by sequence number, or left in the order that the revs were added? Sorting by sequence would make it faster to write the existing part of the changes feed. But in watching-mode, it would make it more difficult to find which entries had been added since the last time you read the log.
+
+## Error Conditions
+
+An error can occur where a document is listed in the channel-log, but is never persisted to Couchbase Server. So the consumers of channel-logs need to be robust against missing data, and should treat the "changes" view for the channel as authoritative for sequences older than the "checkpoint" sequence.
