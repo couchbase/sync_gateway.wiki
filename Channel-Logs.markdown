@@ -4,7 +4,7 @@ A changes feed for a channel is generated primarily from the channel-log documen
 
 ## Updating A Log
 
-When a gateway nod updates a document, it iterates over all the channels that document is in, and appends a new entry to each channel-log. (Actually it's not purely an append, since old entries may have to be be expired from the beginning. Updates of course need to use CAS.)
+When a gateway node updates a document, it iterates over all the channels that document is in, and appends a new entry to each channel-log. (Actually it's not purely an append, since old entries may have to be be expired from the beginning. Updates of course need to use CAS.)
 
 ## Watching A Log
 
