@@ -26,11 +26,11 @@ In the unzipped folder next to this README.md file will be an executable file ca
 
 ## Building from source
 
-* Check out the Sync Gateway Git repository wherever you want
-* `cd` to the checkout directory
-* run `git submodule init; git submodule update`
-* run `./build.sh`
-* The compiled gateway is `bin/sync_gateway`. It's a standalone native executable; you can move it wherever you want or just run it directly from the build location.
+1. Check out the Sync Gateway Git repository wherever you want
+2. `cd` to the checkout directory
+3. run `git submodule init; git submodule update`
+4. run `./build.sh`
+5. The compiled gateway is `bin/sync_gateway`. It's a standalone native executable; you can move it wherever you want or just run it directly from the build location.
 
 To update your build later on, just pull the new revisions and run `./build.sh` again.
 
