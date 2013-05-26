@@ -46,13 +46,13 @@ These sequence IDs are sent by the client to the changes feed (in the `?since=` 
 
 ### Dividing
 
-The input `since` change-ID is parsed into a `TimedSet` of channel-to-sequence-number mappings. For each channel requested in the feed, its latest sequence number is looked up from this map, and the feed for that channel is generated (in parallel, using a goroutine.) 
+The input `since` change-ID is parsed into a `TimedSet` of channel-to-sequence-number mappings. For each channel requested, its last-seen sequence number is looked up from this map, and the feed for that channel is generated (in parallel, using a goroutine.) 
 
 ### Using A Channel Log
 
 To generate a single channel's feed, we fetch the channel-log document and look up the `since` sequence in it. If found, all the following entries go into the feed.
 
-Each channel log has its own `Since` property that specifies the sequence after which it's authoritative. As a special case, if the sequence we're looking for is not found in the feed but it's greater than the feed's `Since` property, we treat that sequence as being before the first entry in the feed, i.e. we return the entire feed. This prevents unnecessary view queries (q.v.) for sparse channels -- if we know a channel has no revisions with sequences before 100, then we shouldn't query a view just because we got asked to start at sequence 1.
+Each channel log has its own `Since` property that specifies the sequence after which it's authoritative. As a special case, if the sequence we're looking for is not found in the log but it's greater than the log's `Since` property, we treat that sequence as being before the first entry in the log, i.e. we return the entire log. This prevents unnecessary view queries (q.v.) for sparse channels: if we know a channel has no revisions with sequences before 100, then we shouldn't query a view just because we got asked to start at sequence 1.
 
 ### Using A View
 
