@@ -38,6 +38,8 @@ Roles have a separate namespace from users, so it's legal to have a user and a r
 
 ## Authentication
 
+### HTTP
+
 [Like CouchDB](http://wiki.apache.org/couchdb/Session_API), Sync Gateway allows clients to authenticate using either HTTP Basic Auth or cookie-based sessions. The only difference is that we've moved the session URL from `/_session` to `/dbname/_session`, because in the Sync Gateway user accounts are per-database, not global to the server.
 
 ### Persona
@@ -47,21 +49,33 @@ Sync Gateway also supports [Mozilla's Persona (aka BrowserID) protocol](https://
 To enable it, you need to add a top-level `persona` property to your server config file. Its value should be an object with an `origin` property containing your server's canonical root URL, like so:
 
     {
-        "persona": { "origin": "http://example.com/" },
+        "persona": { "origin": "http://example.com/", "register": true },
         ...
 
 Alternatively, you can use a `-personaOrigin` command-line flag whose value is the origin URL.
 
-(This is necessary because the Persona protocol requires both client and server to agree on the server's ID, and there's no reliable way to derive the URL on the server, especially if it's behind a proxy.)
+(The `origin` URL must be specified explicitly because the Persona protocol requires both client and server to agree on the server's identity, and there's no reliable way to derive the URL on the server, especially if it's behind a proxy.)
 
-Once that's set up, you need to set the `email` property of user accounts, so that the server can determine the account based on the email address.
+Once that's set up, you need to set the `email` property of user accounts, so that the server can look up the account based on the email address given in the Persona credentials.
 
 Clients log in by POSTing to `/dbname/_persona`, with a JSON body containing an `assertion` property whose value is the signed assertion received from the identity provider. Just as with a `_session` login, the response will set a session cookie.
 
-### Indirect Authentication
+#### Account Registration
 
-An app server can also create a session for a user by POSTing to `/dbname/_session` on the privileged port-4985 REST interface. The request body should be a JSON document with two properties: `name` (the user name) and `ttl` time-to-live measured in seconds. The response will be a JSON document with properties `cookie_name` (the name of the session cookie the client should send), `session_id` (the value of the session cookie) and `expires` (the time the session expires).
+If the `register` property of the Persona configuration is true, then clients can implicitly register new user accounts by authenticating through Persona. If the gateway verifies the client's assertion, but no existing user account has that email address, it will create a new user account for that email and return a session cookie.
 
-This allows the app server to optionally do its own authentication: the client sends credentials to it, and then it uses this API to generate a login session and send the cookie data back to the client, which can then send it in requests to Sync Gateway.
+The new account's username will be the same as the authenticated email address, and it will have a random password. There is no way to retrieve the password, so in the future the client must continue to log in using Persona, unless the app server replaces the password with one known to the client.
+
+### Custom (Indirect) Authentication
+
+An app server can also create a session for a user by POSTing to `/dbname/_session` on the [[Admin REST API]]. This allows the app server to optionally do its own authentication, using the following control flow:
+
+1. Client sends credentials to your app server.
+2. App server's handler authenticates the credentials however it wants (LDAP, OAuth, ...)
+3. App server POSTs username to gateway admin's `/dbname/_session` enpoint.
+4. If this fails with a 401 status, there is no gateway user account with that name; the app server can create one (also using the admin API) and then repeat the `_session` request.
+4. Finally the app server adds a `Set-Cookie:` HTTP header to its response to the client, using the session cookie name and value received from the gateway.
+
+Subsequent client requests to the gateway will now include the session in a cookie, which the gateway will recognize. (This assumes that your site is configured so that your app's API and the gateway appear on the same public hostname and port.)
 
 **NEXT: [[Troubleshooting]]**
