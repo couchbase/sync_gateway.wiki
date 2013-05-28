@@ -13,6 +13,8 @@
 
 **Example Code:** There is also a [tour of the CouchChat data model that is a good introduction to access control and data routing.](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model)
 
+**API Documentation:** This page is an overview of the access control and data routing system. There are detailed API docs for the sync function here: [[Sync Function API]]
+
 ## What are Channels?
 
 Channels are the intermediaries between documents and users. Every document belongs to a set of channels, and every user has a set of channels s/he is allowed to access. Additionally, a replication from Sync Gateway specifies what channels it wants to replicate; documents not in any of these channels will be ignored (even if the user has access to them.)
