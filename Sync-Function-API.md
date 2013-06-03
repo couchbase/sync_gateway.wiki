@@ -14,7 +14,7 @@ function (doc) {
 
 ## Sync Function Arguments
 
-The sync function has three arguments, which allow it to be used for validation as well as data routing.
+The sync function is called with three arguments, which allow it to be used for validation as well as data routing. (Your implementation can omit the second and third parameters if it doesn't need them; JavaScript simply ignores extra parameters passed to a function.)
 
 ```javascript
 function (doc, oldDoc, userCtx) {
@@ -61,13 +61,15 @@ function (doc) {
 }
 ```
 
-The error object may be either a `forbidden` error (corresponding to an [HTTP 403 error code](http://en.wikipedia.org/wiki/HTTP_403)) or an `unauthorized` error (corresponding to HTTP 401 error). The `forbidden` error should be used if the user is already authenticated, and they account they are syncing with is not permitted to modify or create the document. The `unauthorized` error should be used if the account is not authenticated. Some user agents will trigger a login workflow when presented with a 401 error.
+The key of the error object may be either `forbidden` (corresponding to an [HTTP 403 error code](http://en.wikipedia.org/wiki/HTTP_403)) or `unauthorized` (corresponding to HTTP 401 error). The `forbidden` error should be used if the user is already authenticated, and they account they are syncing with is not permitted to modify or create the document. The `unauthorized` error should be used if the account is not authenticated. Some user agents will trigger a login workflow when presented with a 401 error.
 
 A quick rule of thumb: most of the time you should use the `throw({forbidden : "your message here"})` as most applications will require users to be authenticated before any reads or writes can occur.
 
 ### Map a document to a channel with `channel("my-channel")`
 
 The `channel` call routes the document to the named channel. It accepts either a string channel name, or an array of strings, if the document should be added to multiple channels in a single call. The channel function can me called zero or more times from the sync function, for any document. The default function (listed at the top of this document) routes documents to the channels listed on them. Here is an example that routes all "published" documents to the "public" channel, and all "unpublished" documents to a drafts channel specific to the channel author.
+
+As a convenience, it is legal to call `channel` with a `null` or `undefined` argument; it simply does nothing. This allows you to do something like `channel(doc.channels)` without having to first check whether `doc.channels` exists.
 
 ```javascript
 function (doc, oldDoc, userCtx) {
@@ -81,7 +83,9 @@ function (doc, oldDoc, userCtx) {
 
 ### Grant access to a channel, to a user
 
-The `access` call grants access to channel to a given user or list of users. It can be called multiple times from a sync function. If the document that granted access is deleted, the access is revoked. Note that revoking access to a channel will not delete the documents which have already been synced to a user's device.
+The `access` call grants access to channel to a given user or list of users. It can be called multiple times from a sync function.
+
+The effects of the `access` call last as long as this revision is current. If a new revision is saved, the `access` calls made by the `sync` function will replace the original access. If the document is deleted, the access is revoked. The effects of all access calls by all active documents are effectively unioned together, so if any document grants a user access to a channel, that user has access to the channel. (Note that revoking access to a channel will not delete the documents which have already been synced to a user's device.)
 
 The access call takes two arguments, the user (or users) and the channel (or channels). These are all valid ways to call it:
 
@@ -92,7 +96,9 @@ The access call takes two arguments, the user (or users) and the channel (or cha
   access(["snej", "jchris"], ["mtv", "mtv2", "vh1"])
 ```
 
-Here is an example function which grants access to a channel for all the user's listed on a document:
+As a convenience, either argument may be `null` or `undefined`, in which case nothing happens.
+
+Here is an example function which grants access to a channel for all the users listed on a document:
 
 ```javascript
 function (doc, oldDoc, userCtx) {
@@ -106,8 +112,7 @@ function (doc, oldDoc, userCtx) {
 
 ### Grant access to a channel, to all users with a given role
 
-*TODO: this is not yet implemented*
-
+If a user name in an `access` call begins with the prefix `role:`, the rest of the name is interpreted as a role, not a user. The call then grants access to the channel(s) for _all_ users with that role.
 
 ### Add a role to a user's metadata
 
