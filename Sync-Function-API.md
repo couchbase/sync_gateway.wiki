@@ -14,7 +14,7 @@ function (doc) {
 
 ## Sync Function Arguments
 
-The sync function has three arguments, whcih allow it to be used for validation as well as data routing.
+The sync function has three arguments, which allow it to be used for validation as well as data routing.
 
 ```javascript
 function (doc, oldDoc, userCtx) {
@@ -79,7 +79,7 @@ function (doc, oldDoc, userCtx) {
 }
 ```
 
-### Grant a user access to a channel
+### Grant access to a channel, to a user
 
 The `access` call grants access to channel to a given user or list of users. It can be called multiple times from a sync function. If the document that granted access is deleted, the access is revoked. Note that revoking access to a channel will not delete the documents which have already been synced to a user's device.
 
@@ -104,7 +104,12 @@ function (doc, oldDoc, userCtx) {
 }
 ```
 
-### Grant a role access to a channel
+### Grant access to a channel, to all users with a given role
+
+*TODO: this is not yet implemented*
+
+
+### Add a role to a user's metadata
 
 *TODO: this is not yet implemented*
 
