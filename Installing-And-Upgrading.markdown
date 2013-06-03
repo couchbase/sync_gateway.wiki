@@ -1,4 +1,3 @@
-
 [COUCHBASE_LITE]: https://github.com/couchbase/couchbase-lite-ios
 [TOUCHDB]: https://github.com/couchbaselabs/TouchDB-iOS
 [COUCHDB]: http://couchdb.apache.org
@@ -9,11 +8,11 @@
 [MAILING_LIST]: https://groups.google.com/forum/?fromgroups#!forum/mobile-couchbase
 [ISSUE_TRACKER]: https://github.com/couchbaselabs/sync_gateway/issues?state=open
 [MAC_STABLE_BUILD]: http://cbfs-ext.hq.couchbase.com/mobile/SyncGateway/SyncGateway-Mac.zip
-
+[GO_PLATFORMS]: http://golang.org/doc/install#requirements
 
 # Installation and First Launch
 
-The Sync Gateway is known to work on Mac OS X, Windows and Ubuntu Linux. It has no external dependencies.
+The Sync Gateway is known to work on Mac OS X, Windows and Ubuntu Linux. (And it _should_ work on any [platform supported by the Go language][GO_PLATFORMS].) It has no external dependencies.
 
 ## Using a precompiled build
 
@@ -29,7 +28,7 @@ In the unzipped folder next to this README.md file will be an executable file ca
 1. Check out the Sync Gateway Git repository wherever you want
 2. `cd` to the checkout directory
 3. run `git submodule init; git submodule update`
-4. run `./build.sh`
+4. run `./build.sh` (on Mac or other Unix systems, or Windows using Cygwin. We don't have an equivalent Windows .bat file yet, though it's a trivial script and would be easy to port. If you do so, please send us a copy!)
 5. The compiled gateway is `bin/sync_gateway`. It's a standalone native executable; you can move it wherever you want or just run it directly from the build location.
 
 To update your build later on, just pull the new revisions and run `./build.sh` again.
