@@ -92,7 +92,7 @@ The access call takes two arguments, the user (or users) and the channel (or cha
 ```javascript
   access("jchris", "mtv")
   access("jchris", ["mtv", "mtv2", "vh1"])
-  access(["snej", "jchris"], "vh1")
+  access(["snej", "jchris", "role:admin"], "vh1")
   access(["snej", "jchris"], ["mtv", "mtv2", "vh1"])
 ```
 
