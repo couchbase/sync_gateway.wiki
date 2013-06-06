@@ -65,7 +65,7 @@ The key of the error object may be either `forbidden` (corresponding to an [HTTP
 
 A quick rule of thumb: most of the time you should use the `throw({forbidden : "your message here"})` as most applications will require users to be authenticated before any reads or writes can occur.
 
-### Map a document to a channel with `channel("my-channel")`
+### Map a document to a channel
 
 The `channel` call routes the document to the named channel. It accepts either a string channel name, or an array of strings, if the document should be added to multiple channels in a single call. The channel function can me called zero or more times from the sync function, for any document. The default function (listed at the top of this document) routes documents to the channels listed on them. Here is an example that routes all "published" documents to the "public" channel, and all "unpublished" documents to a drafts channel specific to the channel author.
 
@@ -114,9 +114,29 @@ function (doc, oldDoc, userCtx) {
 
 If a user name in an `access` call begins with the prefix `role:`, the rest of the name is interpreted as a role, not a user. The call then grants access to the channel(s) for _all_ users with that role.
 
-### Add a role to a user's metadata
+### Grant a user a role
 
-*TODO: this is not yet implemented*
+**NOTE:** Currently [June 6 2013] this feature exists only in the `scalable` branch. It will soon be merged into `master`.
+
+The `role` call grants a user a role, indirectly giving them access to all channels granted to that role. It can also affect the user's ability to revise documents, if the access function requires role membership to validate certain types of changes.
+
+Its use is similar to `access`:
+
+    role(user_or_users, role_or_roles);
+
+where either parameter may be a string or an array of strings. (Or null, in which case the call is a no-op.)
+
+For consistency with the `access` call, role names must always be prefixed with `role:`. An exception will be thrown if a role name doesn't match this.
+
+Some examples:
+
+```javascript
+  role("jchris", "role:admin")
+  role("jchris", ["role:portlandians", "role:portlandians-owners"])
+  role(["snej", "jchris", "traun"], "role:mobile")
+```
+
+**NOTE:** Roles, like users, have to be explicitly created by an administrator. So _unlike_ channels, which come into existence simply by being named, you can't create new roles with a `role()` call. Nonexistent roles won't cause an error, but will simply have no effect on the user's access privileges. (It is possible to create a role after the fact; as soon as it's created, any pre-existing references to it will take effect.)
 
 ### Putting it all together
 
