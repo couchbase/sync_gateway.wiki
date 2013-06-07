@@ -26,7 +26,9 @@ A note on changing a user's `admin_channels` property: If you add channels to th
 There is a special user account named `GUEST` that applies to unauthenticated requests. Any request to the public API that does not have an `Authorization` header or a session cookie is treated as coming from the `GUEST` account. This account (and hence, all anonymous access) is disabled by default; to enable it you can clear its `disabled` property. You'll probably also want to give it access to some channels, else anonymous requests won't be able to access any documents:
 
     curl -X PUT localhost:4985/$DB/user/GUEST --data \
-        '{"disabled":false, "admin_channels":["public"]}'
+        '{"disabled":false, "admin_channels":{"public":1}}'
+
+[Note: the format of `admin_channels` is likely to change in the future, probably to a simple array like `["public"]`. If the above example doesn't work, it's likely that we changed the format but haven't updated this page yet, so try the array and complain to us!]
 
 ## Roles
 
