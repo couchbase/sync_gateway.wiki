@@ -91,7 +91,7 @@ You can see a more complex [configuration file in the CouchChat-iOS example app]
 The gateway is accessed through two REST APIs: the public API and the admin API. These are accessed on different TCP ports -- this makes it easy to expose the public API to clients while keeping the admin API secure behind your firewall.
 
 * The public API is used for client replication. It supports a subset of the [CouchDB REST API][COUCHDB_API].
-* The [[Administration Basics|admin API]] is used mostly to administrate user accounts and roles. It can also be used to look at the contents of databases in "superuser" mode.
+* The [[admin API|Admin REST API]] is used mostly to administrate user accounts and roles. It can also be used to look at the contents of databases in "superuser" mode.
 
 The public API defaults to port 4984, and the admin API to port 4985. These can be changed using the `interface` and `adminInterface` properties of the config file. The value of such a property should be a string consisting of a colon `:` followed by a port number. A hostname or numeric IP address can be prepended before the colon to bind only to the network interface with that address.
 
