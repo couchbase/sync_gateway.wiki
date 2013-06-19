@@ -12,31 +12,77 @@
 
 # Administration Basics
 
+For quick-and-dirty configuration you can launch the `sync_gateway` tool with command-line flags. In the long run it's better to use a JSON configuration file, though. And configuration files are the only way to serve multiple databases.
+
+## Command-line flags
+
+`sync_gateway` understands the following command-line flags. (It uses the regular Go flag parser, so flags may be prefixed with one or two `-` characters, and flag values can be given either as a following argument, or in the same argument after an `=`.)
+
+* `-adminInterface` (default `:4985`): The port/interface the admin REST API should listen on
+* `-bucket` (default `sync_gateway`): The name of the Couchbase bucket to use
+* `-dbname` (defaults to bucket name): The name of the CouchDB-style database to serve on the regular REST API
+* `-help`: If given, the tool will list the allowed flags and then exit.
+* `-interface` (default `:4984`): The port/interface the REST API should listen on
+* `-log` (no default): A comma-separate list of logging keywords to enable. The `HTTP` keyword is always enabled, which means HTTP requests and error responses will be logged.
+* `-personaOrigin` (no default): The server's base URL for purposes of Persona authentication. This should be the same as the URL the client reaches the server at.
+* `pool` (default `default`): The Couchbase Server pool name to find buckets in
+* `pretty` (default: false): If this flag is given, HTTP response bodies in JSON format will be pretty-printed. This is useful for debugging, but reduces performance.
+* `-url` (default `http://localhost:8091`) The URL of the database server. An HTTP URL implies Couchbase Server, a `walrus:` URL implies the built-in Walrus database.
+
+### Examples
+
+```sh
+$ sync_gateway
+```
+--By default, connects to bucket `sync_gateway` of pool `default` of a Couchbase Server at localhost:8091. The CouchDB database will be called `sync_gateway` and served from port 4984, with admin interface on port 4985.
+
+```sh
+$ sync_gateway -url=walrus: -bucket=db -pretty
+```
+--Creates an ephemeral in-memory Walrus database, served as `db`. JSON responses will be pretty-printed.
+
+```sh
+$ sync_gateway -url=walrus:///tmp/walrus -bucket=db -pretty
+```
+--Uses a Walrus database that will be persisted to file `/tmp/walrus/db.walrus`.
+
 ## Configuration files
 
 Instead of entering the settings on the command-line, you can store them in a JSON file and then just provide the path to that file as a command-line argument. As a bonus, the file lets you run multiple databases.
 
-Here's an example configuration file that starts a server with the default settings:
+If you want to run multiple databases you can either add more entries to the `databases` property in the config file, or you can define each database in its own config file and list each of the config files on the command line.
 
+Config files actually have one syntactic feature that's not standard JSON: Any text between back-quotes is treated as a string, even if it spans multiple lines. This makes it easy to embed JavaScript code, such as the sync function (which we'll get to later.)
+
+### Example
+
+Here's a configuration file that starts a server with the default settings:
+
+```
     {
         "interface": ":4984",
         "adminInterface": ":4985",
-        "log": ["CRUD", "REST"],
+        "log": ["REST"],
         "databases": {
             "sync_gateway": {
                 "server": "http://localhost:8091",
-                "bucket": "sync_gateway"
+                "bucket": "sync_gateway",
+                "sync": `function(doc) {channel(doc.channels);}`
             }
         }
     }
-
-If this file is at `config.json`, then you'd launch the gateway as:
-
-```sh
-$ sync_gateway config.json  
 ```
 
-If you want to run multiple databases you can either add more entries to the `databases` property in the config file, or you can put each of them in its own config file (just like above) and list each of the config files on the command line.
+If this file is named `config.json`, then you'd launch the gateway as:
+
+```sh
+$ sync_gateway config.json
+```
+
+You can combine command-line flags with config files. This command line adds more logging:
+```sh
+$ sync_gateway -log=HTTP+,CRUD config.json  
+```
 
 You can see a more complex [configuration file in the CouchChat-iOS example app](https://github.com/couchbaselabs/CouchChat-iOS/blob/master/sync-gateway-config.json).
 
