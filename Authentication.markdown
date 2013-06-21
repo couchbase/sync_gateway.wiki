@@ -84,6 +84,8 @@ Subsequent client requests to the gateway will now include the session in a cook
 
 By default, a session created on the Sync Gateway will last 24 hours.
 
-Currently the only way to customize this is by modifying the `kDefaultSessionTTL` const in `rest_session.go`.  If you would like this to be customizable via the configuration json, please create an issue.
+If you are creating sessions via sending a POST request to `/db/_session` you can set a custom value which will override the system default.
+
+However if you are using Persona for authentication, currently the only way to customize this is by modifying the `kDefaultSessionTTL` const in `rest_session.go`.  If you would like this to be customizable via the configuration json, please create an issue.
 
 **NEXT: [[Troubleshooting]]**
