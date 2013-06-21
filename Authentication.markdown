@@ -80,4 +80,10 @@ An app server can also create a session for a user by POSTing to `/dbname/_sessi
 
 Subsequent client requests to the gateway will now include the session in a cookie, which the gateway will recognize. (This assumes that your site is configured so that your app's API and the gateway appear on the same public hostname and port.)
 
+### Session Expiration
+
+By default, a session created on the Sync Gateway will last 24 hours.
+
+Currently the only way to customize this is by modifying the `kDefaultSessionTTL` const in `rest_session.go`.  If you would like this to be customizable via the configuration json, please create an issue.
+
 **NEXT: [[Troubleshooting]]**
