@@ -23,6 +23,8 @@ The latest stable build of the gateway is available:
 
 In the unzipped folder next to this README.md file will be an executable file called `sync_gateway`. Simply run it as you would any other command-line tool. (You will probably want to move it to some directory in your shell $PATH, for convenience.)
 
+If you are curious how these build artifacts came to be, read [[How we build at Couchbase]]
+
 ## Building from source
 
 1. Check out the Sync Gateway Git repository wherever you want
