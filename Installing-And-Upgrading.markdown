@@ -48,7 +48,24 @@ That's it! You now have a sort of mock-CouchDB listening on port 4984 (and with 
 The gateway is using a simple in-memory database called [Walrus][WALRUS] instead of Couchbase Server. This is very convenient for quick testing. Walrus is _so_ simple, in fact, that by default it doesn't persist its data to disk at all, so every time the sync_gateway process exits it loses all of its data! Great for unit testing, not great for any actual use. You can make your database persistent by changing the `-url` value to a path to an already-existing filesystem directory:
 
     mkdir /data
-    sync_gateway -url /data
+    sync_gateway -url walrus:/data
+
+Relative paths are also supported, eg:
+
+    mkdir data
+    sync_gateway -url walrus:data
+
+If you are using the config.json, it would look like this:
+
+```json
+{
+        "databases": {
+                "couchchat": {
+                        "server": "walrus:data"
+        ...
+}
+```
+
 
 The gateway will now periodically save its state to a file `/data/sync_gateway.walrus`. This is by no means highly scalable, but it will work for casual use.
 
