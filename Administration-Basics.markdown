@@ -118,7 +118,7 @@ The reserved username `GUEST` is used for all anonymous / unauthenticated access
 
 Alternatively, you can modify the guest account through the admin REST API:
 
-    curl -X PUT localhost:4985/$DB/user/GUEST --data \
+    curl -X PUT localhost:4985/$DB/_user/GUEST --data \
         '{"disabled":false, "admin_channels":["*"]}'
 
 For more information about user accounts, see the [[Authentication]] chapter.
