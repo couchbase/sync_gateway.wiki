@@ -1,7 +1,5 @@
 # Scaling Sync Gateway
 
-**NOTE: This feature is currently (May 2013) in active development. At the moment, the changes that support clustering are in a branch called "scalable", not in the master branch. This branch should be considered experimental; once it's stabilized, we'll merge it back into "master".**
-
 The Sync Gateway can be scaled up by running it as a cluster. This simply means running an instance of the gateway on each of serveral machines, all with the **identical configuration**, and load-balancing them by directing each incoming HTTP request to a random node. Really, that's pretty much it. The gateway nodes are "shared-nothing", so they don't need to coordinate any state or even know about each other. Everything they know is contained in the central Couchbase bucket.
 
 Clearly, all of the gateway nodes will be talking to the same Couchbase Server bucket. This can of course be hosted by a cluster of Couchbase nodes. The gateway uses the standard Couchbase "smart-client" APIs and works with database clusters of any size.
