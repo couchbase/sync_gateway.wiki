@@ -30,7 +30,7 @@ If you are curious how these build artifacts came to be, read [[How we build at 
 1. Check out the Sync Gateway Git repository wherever you want
 2. `cd` to the checkout directory
 3. run `git submodule init; git submodule update`
-4. run `./build.sh` (on Mac or other Unix systems, or Windows using Cygwin. We don't have an equivalent Windows .bat file yet, though it's a trivial script and would be easy to port. If you do so, please send us a copy!)
+4. run `./build.sh` (on Mac or other Unix systems, or Windows using Cygwin. We don't have an equivalent Windows .bat file yet, though it's a trivial script and would be easy to port. If you do so, please send us a copy!) (syn_gateway requires go 1.1 or higher, if you are using Ubuntu you can use http://blog.labix.org/2013/06/15/in-flight-deb-packages-of-go to easily install go 1.1.1)
 5. The compiled gateway is `bin/sync_gateway`. It's a standalone native executable; you can move it wherever you want or just run it directly from the build location.
 
 To update your build later on, just pull the new revisions and run `./build.sh` again.
