@@ -31,7 +31,7 @@ There is a special user account named `GUEST` that applies to unauthenticated re
 
 ## Roles
 
-A user account can be assigned to zero or more _roles_. Roles are simply named collections of channels; a user inherits the channel access of all roles it belongs to. This is very much like CouchDB; or like Unix groups, except that roles do not form a hierarchy.
+A user account can be assigned to zero or more _roles_. Roles are simply named collections of channels; a user inherits the channel access of all roles it belongs to. This is very much like Unix groups, except that roles do not form a hierarchy.
 
 Roles are accessed through the admin REST API much like users are, through URLs of the form "/_database_/_role/_name_". Role resources have a subset of the properties that users do: `name`, `admin_channels`, `all_channels`.
 
@@ -41,7 +41,7 @@ Roles have a separate namespace from users, so it's legal to have a user and a r
 
 ### HTTP
 
-[Like CouchDB](http://wiki.apache.org/couchdb/Session_API), Sync Gateway allows clients to authenticate using either HTTP Basic Auth or cookie-based sessions. The only difference is that we've moved the session URL from `/_session` to `/dbname/_session`, because in the Sync Gateway user accounts are per-database, not global to the server.
+ Sync Gateway allows clients to authenticate using either HTTP Basic Auth or cookie-based sessions. The only difference is that we've moved the session URL from `/_session` to `/dbname/_session`, because in the Sync Gateway user accounts are per-database, not global to the server.
 
 ### Persona
 

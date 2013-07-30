@@ -11,14 +11,14 @@
 
 # Couchbase Sync Gateway
 
-Gluing [Couchbase Lite][COUCHBASE_LITE] (and [TouchDB][TOUCHDB] / [CouchDB][COUCHDB]) to [Couchbase Server][COUCHBASE_SERVER]
+Gluing [Couchbase Lite][COUCHBASE_LITE] to [Couchbase Server][COUCHBASE_SERVER]
 
 
 ## About
 
-This is an adapter that can allow [Couchbase Server 2][COUCHBASE_SERVER]* to act as a replication endpoint for [Couchbase Lite][COUCHBASE_LITE], [TouchDB][TOUCHDB], [CouchDB][COUCHDB], and other compatible libraries like PouchDB. It does this by running an HTTP listener process that speaks enough of CouchDB's REST API to serve as a passive endpoint of replication, and using a Couchbase bucket as the persistent storage of all the documents.
+This is an adapter that can allow [Couchbase Server 2][COUCHBASE_SERVER]* to act as a replication endpoint for [Couchbase Lite][COUCHBASE_LITE] and other compatible libraries like PouchDB. It does this by running an HTTP listener process that speaks enough of CouchDB's REST API to serve as a passive endpoint of replication, and using a Couchbase bucket as the persistent storage of all the documents.
 
-It also provides a mechanism called _channels_ that makes it feasible to share a database between a large number of users, with each user given access only to a subset of the database. This is a frequent use case for mobile apps, and one that doesn't work very well with CouchDB.
+It also provides a mechanism called _channels_ that makes it feasible to share a database between a large number of users, with each user given access only to a subset of the database.
 
 <small>\* _It can actually run without Couchbase Server, using a simple built-in database called [Walrus][WALRUS]. This is useful for testing or for very lightweight use. More details below._</small>
 

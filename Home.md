@@ -14,8 +14,6 @@ Here are the pages that go into the official docs.
 * [[Changes Worker Pattern]]
 * [[Scaling Sync Gateway]]
 * [[Troubleshooting]]
-* [[Contributing]]
-* [[Community Resources]]
 
 There are also pages for design and implementation questions:
 
@@ -23,5 +21,3 @@ There are also pages for design and implementation questions:
 * [[Schema]]
 * [[Shared-Nothing Deployment]]
 * [[Smart Client SDK Access]]
-* [[Tracking Channel Access Changes]]
-* [[Chunky Changes]]

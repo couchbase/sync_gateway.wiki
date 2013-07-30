@@ -34,7 +34,7 @@ To grant access, the sync function calls a special `access(users,channels)` func
 
 ### Roles
 
-As in CouchDB, a _role_ is an entity like a Unix group. Like a user, a role is a document and has a name and access to a set of channels. Users may belong to zero or more roles, and inherit the channel access of their roles.
+A _role_ is an entity like a Unix group. Like a user, a role is a document and has a name and access to a set of channels. Users may belong to zero or more roles, and inherit the channel access of their roles.
 
 Like a user, a role has an explicit list of channels, and can be granted access by a sync function. Roles _cannot_ inherit from other roles.
 
@@ -44,9 +44,7 @@ Like a user, a role has an explicit list of channels, and can be granted access 
 
 When a client reads the `_changes` feed, the set of documents returned is filtered by channels. The set of channels accessible to the user is always taken into account. The client can also pass a list of channels as a query parameter, which will be intersected with the set of accessible channels to further limit the output.
 
-CouchDB filters replication by passing its `_changes` feed through an app-supplied filter function that can accept or reject each document. This is very inefficient and makes filtered replication unusable at high scale.
-
-The Sync Gateway filters more efficiently. It creates a special Couchbase view that tracks which documents are in which channels. The keys in this view are of the form `[channel, sequence]` where `sequence` is the sequence number of the document's revision. It's therefore efficient to use a query to retrieve all the documents in a given channel starting from a certain sequence, which is exactly what the `_changes` feed needs.
+The Sync Gateway filters efficiently. It creates a special Couchbase view that tracks which documents are in which channels. The keys in this view are of the form `[channel, sequence]` where `sequence` is the sequence number of the document's revision. It's therefore efficient to use a query to retrieve all the documents in a given channel starting from a certain sequence, which is exactly what the `_changes` feed needs.
 
 The feed actually needs to look at multiple channels. It does this by running one query per channel and folding the results together so that no document appears more than once. The folding can be done by walking through the query results in parallel: since each is ordered by sequence, documents will appear in the same order in each list, so it's easy to match and remove duplicates. (This also allows the feed's output to list the subset of channels each returned document belongs to.)
 

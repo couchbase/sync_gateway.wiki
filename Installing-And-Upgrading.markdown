@@ -41,7 +41,7 @@ Now that you have the gateway, start it from a shell using the following argumen
 
     sync_gateway -url walrus:
 
-That's it! You now have a sort of mock-CouchDB listening on port 4984 (and with an admin API on port 4985.) It has a single database called "sync_gateway". It definitely won't do everything CouchDB does, but you can tell another CouchDB-compatible database (including TouchDB) to replicate with it.
+That's it! You now have Sync Gateway listening on port 4984 (and with an admin API on port 4985.) It has a single database called "sync_gateway".
 
 (To use a different database name, use the `-dbname` flag: e.g. `-dbname mydb`.)
 

@@ -20,7 +20,7 @@ For quick-and-dirty configuration you can launch the `sync_gateway` tool with co
 
 * `-adminInterface` (default `:4985`): The port/interface the admin REST API should listen on
 * `-bucket` (default `sync_gateway`): The name of the Couchbase bucket to use
-* `-dbname` (defaults to bucket name): The name of the CouchDB-style database to serve on the regular REST API
+* `-dbname` (defaults to bucket name): The name of the database to serve on the regular REST API
 * `-help`: If given, the tool will list the allowed flags and then exit.
 * `-interface` (default `:4984`): The port/interface the REST API should listen on
 * `-log` (no default): A comma-separate list of logging keywords to enable. The `HTTP` keyword is always enabled, which means HTTP requests and error responses will be logged.
@@ -34,7 +34,7 @@ For quick-and-dirty configuration you can launch the `sync_gateway` tool with co
 ```sh
 $ sync_gateway
 ```
---By default, connects to bucket `sync_gateway` of pool `default` of a Couchbase Server at localhost:8091. The CouchDB database will be called `sync_gateway` and served from port 4984, with admin interface on port 4985.
+--By default, connects to bucket `sync_gateway` of pool `default` of a Couchbase Server at localhost:8091. The database will be called `sync_gateway` and served from port 4984, with admin interface on port 4985.
 
 ```sh
 $ sync_gateway -url=walrus: -bucket=db -pretty
@@ -81,7 +81,7 @@ $ sync_gateway config.json
 
 You can combine command-line flags with config files. This command line adds more logging:
 ```sh
-$ sync_gateway -log=HTTP+,CRUD config.json  
+$ sync_gateway -log=HTTP+,CRUD config.json
 ```
 
 You can see a more complex [configuration file in the CouchChat-iOS example app](https://github.com/couchbaselabs/CouchChat-iOS/blob/master/sync-gateway-config.json).
@@ -90,16 +90,16 @@ You can see a more complex [configuration file in the CouchChat-iOS example app]
 
 The gateway is accessed through two REST APIs: the public API and the admin API. These are accessed on different TCP ports -- this makes it easy to expose the public API to clients while keeping the admin API secure behind your firewall.
 
-* The public API is used for client replication. It supports a subset of the [CouchDB REST API][COUCHDB_API].
+* The public API is used for client replication. It uses a subset of the [CouchDB REST API][COUCHDB_API].
 * The [[admin API|Admin REST API]] is used mostly to administrate user accounts and roles. It can also be used to look at the contents of databases in "superuser" mode.
 
 The public API defaults to port 4984, and the admin API to port 4985. These can be changed using the `interface` and `adminInterface` properties of the config file. The value of such a property should be a string consisting of a colon `:` followed by a port number. A hostname or numeric IP address can be prepended before the colon to bind only to the network interface with that address.
 
 ## Enabling Access
 
-Unlike CouchDB, **the Sync Gateway does not default to allowing anonymous/guest access**. A new server isn't accessible through the public API until you either enable guest access or create some user accounts. You can do this either by editing the config file before starting the server, or by using the admin REST API.
+**The Sync Gateway does not default to allowing anonymous/guest access**. A new server isn't accessible through the public API until you either enable guest access or create some user accounts. You can do this either by editing the config file before starting the server, or by using the admin REST API.
 
-To help you get started quickly, here's how to (temporarily) _disable_ access control, creating what CouchDB calls an "admin party", where all data is accessible without authentication:
+To help you get started quickly, here's how to (temporarily) _disable_ access control, creating an "admin party", where all data is accessible without authentication:
 
 In a config file, users can be added in a `users` property inside a database object. Here's an example config file that gives full access to unauthenticated requests:
 
