@@ -131,6 +131,21 @@ user.requireRole(["admin", "old-timer"]) // throw an error unless the user has o
 user.requireAccess("events") // throw an error unless the user has access to read the "events" channel
 user.requireAccess(["events", "messages"]) // throw an error unless the can read one of these channels
 
+// The old validation:
+	function(doc, oldDoc, userCtx) {
+		if (oldDoc) {
+                        // this is the old version, see the current version below!
+			if (userCtx.user != oldDoc.owner) throw({"forbidden", "not the owner"});
+		}
+	}
+
+// The new validation:
+	function(doc, oldDoc, userCtx) {
+		if (oldDoc) {
+			userCtx.requireUser(oldDoc.owner); // may throw({forbidden: "wrong user"})
+		}
+	}
+
 ```
 
 **NEXT: [[Authentication]]**
