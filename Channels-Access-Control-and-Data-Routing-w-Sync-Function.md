@@ -39,7 +39,7 @@ The default (simple and limited) way is to add a `channels` property to a docume
 
 ### Sync function
 
-The more flexible way is to define a **sync function**. This is a JavaScript function, similar to a CouchDB validation function, that takes a document body as input and can decide based on that what channels it should go into. Like a regular CouchDB function, it may not reference any external state and it must return the same results every time it's called on the same input.
+The more flexible way is to define a **sync function**. This is a JavaScript function that takes a document body as input and can decide based on that what channels it should go into. It may not reference any external state and it must return the same results every time it's called on the same input.
 
 The sync function is specified in the config file for your database. Each sync function applies to one database.
 
@@ -49,15 +49,14 @@ Defining a sync function overrides the default channel mapping mechanism; that i
 
     function (doc) { channel(doc.channels); }
 
-## Replicating channels to Couchbase Lite, CouchDB or TouchDB
+## Replicating channels to Couchbase Lite
 
-The basics are simple: When pulling from Sync Gateway using the CouchDB API, configure the replication to use a filter named `sync_gateway/bychannel`, and a filter parameter `channels` whose value is a comma-separated list of channels to fetch. The replication will now only pull documents tagged with those channels.
+The basics are simple: When pulling from Sync Gateway, configure the replication to use a filter named `sync_gateway/bychannel`, and a filter parameter `channels` whose value is a comma-separated list of channels to fetch. The replication will now only pull documents tagged with those channels.
 
-(Yes, this sounds just like CouchDB filtered replication. The difference is that the implementation is much, much more efficient because it uses a B-tree index to find the matching documents, rather than simply calling a JavaScript filter function on every single document.)
 
 ### Removal from channels
 
-There is a tricky edge case of a document being "removed" from a channel without being deleted, i.e. when a new revision is not added to one or more channels that the previous revision was in. Subscribers (downstream databases pulling from this db) should know about this change, but it's not exactly the same as a deletion. CouchDB's existing filtered-replication mechanism does not address this, which has made things difficult for some clients.
+There is a tricky edge case of a document being "removed" from a channel without being deleted, i.e. when a new revision is not added to one or more channels that the previous revision was in. Subscribers (downstream databases pulling from this db) should know about this change, but it's not exactly the same as a deletion.
 
 Sync Gateway's `_changes` feed includes one more revision of a document after it stops matching a channel. It adds a `removed` property to the entry where this happens. (No client yet recognizes this property, though.) The value of `removed` is an array of strings, each string naming a channel this revision no longer appears in.
 
@@ -85,7 +84,7 @@ The only documents a user can access are ones whose current revisions are assign
 * `_all_docs` is filtered to return only documents that are visible to the user.
 * `_changes` ignores requests (via the `channels` parameter) for channels not visible to the user.
 
-Write protection -- access control of document PUTs or DELETEs -- is done by document validation, as in CouchDB, although that job is done by the sync function rather than a separate validation function. (See below.)
+Write protection -- access control of document PUTs or DELETEs -- is done by document validation, this is handled in the sync function rather than a separate validation function. (See below.)
 
 After a user is granted access to a new channel, the changes feed will incorporate all the existing documents in that channel, even those from earlier sequences than the client's `since` parameter. That way the next client pull will retrieve all those documents the user now has access to.
 
@@ -111,16 +110,27 @@ Since anonymous requests are authenticated as the user "GUEST", you can make a c
 
 ### Authorizing Document Updates
 
-As mentioned earlier, sync functions can also authorize document updates. Just like a CouchDB validation function, a sync function can reject the document by throwing an exception:
+As mentioned earlier, sync functions can also authorize document updates. A sync function can reject the document by throwing an exception:
 
     throw({forbidden: "error message"})
 
 A 403 Forbidden status and the given error string will be returned to the client.
 
-To validate a document you often need to know which user is changing it, and sometimes you need to compare the old and new revisions. For those reasons the sync function actually takes up to three parameters, like a CouchDB validation function. To get access to the old revision and the user, declare it like this:
+To validate a document you often need to know which user is changing it, and sometimes you need to compare the old and new revisions. For those reasons the sync function actually takes up to three parameters. To get access to the old revision and the user, declare it like this:
 
     function(doc, oldDoc, user) { ... }
 
-`oldDoc` is the old revision of the document (or empty if this is a new document.) `user` is an object with properties `name` (the username), `roles` (an array of the names of the user's roles), and `channels` (an array of all channels the user has access to.)
+`oldDoc` is the old revision of the document (or empty if this is a new document.) `user` is an object with helper functions on it to validate updates.
+
+
+```javascript
+user.requireUser("snej") // throw if username is not "snej"
+user.requireUser(["snej", "jchris", "tleyden"]) // throw if username is not in the list
+user.requireRole("admin") // throw an error unless the user has the "admin" role
+user.requireRole(["admin", "old-timer"]) // throw an error unless the user has one of those roles
+user.requireAccess("events") // throw an error unless the user has access to read the "events" channel
+user.requireAccess(["events", "messages"]) // throw an error unless the can read one of these channels
+
+```
 
 **NEXT: [[Authentication]]**
