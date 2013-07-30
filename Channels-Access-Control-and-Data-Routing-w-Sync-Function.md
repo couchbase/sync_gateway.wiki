@@ -116,20 +116,20 @@ As mentioned earlier, sync functions can also authorize document updates. A sync
 
 A 403 Forbidden status and the given error string will be returned to the client.
 
-To validate a document you often need to know which user is changing it, and sometimes you need to compare the old and new revisions. For those reasons the sync function actually takes up to three parameters. To get access to the old revision and the user, declare it like this:
+To validate a document you often need to know which user is changing it, and sometimes you need to compare the old and new revisions. For those reasons the sync function actually takes up to three parameters. To get access to the old revision, declare it like this:
 
-    function(doc, oldDoc, user) { ... }
+    function(doc, oldDoc) { ... }
 
 `oldDoc` is the old revision of the document (or empty if this is a new document.) `user` is an object with helper functions on it to validate updates.
 
 
 ```javascript
-user.requireUser("snej") // throw if username is not "snej"
-user.requireUser(["snej", "jchris", "tleyden"]) // throw if username is not in the list
-user.requireRole("admin") // throw an error unless the user has the "admin" role
-user.requireRole(["admin", "old-timer"]) // throw an error unless the user has one of those roles
-user.requireAccess("events") // throw an error unless the user has access to read the "events" channel
-user.requireAccess(["events", "messages"]) // throw an error unless the can read one of these channels
+requireUser("snej") // throw if username is not "snej"
+requireUser(["snej", "jchris", "tleyden"]) // throw if username is not in the list
+requireRole("admin") // throw an error unless the user has the "admin" role
+requireRole(["admin", "old-timer"]) // throw an error unless the user has one of those roles
+requireAccess("events") // throw an error unless the user has access to read the "events" channel
+requireAccess(["events", "messages"]) // throw an error unless the can read one of these channels
 
 // The old validation:
 	function(doc, oldDoc, userCtx) {
@@ -142,7 +142,7 @@ user.requireAccess(["events", "messages"]) // throw an error unless the can read
 // The new validation:
 	function(doc, oldDoc, userCtx) {
 		if (oldDoc) {
-			userCtx.requireUser(oldDoc.owner); // may throw({forbidden: "wrong user"})
+			requireUser(oldDoc.owner); // may throw({forbidden: "wrong user"})
 		}
 	}
 
