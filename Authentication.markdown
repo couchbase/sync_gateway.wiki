@@ -61,11 +61,29 @@ Once that's set up, you need to set the `email` property of user accounts, so th
 
 Clients log in by POSTing to `/dbname/_persona`, with a JSON body containing an `assertion` property whose value is the signed assertion received from the identity provider. Just as with a `_session` login, the response will set a session cookie.
 
-#### Account Registration
+### Facebook
 
-If the `register` property of the Persona configuration is true, then clients can implicitly register new user accounts by authenticating through Persona. If the gateway verifies the client's assertion, but no existing user account has that email address, it will create a new user account for that email and return a session cookie.
+Sync Gateway also supports [Facebook Login](http://facebook.com) that allows users to log in using their facebook account.
 
-The new account's username will be the same as the authenticated email address, and it will have a random password. There is no way to retrieve the password, so in the future the client must continue to log in using Persona, unless the app server replaces the password with one known to the client.
+To enable it, you need to add a top-level `facebook` property to your server config file. 
+
+    {
+        "facebook": { "register": true },
+        ...
+
+Clients log in by POSTing to `/dbname/_facebook`, with a JSON body containing:
+
+* `access_token` - the access token returned from facebook
+* `email` - the email address of the user
+* `remote_url` - the sync gateway replication endpoint URL
+
+Just as with a `_session` login, the response will set a session cookie.
+
+### Account Registration
+
+If the `register` property of the Persona or Facebook configuration is true, then clients can implicitly register new user accounts by authenticating through Persona or Facebook. If the gateway verifies the client's assertion, but no existing user account has that email address, it will create a new user account for that email and return a session cookie.
+
+The new account's username will be the same as the authenticated email address, and it will have a random password. There is no way to retrieve the password, so in the future the client must continue to log in using Persona or Facebook, unless the app server replaces the password with one known to the client.
 
 ### Custom (Indirect) Authentication
 
