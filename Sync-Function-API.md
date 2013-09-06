@@ -17,7 +17,7 @@ function (doc) {
 The sync function is called with three arguments, which allow it to be used for validation as well as data routing. (Your implementation can omit the second and third parameters if it doesn't need them; JavaScript simply ignores extra parameters passed to a function.)
 
 ```javascript
-function (doc, oldDoc, userCtx) {
+function (doc, oldDoc) {
   // your code here
 }
 ```
@@ -29,22 +29,6 @@ function (doc, oldDoc, userCtx) {
 * `oldDoc`
 
   If the document has been saved before, the revision that is being replaced will be available here. In the case of a document with conflicting revision, the provisional winning revision will be passed as the `oldDoc` parameter. Read more about [[Conflict Detection and Mangement]].
-
-* `userCtx`
-
-  This is an object that contains details about the currently authenticated user. It has these fields:
-
-  * `name`
-
-    This is the name of the user, which will be unique across the database, and which should not change over time. A common use for this field is to ensure that a field like `doc.author` is the same as `userCtx.name` so that it's not possible to impersonate another user by writing a document which lists someone else as the author. If the user is not authenticated, the name field will contain `""` -- an empty string.
-
-  * `roles`
-
-    This field is an array of strings which the administrator can associate with a user. So for instance you can add the role `"manager"` to some of your users, and then grant access to some channels to all managers without having to grant it to all of them individually. In general granting channel access to roles instead of individual users will result in Sync Gateway maintaining more parsimonious internal data structures, giving improved performance. The reason `roles` is available here, is so you can also use role membership to control what kind of documents a user can write.
-
-  * `channels`
-
-    This field allows you to peek at the channels a given user can read from. Because the sync function determines which channels a document lands in, it can also prevent the user from writing to channels they can't access (if you choose.) Note that by default a user can write to any channel, even those they can't read.
 
 ## Sync Function Calls
 
@@ -72,11 +56,15 @@ The `channel` call routes the document to the named channel. It accepts either a
 As a convenience, it is legal to call `channel` with a `null` or `undefined` argument; it simply does nothing. This allows you to do something like `channel(doc.channels)` without having to first check whether `doc.channels` exists.
 
 ```javascript
-function (doc, oldDoc, userCtx) {
+function (doc, oldDoc) {
   if (doc.published) {
     channel("public");
   } else {
-    channel("drafts-" + userCtx.name);
+    if (doc.author) {
+       requireUser(doc.author)
+       channel("drafts-" + doc.author);
+    }
+
   }
 }
 ```
@@ -101,7 +89,7 @@ As a convenience, either argument may be `null` or `undefined`, in which case no
 Here is an example function which grants access to a channel for all the users listed on a document:
 
 ```javascript
-function (doc, oldDoc, userCtx) {
+function (doc, oldDoc) {
   if (doc.members && doc.channel_name) {
     access(doc.members, doc.channel_name);
   }
@@ -115,8 +103,6 @@ function (doc, oldDoc, userCtx) {
 If a user name in an `access` call begins with the prefix `role:`, the rest of the name is interpreted as a role, not a user. The call then grants access to the channel(s) for _all_ users with that role.
 
 ### Grant a user a role
-
-**NOTE:** Currently [June 6 2013] this feature exists only in the `scalable` branch. It will soon be merged into `master`.
 
 The `role` call grants a user a role, indirectly giving them access to all channels granted to that role. It can also affect the user's ability to revise documents, if the access function requires role membership to validate certain types of changes.
 
@@ -141,4 +127,3 @@ Some examples:
 ### Putting it all together
 
 The best resource to see a full example is [the Chat App Data Model article](https://github.com/couchbaselabs/CouchChat-iOS/wiki/Chat-App-Data-Model).
-
