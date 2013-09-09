@@ -26,7 +26,7 @@ It also provides a mechanism called _channels_ that makes it feasible to share a
 
 * Can't currently operate on pre-existing Couchbase buckets with app data in them. (The gateway has its own document schema and needs to create and manage documents itself.) You can migrate existing data by creating a new bucket for the gateway and then using its REST API to PUT your documents into it.
 * Only a subset of the CouchDB REST API is supported: this is intentional. The gateway is _not_ a CouchDB replacement, rather a compatible sync endpoint.
-* Explicit garbage collection is required to free up space, via a REST call to `/_vacuum`. This is not yet scheduled automatically, so you'll have to call it yourself.
+* Explicit garbage collection is required to free up space, via a REST call to `/_compact`. This is not yet scheduled automatically, so you'll have to call it yourself.
 * Document IDs longer than about 180 characters will overflow Couchbase's key size limit and cause an HTTP error.
 
 ### Architecture
