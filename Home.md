@@ -15,7 +15,11 @@ Here are the pages that go into the official docs.
 * [[Scaling Sync Gateway]]
 * [[Troubleshooting]]
 
-There are also pages for design and implementation questions:
+Additional documentation / release-notes:
+
+* [[SSL Support]]
+
+There are also pages for design and implementation questions -- caveat emptor, these may be obsolete or may never even have been implemented.
 
 * [[Multi-Channel Replication]]
 * [[Schema]]
