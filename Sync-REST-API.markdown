@@ -1,7 +1,3 @@
-# Sync REST Protocol
+The content of this wiki page has moved to [the official Couchbase Sync Gateway documentation](http://docs.couchbase.com/sync-gateway/#sync-rest-api).
 
-The sync takes place over HTTP and JSON. [Perhaps the best documentation of the protocol is on the Couchbase Lite wiki](https://github.com/couchbase/couchbase-lite-ios/wiki/Replication-Algorithm). 
-
-Using web standards means mobile networks are built to handle our sync protocol. 
-
-Click here if you want to see [the URL mappings in the Sync Gateway source code.](https://github.com/couchbaselabs/sync_gateway/blob/master/rest/rest.go#L704)
+If you would like to contribute changes to the documentation, please file a pull request against [this content in the documentation repository](https://github.com/couchbaselabs/docs-ng/blob/master/content/sync-gateway/sg-5200-sync-rest.markdown).
