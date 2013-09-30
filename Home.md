@@ -1,27 +1,26 @@
 Welcome to the Sync Gateway wiki!
 
-Here are the pages that go into the official docs.
+This is the place to discuss development and contribution to Couchbase Sync Gateway. You'll find pages about codign style and running the tests. There are also pages about experimental features (either things that are still in the design phase, or things that are checked in on a branch.) As the features become adopted into the product, their content will move to [official documentation](http://docs.couchbase.com/sync-gateway/). So think of this wiki as the cutting edge for contributors.
 
-* [[Introduction to Sync Gateway]]
-* [[Installing and Upgrading]]
-* [[Administration Basics]]
-* [[Channels Access Control and Data Routing w Sync Function]]
-* [[Sync Function API]]
-* [[Authentication]]
+
+### Future Feature development:
+
 * [[Couchbase Server Smart Client SDKs]]
-* [[Admin REST API]]
-* [[Sync REST API]]
 * [[Changes Worker Pattern]]
-* [[Scaling Sync Gateway]]
-* [[Troubleshooting]]
-
-Additional documentation / release-notes:
-
 * [[SSL Support]]
+
+### Contributing
+
+Before you create a pull request, you should [join the mailing list](https://groups.google.com/forum/#!forum/mobile-couchbase) as well as check these pages out:
+
+* [[Filing Bugs]]
+* [[Running the Tests]]
+* [[Sign the Contributor License Agreement]]
+
+### Design Notes
 
 There are also pages for design and implementation questions -- caveat emptor, these may be obsolete or may never even have been implemented.
 
 * [[Multi-Channel Replication]]
 * [[Schema]]
 * [[Shared-Nothing Deployment]]
-* [[Smart Client SDK Access]]
