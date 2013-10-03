@@ -20,6 +20,8 @@ Partial support for this has been added (on 2-3 Oct 2013, by commits 5fe3df7 and
 
 You enable this support by adding a new database-level property `"importDocs"` to your config file. If set to `true`, unversioned documents will be detected when the gateway starts up (before it starts serving to clients) and sync metadata will be added. If set to `"continuous"`, the gateway will watch for new documents that don't contain sync metadata, and add it immediately.
 
+If you enable `CRUD` logging (command-line flag `-log=CRUD`), you'll see lines logged when documents are imported.
+
 ## Open Questions
 
 Q: An existing application, say one written in .NET, may have created these JSON documents mapping from a POCO (plain old C# object).  If the user starts using this with Sync Gateway, a _sync field may be added to the document, but it'll silently be erased when the existing app uses it.  How shall we handle this?  It's not good to ask that .NET user to have to change their application to access their data with Sync Gateway if there is another option.
