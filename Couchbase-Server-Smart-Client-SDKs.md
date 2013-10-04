@@ -28,12 +28,18 @@ Q: An existing application, say one written in .NET, may have created these JSON
 
 A: There's no alternative, unless we make some deep changes to Couchbase Server, because the metadata has to live in the document and we can't recover from a client deleting it.
 
+Followup Response: I believe that the changes (1) aren't so deep and (2) are probably necessary sooner rather than later. 
+
 Q: We went through significant last minute changes before Couchbase 2.0 Beta where we removed _metadata fields.  Why are we re-adding them now?
 
 A: Couchbase's support for document metadata is limited to a few specific fields; there's no place to stuff JSON into it. Also, metadata is stored internally to b-tree nodes so it's very limited in size, while we may need to store a fairly large amount of sync data.
+
+Followup Response: It seems that's mostly a function of implementation, right?  If there has to be a lot of "sync" data, it could live with the document and the info in the b-tree could be a pointer it would seem.
 
 Q: What is meant by "an integrated solution?"
 
 Q: How can the restriction "they must use JSON documents" be achieved?  A great many applications run on Couchbase Server already and do not use JSON documents.  Perhaps you mean Sync Gateway would work with only those values detected to be JSON?
 
 A: Yes, we ignore documents that aren't parseable as JSON. They can co-exist in the same bucket, they just won't be visible to mobile clients.
+
+Followup Response: Seems fair.
