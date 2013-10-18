@@ -2,7 +2,7 @@
 
 # Data Documents
 
-Data documents are the documents stored via the CouchDB API. They're stored directly as Couchbase documents. The document IDs are unaltered; we just restrict them from starting with an underscore, so that we can reserve such IDs for other types of internal documents.
+Data documents are the documents stored via the REST API. They're stored directly as Couchbase documents. The document IDs are unaltered; we just restrict them from starting with an underscore, so that we can reserve such IDs for other types of internal documents.
 
 Internally a data document has an extra top-level property named `_sync` added. This is not visible to clients, just used internally. Its structure is defined by the type `syncData` declared in `db/document.go`. In JSON form in the database, it looks like this:
 
@@ -62,11 +62,11 @@ The keys are user IDs and the values are arrays of channel IDs.
 
 # Attachment Documents
 
-CouchDB-style attachments are stored as individual documents in the database. The document ID of an attachment is of the form `_sync:att:sha1-` followed by the base64 encoding of the SHA-1 digest of the attachment's data. (See `db/attachment.go`.) The body of the document is nothing more than the raw binary data of the attachment.
+Binary attachments are stored as individual documents in the Couchbase Server bucket. The document ID of an attachment is of the form `_sync:att:sha1-` followed by the base64 encoding of the SHA-1 digest of the attachment's data. (See `db/attachment.go`.) The body of the document is nothing more than the raw binary data of the attachment.
 
 (Note that this is a content-addressable store. A single attachment document may be associated with multiple documents as long as its data is the same, even if the metadata given it in those documents differs.)
 
-A data documents refers to its attachments via the standard `digest` properties in its `_attachments` CouchDB metadata field.
+A data documents refers to its attachments via the standard `digest` properties in its `_attachments` JSON metadata field.
 
 # User/Role Documents
 
@@ -95,7 +95,7 @@ A user has additional fields:
 
 # Local Documents
 
-CouchDB has a concept of "local" documents -- any document with an ID starting with `_local/` is stored separately (outside the normal b-tree), has no revision history, is not indexed by any views, and will never be replicated. Local documents are a somewhat obscure feature, but the CouchDB replication protocol uses them to store checkpoints, so it's necessary to support them.
+Couchbase Lite has a concept of "local" documents -- any document with an ID starting with `_local/` is stored separately (outside the normal b-tree), has no revision history, is not indexed by any views, and will never be replicated. Local documents are a somewhat obscure feature, but the replication protocol uses them to store checkpoints, so it's necessary to support them.
 
 A local document is stored in a document whose name is `_sync:local:` followed by the document ID (without the `_local/` prefix.) It contains the document's JSON, plus a special `_rev` property that stores the current revision ID.
 
