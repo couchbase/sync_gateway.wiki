@@ -6,7 +6,7 @@ To start profiling, send an HTTP `POST` to `/_profile`. The body of the request 
 
 To end profiling, send another HTTP `POST` to `/_profile`, but with no `"file"` property. The profiler will dump its output to the file you initially specified.
 
-You probably don't want to turn profiling on for more than a few seconds, or the amount of generated data will get huge and hard to interpret.
+**NOTE**: You probably don't want to turn profiling on for more than a few seconds, or the amount of generated data will get huge and hard to interpret.
 
 ## Interpreting a Profile
 
