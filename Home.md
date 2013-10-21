@@ -14,6 +14,7 @@ Before you create a pull request, you should [join the mailing list](https://gro
 
 * [[Filing Bugs]]
 * [[Running the Tests]]
+* [[Profiling]] to identify performance problems
 * [[Sign the Contributor License Agreement]]
 
 ### Design Notes
