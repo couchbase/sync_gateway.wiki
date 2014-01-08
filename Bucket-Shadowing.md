@@ -27,13 +27,13 @@ If you shut down the gateway (or it crashes), and changes are subsequently made 
 
 ## Q & A
 
-**Q:** Doesn't this double the storage required?
+**Q:** Doesn't this double the storage required?  
 **A:** Yes, unfortunately. (Actually it's a little more than doubling because of the extra revision-history metadata.) In the future we may be able to avoid storing a copy of the document body in the gateway.
 
-**Q:** Does the bucket used by the gateway have to be on the same Couchbase server as the app bucket?
+**Q:** Does the bucket used by the gateway have to be on the same Couchbase server as the app bucket?  
 **A:** No. In fact, there's probably a performance benefit to having them on separate servers, because the gateway's traffic won't be putting a load on the main server. (You could view the gateway as being a type of caching proxy for mobile clients.)
 
-**Q:** What happens if the app updates a doc in the bucket at the same time that a mobile client pushes a change to it?
+**Q:** What happens if the app updates a doc in the bucket at the same time that a mobile client pushes a change to it?  
 **A:** In the gateway's database you get a conflict, just as if two clients had changed the document. Both revisions exist, and one will be (arbitrarily) picked as the default. The default revision will be copied back to the app bucket. When a client resolves the conflict by adding or deleting revisions, the resolved revision will be copied to the app bucket.
 
 ***
