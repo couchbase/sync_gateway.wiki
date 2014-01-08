@@ -1,6 +1,31 @@
 # Bucket Shadowing
 
-*Jens Alfke — 18 Oct 2013*
+**Bucket Shadowing** allows the Sync Gateway to serve an existing Couchbase Server bucket, making the contents of that bucket syncable with mobile clients. Actually this isn't completely true -- rather than directly serving the bucket, the gateway manages its own "shadow" bucket that contains the same documents but with the extra revision history metadata it needs. (For complicated reasons it can't store that metadata directly in the original bucket, because your Couchbase app already writes to those documents and the changes would conflict.)
+
+Bucket shadowing is actually a different style of sync that operates between your app bucket and the gateway's shadow bucket. Every time your app changes a document, the gateway detects that and copies the change into its bucket as a new revision of the version-tracked document. And every time a mobile client revises a gateway document, the current revision is saved to your app bucket.
+
+## Configuration
+
+We assume you already have a Couchbase Server with a bucket whose contents you want to make syncable.
+
+You'll need another Couchbase bucket to act as the Sync Gateway's shadow. This doesn't have to be on the same server, although that's the most convenient way to do it. The two servers just have to be mutually reachable.
+
+Configure the Sync Gateway as per the existing documentation. Then in your JSON configuration add a new property called `shadow` to the database configuration object; its value must be an object with properties `server` and `bucket`, representing the location of the app bucket to shadow:
+
+    "shadow": {
+        "server": "http://localhost:8091",
+        "bucket": "myapp"
+    }
+
+NOTE: If you're running a cluster of multiple sync gateways serving the same database, make sure that you only add the `shadow` property to _one_ gateway's configuration. Otherwise you'll have multiple gateways simultaneously trying to copy documents to and from the app bucket, which will result in collisions.
+
+You may also want to add the key `"Shadow"` to the top-level configuration's `"log"` property, to get logging output from the shadowing task.
+
+When you start the gateway, it will run through the app bucket's history (its tap feed) copying any new or changed documents into the gateway database. Depending on how large the bucket is, this may take a while. (Unfortunately there's no way to bypass this on subsequent launches of the gateway, due to limitations of the tap feed implementation.)
+
+***
+
+*OLD DESIGN NOTES — 18 Oct 2013*
 
 This is a third proposed solution to the problem of letting Couchbase Server apps coexist with the Sync Gateway (the dreaded issue #7.) I think it's better, and probably easier to implement, than either of the two others we've talked about.
 
