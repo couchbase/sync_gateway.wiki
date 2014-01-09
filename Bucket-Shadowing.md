@@ -17,6 +17,8 @@ Configure the Sync Gateway as per the existing documentation. Then in your JSON 
         "bucket": "myapp"
     }
 
+You can optionally add a `"doc_id_regex"` property, whose value must be a regular expression: only document IDs / keys matching this regex will be transferred (in either direction).
+
 NOTE: If you're running a cluster of multiple sync gateways serving the same database, make sure that you only add the `shadow` property to _one_ gateway's configuration. Otherwise you'll have multiple tasks simultaneously trying to copy the same documents to and from the app bucket, which will result in collisions.
 
 You may also want to add the key `"Shadow"` to the top-level configuration's `"log"` property, to get logging output from the shadowing task.
