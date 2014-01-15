@@ -5,8 +5,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 
 ### Future Feature Development:
 
-* [[Couchbase Server Smart Client SDKs]]
-* [[SSL Support]]
+* [[Bucket Shadowing]]
 
 ### Contributing
 
