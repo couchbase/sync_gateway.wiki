@@ -24,3 +24,4 @@ There are also pages for design and implementation questions -- caveat emptor, t
 * [[Schema]]
 * [[Shared-Nothing Deployment]]
 * [[Changes Worker Pattern]]
+* "[[Bulk GET]]" replication protocol extension
