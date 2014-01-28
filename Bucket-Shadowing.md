@@ -4,6 +4,10 @@
 
 Bucket shadowing is actually a different style of sync that operates between your app bucket and the gateway's shadow bucket. Every time your app changes a document, the gateway detects that and copies the change into its bucket as a new revision of the version-tracked document. And every time a mobile client revises a gateway document, the current revision is saved to your app bucket.
 
+## Availability
+
+Bucket shadowing was added on Jan 9 2014 (commit 70f92fd). It is _not_ available in beta 2. Until a newer release is available you'll need to check out and build the Gateway yourself.
+
 ## Configuration
 
 We assume you already have a Couchbase Server with a bucket whose contents you want to make syncable.
