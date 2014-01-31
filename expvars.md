@@ -23,7 +23,6 @@ Variables reported by the low-level memcached API (`gomemcached` package)
 | "channelLogAppends" | Number of times entries were written to channel logs using an APPEND operation |
 | "channelLogCacheHits"| Number of requests for channel-logs that were fulfilled from the in-memory cache |
 | "channelLogCacheMisses"| Number of requests for channel-logs that had to be fetched from the database server |
-| "channelLogInvalidates"| Number of times the channel-log cache was invalidated |
 | "channelLogRewrites" | Number of times entries were written to channel logs using a SET operation (rewriting the entire log) |
 | "channelLogRewriteCollisions" | Number of collisions while attempting to rewrite channel logs using SET |
 | "document_gets"| Number of times a document was read from the database |
