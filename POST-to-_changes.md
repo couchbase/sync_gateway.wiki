@@ -6,7 +6,7 @@ The parameters to `_changes` can be arbitrarily large. In particular, some serve
 
 This can cause problems with HTTP gateways or proxies that impose limits on URL length. The request may be rejected, causing replication to fail.
 
-Another issue is that some servers or intermediate proxies may log all request URLs, which presents possible privacy concerns if sensitive data is contained in filter parameters (such as channel names in the case of the Sync Gateway.)
+The POST format also makes it more straightforward to send filter parameter values that are types other than strings. In some cases there is a convention of JSON-encoding a filter parameter, but this can create ambiguities, for example whether `?foo=123` has a number or a string as a value. It also results in long and human-unreadable URLs as JSON punctuation gets percent-encoded.
 
 ## Request Format
 
