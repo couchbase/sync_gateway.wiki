@@ -1,4 +1,4 @@
-The Couchbase Sync Gateway allows the POST method to be used with `/db/_changes`. The parameters are passed in the request body rather than as URL queries.
+The Couchbase Sync Gateway allows the POST method to be used with `/db/_changes`. The parameters are passed in the request body (as JSON) rather than as URL queries.
 
 ### Why is this necessary?
 
