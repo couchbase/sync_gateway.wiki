@@ -21,3 +21,9 @@ The URL query parameters normally appended to `_changes` are omitted (and the se
 
 * Parameter names are unchanged.
 * Values should be expressed in native JSON, not necessarily as strings: for example, `heartbeat`'s value should be a number, and `include_docs` a boolean. The value of `since` should be exactly as returned in the `last_seq` property in the server's previous response.
+
+## Compatibility
+
+This feature was added to the Couchbase Sync Gateway (and Couchbase Lite for iOS) _after_ the 1.0 beta 2 release. It will be present in the 1.0 release and onwards.
+
+No other implementations are known.
