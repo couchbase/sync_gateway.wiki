@@ -1,4 +1,4 @@
-** This is a brainstorm, not a real spec or feature **
+**This is a brainstorm, not a real spec or feature! —Jens, 13 Feb 2014**
 
 I've had some ideas recently on how to greatly simplify change-tracking and changes-feed generation. These take advantage of the fact that we're listening on a TAP feed.
 
