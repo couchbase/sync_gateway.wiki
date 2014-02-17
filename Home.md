@@ -17,7 +17,7 @@ Before you create a pull request, you should [join the mailing list](https://gro
 * [[Filing Bugs]]
 * [[Running the Tests]]
 * [[Profiling]] to identify performance problems
-* [[Sign the Contributor License Agreement]]
+* [Sign the Contributor License Agreement](http://review.couchbase.org/#/settings/agreements)
 
 ### Design Notes
 
