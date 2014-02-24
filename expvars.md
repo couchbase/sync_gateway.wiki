@@ -14,6 +14,17 @@ Variables reported by the Couchbase SDK (`go_couchbase` package)
 
 Variables reported by the low-level memcached API (`gomemcached` package)
 
+### syncGateway_changeCache
+
+| Variable Name | Description |
+| ------------- |-------------|
+|"maxPending" | Max number of sequences waiting on a missing earlier sequence number|
+|"lag-tap-0000ms"|Histogram of delay from doc save till it shows up in Tap feed|
+|"lag-queue-0000ms"|Histogram of delay from Tap feed till doc is posted to changes feed|
+|"lag-total-0000ms"|Histogram of total delay from doc save till posted to changes feed|
+|"outOfOrder"|Number of out-of-order sequences posted|
+|"view_queries"|Number of queries to `channels` view|
+
 ### syncGateway_db
 
 | Variable Name | Description |
