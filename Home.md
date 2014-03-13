@@ -8,6 +8,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 
 ### Future Feature Development:
 
+* [[Beta 3 Changes]]
 * [[Bucket Shadowing]]
 
 ### Contributing
