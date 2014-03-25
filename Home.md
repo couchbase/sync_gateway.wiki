@@ -16,6 +16,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 Before you create a pull request, you should [join the mailing list](https://groups.google.com/forum/#!forum/mobile-couchbase) as well as check these pages out:
 
 * [[Filing Bugs]]
+* A guide to the [[source files]]
 * [[Running the Tests]]
 * [[Profiling]] to identify performance problems
 * [Sign the Contributor License Agreement](http://review.couchbase.org/#/settings/agreements)
