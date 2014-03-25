@@ -62,6 +62,21 @@ The big kahuna, implements the Sync Gateway's functionality.
 
 HTTP handlers that implement the Gateway's REST API, and the startup code.
 
+* admin_api.go: Various HTTP handlers for the admin API, such as configuring databases and accessing users and roles.
+* api.go: HTTP handlers for high-level resources like `/`. (Most of these have become admin-only.)
+* bulk_api.go: Handlers for `_all_docs`, `_bulk_docs`, `_bulk_get`, and some admin utilities for dumping data.
+* changes_api.go: Handles `_changes` feeds.
+* config.go: Reads the Gateway's JSON config files, parses command-line arguments, and starts the HTTP listeners.
+* debug.go: Some debugging tools like the `/_expvar` handler.
+* doc_api.go: Handlers for CRUD operations on documents and attachments.
+* encoded_response_writer.go: Implements GZip compression of HTTP responses.
+* facebook.go: Facebook authentication handler.
+* handler.go: A struct representing an HTTP request that wraps the `http.Request` and `http.ResponseWriter` objects as well as the `Database` the request operates on. All the HTTP handlers are implemented as methods on this struct.
+* persona.go: Mozilla Persona authentication handler.
+* routing.go: Sets up the routing from incoming request methods/URLs to handlers.
+* server_context.go: A long-lived object that represents a database being served.
+* session_api.go: HTTP handlers for cookie-based login sessions.
+
 ## Dependencies
 
 There are a number of dependent Go packages. Rather than use the regular Go package manager (`go get`), which always updates packages to the latest revision available, we add them to the Git repo as submodules, so we can control exactly which revisions we use.
