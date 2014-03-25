@@ -38,7 +38,29 @@ Manages users and roles and their persistent storage.
 
 ### db
 
+The big kahuna, implements the Sync Gateway's functionality.
+
+* assimilator.go: Optional task that detects un-versioned documents added to the bucket by a Couchbase Server client and adds `_sync` metadata to them. (Deprecated in favor of bucket shadowing.)
+* attachment.go: Manages converting between saved attachment blobs and a document's `_attachments` dictionary. Also parses and generates MIME multipart bodies from documents.
+* change_cache.go: In-memory cache of recent database changes, and low-level generator of change feeds.
+* change_listener.go: A goroutine that listens to the bucket's Tap feed to detect changes to documents.
+* changes.go: Generates changes feeds for the REST API to serve.
+* changes_view.go: Runs a view query to generate feeds for changes that are too old to be in the cache anymore.
+* channel_cache: Subcomponent of `changeCache` that tracks changes on a single channel.
+* crud.go: High-level methods for Creating, Reading, Updating, Deleting documents.
+* database.go: The `Database` and `DatabaseContext` structs that represent a Sync Gateway database. (These are sort of misnamed. `DatabaseContext` does most of the work; `Database` is just a wrapper around it that remembers what user is accessing the database so it can do access-control checks.)
+* document.go: The `document` struct that represents the JSON structure of a single document with its metadata.
+* revision.go: Stores older revisions in separate Couchbase documents, and has a variety of functions for working with document revisions.
+* revision_cache.go: An in-memory cache of recently-used revision bodies.
+* revtree.go: `RevTree`, a representation of a document's revision history that serializes to JSON. (A subcomponent of a `document`.)
+* sequence_allocator.go: Manages a persistent atomic counter for allocation of revision sequence numbers.
+* shadower.go: Runs document shadowing for a database. Watches the database and the external bucket and propagates changes from one to the other.
+* special_docs.go: Implementation of "local" documents, which are used by client replicators to store checkpoints (and really not for anything else.)
+* statistics.go: `Statistics` struct, which tracks usage count of a resource, such as the _changes feed.
+
 ### rest
+
+HTTP handlers that implement the Gateway's REST API, and the startup code.
 
 ## Dependencies
 
