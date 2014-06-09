@@ -6,6 +6,8 @@ Now you can write a script to consume these channels and take action based on th
 
 There are [existing libraries to handle a changes feed with a worker process.](https://github.com/iriscouch/follow)
 
+Your workers should be idempotent or you should track the last_seq somewhere durable.
+
 ## State Machine Document Pattern
 
 The way to think of your documents when you are using them in a changes-driven worker process, is as a state machine. So maybe you have complex business logic to run when adding someone to a project. So not only does the new project member have to be invited to the project, the accepted invitation has to be approved by two layers of management. Yay management.
