@@ -10,6 +10,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 
 * [[Beta 3 Changes]]
 * [[Bucket Shadowing]]
+* [[Custom Auth Proxy]]
 
 ### Contributing
 
