@@ -1,4 +1,3 @@
-
 ## Problem
 
 Applications that need to do custom auth (eg, against an LDAP server), need to do a lot of work that could otherwise be avoided if something was provided in Sync Gateway and Couchbase Lite that did some of the heavy lifting for them.
@@ -11,6 +10,7 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 * The Sync Gateway could set session cookies on the response if needed, which Couchbase Lite would automatically pick up and use in replication.
 * If needed, before returning the response to an incoming proxied request from Couchbase Lite, the App Server could synchronously make a request to the Sync Gateway admin port to create a user.
 
+_(Notes: The gateway needs to know what user ID to log in. Either that needs to be returned from the app server (as part of a JSON response body?) or it needs to be a known field of the initial user request. Probably the former is more flexible. Also, I don't think the app server should need to create a user account manually. If it signals success, but the gateway doesn't already have a user account with that ID, it can just create a new one. --Jens)_
 
 ## Hypothetical Case Study: Widgets Inc, Enterprise App
 
