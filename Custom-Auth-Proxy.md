@@ -23,6 +23,8 @@ _(Notes: The gateway needs to know what user ID to log in. Either that needs to 
 
 ![screenshot](http://cl.ly/image/2U3R1P0Q0j0z/BasicAuthCustomAuth.png)
 
+_(Notes: I don't think it makes sense to do basic auth this way. The gateway has to store the user's password, which can then go out of sync with the remote auth system. --Jens)_
+
 ## Second pass: Session Based Auth
 
 They realize that they want to force users to login every 48 hours, and so they decide to enforce that on the Sync Gateway level.  Here's how the interaction looks after that change:
