@@ -4,6 +4,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 
 ### Documentation
 
+* [README](https://github.com/couchbase/sync_gateway/blob/master/README.md)
 * [Official Docs](http://developer.couchbase.com/mobile/develop/guides/sync-gateway/index.html)
 * [[Example Configs]]
 
