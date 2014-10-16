@@ -3,3 +3,4 @@
 * [CouchChat](https://github.com/couchbaselabs/CouchChat-iOS/blob/master/sync-gateway-config.json)
 * [Couchbase Connect Conference App](https://github.com/FireflyLogic/couchbase-connect-14/blob/master/sync_gateway_config.json)
 * [Enterprise CRM](https://github.com/couchbaselabs/Couchbase-Lite-Demo-CRM/blob/master/CBLiteCRM/sync_function.js)
+* [Chess Park](https://github.com/adamcfraser/chess-park/blob/master/chessParkConfig.json)
