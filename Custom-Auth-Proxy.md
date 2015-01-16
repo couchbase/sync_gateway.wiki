@@ -49,7 +49,7 @@ email:
 
 Widgets Inc want users to login every 48 hours, and so they decide to enforce that on the Sync Gateway level.  Here's how the interaction looks:
 
-![screenshot](http://cl.ly/image/1r0c0l3d0v03)
+![screenshot](http://cl.ly/image/1r0c0l3d0v03/SessionBasedCustomAuth.png)
 
 ## Related
 
