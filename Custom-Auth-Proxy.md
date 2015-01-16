@@ -30,10 +30,10 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 
     If a user record with the same name does already exist Sync Gateway will update the record with the  following properties from the JSON document:
 
-    *admin_channels:
-    *admin_roles:
-    *disabled:
-    *email:
+    * admin_channels:
+    * admin_roles:
+    * disabled:
+    * email:
 
 * After receiving a successful response the Sync Gateway will create a new session for user and set the session cookie on the response which Couchbase Lite would automatically pick up and use in replication.
 
