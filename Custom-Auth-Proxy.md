@@ -5,6 +5,7 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 ## Proposal
 
 * Add a new endpoint to Sync Gateway endpoint called `/{db}/_custom_auth`, which would proxy HTTP requests to a pre-configured App Server URL.
+* This endpoint will support Session Based Auth, basic auth might be supported in a later update.
 * The Sync Gateway would treat the request as a "blob" and simply pass it along to the App Server.
 * The App Server would return a status code that indicate whether the custom auth attempt was successful (eg, 200 if successful, or 401 Unauthorized if failed).
 * If successful the App Server must return a JSON document containing the standard Sync Gateway user creation properties.
@@ -29,10 +30,10 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 
     If a user record with the same name does already exist Sync Gateway will update the record with the  following properties from the JSON document:
 
-    admin_channels:
-    admin_roles:
-    disabled:
-    email:
+    *admin_channels:
+    *admin_roles:
+    *disabled:
+    *email:
 
 * After receiving a successful response the Sync Gateway will create a new session for user and set the session cookie on the response which Couchbase Lite would automatically pick up and use in replication.
 
@@ -44,7 +45,6 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 * When the user opens the app, the first thing they will be presented with is a login screen.
 * They already have a Microsoft Active directory server that contains all users in their org.
 
-* This proposal is for Session Based Auth
 
 Widgets Inc want users to login every 48 hours, and so they decide to enforce that on the Sync Gateway level.  Here's how the interaction looks:
 
