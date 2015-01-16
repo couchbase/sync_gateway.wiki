@@ -7,10 +7,36 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 * Add a new endpoint to Sync Gateway endpoint called `/{db}/_custom_auth`, which would proxy HTTP requests to a pre-configured App Server URL.
 * The Sync Gateway would treat the request as a "blob" and simply pass it along to the App Server.
 * The App Server would return a status code that indicate whether the custom auth attempt was successful (eg, 200 if successful, or 401 Unauthorized if failed).
-* The Sync Gateway could set session cookies on the response if needed, which Couchbase Lite would automatically pick up and use in replication.
-* If needed, before returning the response to an incoming proxied request from Couchbase Lite, the App Server could synchronously make a request to the Sync Gateway admin port to create a user.
+* If successful the App Server must return a JSON document containing the standard Sync Gateway user creation properties.
 
-_(Notes: The gateway needs to know what user ID to log in. Either that needs to be returned from the app server (as part of a JSON response body?) or it needs to be a known field of the initial user request. Probably the former is more flexible. Also, I don't think the app server should need to create a user account manually. If it signals success, but the gateway doesn't already have a user account with that ID, it can just create a new one. --Jens)_
+The following properties are mandatory:
+
+name: The user name (the same name used in the URL path). The valid characters for a user name are alphanumeric ASCII characters and the underscore character.
+
+The following properties are optional:
+
+admin_channels: Lists the channels that the user is granted access to by the administrator. The value is an array of channel name strings.
+
+admin_roles: The roles that the user is explicitly granted access to through the Admin REST API. It contains an array of role name strings.
+
+disabled: This property is usually not included. if the value is set to true, access for the account is disabled.
+
+email: The user's email address. This property is optional, but Persona login needs it.
+
+Any other properties included in the JSON document will be ignored.
+
+If a user record with the same name does not already exist Sync Gateway will create it with the properties provided and a random value for the password.
+
+If a user record with the same name does already exist Sync Gateway will update the record with the following properties from the JSON document:
+
+admin_channels:
+admin_roles:
+disabled:
+email:
+
+
+* After receiving a successful response the Sync Gateway will create a new session for user and set the session cookie on the response which Couchbase Lite would automatically pick up and use in replication.
+
 
 ## Hypothetical Case Study: Widgets Inc, Enterprise App
 
@@ -19,17 +45,11 @@ _(Notes: The gateway needs to know what user ID to log in. Either that needs to 
 * When the user opens the app, the first thing they will be presented with is a login screen.
 * They already have a Microsoft Active directory server that contains all users in their org.
 
-## First pass: Basic Auth 
+* This proposal is for Session Based Auth
 
-![screenshot](http://cl.ly/image/2U3R1P0Q0j0z/BasicAuthCustomAuth.png)
+Widgets Inc want users to login every 48 hours, and so they decide to enforce that on the Sync Gateway level.  Here's how the interaction looks:
 
-_(Notes: I don't think it makes sense to do basic auth this way. The gateway has to store the user's password, which can then go out of sync with the remote auth system. --Jens)_
-
-## Second pass: Session Based Auth
-
-They realize that they want to force users to login every 48 hours, and so they decide to enforce that on the Sync Gateway level.  Here's how the interaction looks after that change:
-
-![screenshot](http://cl.ly/image/3E1y1T3K2J0g/SessionBasedCustomAuth.png)
+![screenshot](http://cl.ly/image/1r0c0l3d0v03)
 
 ## Related
 
