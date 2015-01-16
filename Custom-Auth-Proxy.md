@@ -9,31 +9,30 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 * The App Server would return a status code that indicate whether the custom auth attempt was successful (eg, 200 if successful, or 401 Unauthorized if failed).
 * If successful the App Server must return a JSON document containing the standard Sync Gateway user creation properties.
 
-The following properties are mandatory:
+  The following properties are mandatory:
 
-name: The user name (the same name used in the URL path). The valid characters for a user name are alphanumeric ASCII characters and the underscore character.
+    name: The user name (the same name used in the URL path). The valid characters for a user name are alphanumeric ASCII characters and the underscore character.
 
-The following properties are optional:
+  The following properties are optional:
 
-admin_channels: Lists the channels that the user is granted access to by the administrator. The value is an array of channel name strings.
+    admin_channels: Lists the channels that the user is granted access to by the administrator. The value is an array of channel name strings.
 
-admin_roles: The roles that the user is explicitly granted access to through the Admin REST API. It contains an array of role name strings.
+    admin_roles: The roles that the user is explicitly granted access to through the Admin REST API. It contains an array of role name strings.
 
-disabled: This property is usually not included. if the value is set to true, access for the account is disabled.
+    disabled: This property is usually not included. if the value is set to true, access for the account is disabled.
 
-email: The user's email address. This property is optional, but Persona login needs it.
+    email: The user's email address. This property is optional, but Persona login needs it.
 
-Any other properties included in the JSON document will be ignored.
+    Any other properties included in the JSON document will be ignored.
 
-If a user record with the same name does not already exist Sync Gateway will create it with the properties provided and a random value for the password.
+    If a user record with the same name does not already exist Sync Gateway will create it with the properties provided and a bcrypt password generated from a random value.
 
-If a user record with the same name does already exist Sync Gateway will update the record with the following properties from the JSON document:
+    If a user record with the same name does already exist Sync Gateway will update the record with the  following properties from the JSON document:
 
-admin_channels:
-admin_roles:
-disabled:
-email:
-
+    admin_channels:
+    admin_roles:
+    disabled:
+    email:
 
 * After receiving a successful response the Sync Gateway will create a new session for user and set the session cookie on the response which Couchbase Lite would automatically pick up and use in replication.
 
