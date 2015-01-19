@@ -10,7 +10,12 @@ Applications that need to do custom auth (eg, against an LDAP server), need to d
 * The App Server would return a status code that indicate whether the custom auth attempt was successful (eg, 200 if successful, or 401 Unauthorized if failed).
 * If successful the App Server must return a JSON document containing the standard Sync Gateway user creation properties e.g.
 
-`{name:"foo",admin_channels:["*"],admin_roles:["role1"],disabled:false,email:"me@example.com"}`
+    {
+      name:"foo",admin_channels:["*"],
+      admin_roles:["role1"],
+      disabled:false,
+      email:"me@example.com"
+    }
 
   The following properties are mandatory:
 
