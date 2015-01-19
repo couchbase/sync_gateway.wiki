@@ -1,3 +1,5 @@
+## THIS DOCUMENT IS OBSOLETE -- THIS ARCHITECTURE WAS REPLACED IN SPRING 2014 BY A NEWER ONE (IN-MEMORY CHANNEL CACHES.)
+
 A **channel-log** is a (Couchbase) document that stores the recent history of a channel. It contains, conceptually, the recent `_changes` feeed entries for that channel: a list of {_docid_, _revid_, _sequence_} tuples. Its timeline needs to extend at least back to the sequence "checkpoint" (the point before which all sequences have been persisted to disk and show up in views), and it will probably go back farther as an optimization.
 
 A changes feed for a channel is generated primarily from the channel-log document. If older entries are needed -- especially in the case where a new client needs to start at sequence 1 -- the gateway runs a view query on the "changes" view as it does today, and merges its output with the channel-log (because the channel-log may contain revisions that haven't been persisted yet.)
