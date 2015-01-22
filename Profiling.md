@@ -26,3 +26,4 @@ Open the file the same way: `go tool pprof /path/to/sync_gateway heap.prof`
 ## References
 
 * [Profiling Go Programs - Go blog](https://blog.golang.org/profiling-go-programs)
+* [Debugging performance issues in Go programs](https://software.intel.com/en-us/blogs/2014/05/10/debugging-performance-issues-in-go-programs)
