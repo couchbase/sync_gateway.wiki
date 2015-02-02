@@ -4,7 +4,7 @@ By default Sync gateway will write log statements to stderr.
 
 Normally stderr is redirected to a log file by starting Sync Gateway with a command similar to the following:
 
-sync_gateway sync_gateway.json 2>> sg_error.log
+    sync_gateway sync_gateway.json 2>> sg_error.log
 
 On linux the logrotate tool can be used to monitor log files and rotate them at fixed time intervals or when they reach a certain size. Below is an example of a logrotate configuration that will rotate the Sync Gateway log file once a day or if it reaches 10M in size.
 
