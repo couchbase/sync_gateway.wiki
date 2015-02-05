@@ -23,6 +23,12 @@ Send an HTTP `POST` to `/_heap`.  As with `_profile`, the body of the request sh
 
 Open the file the same way: `go tool pprof /path/to/sync_gateway heap.prof`
 
+**Curl Example**
+
+```
+curl -X POST -H "Content-Type: application/json" -d '{"file":"heap.profile"}' http://localhost:4985/_heap
+```
+
 ## References
 
 * [Profiling Go Programs - Go blog](https://blog.golang.org/profiling-go-programs)
