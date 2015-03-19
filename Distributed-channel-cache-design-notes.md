@@ -19,3 +19,5 @@ Chunks that contain all null values are not stored in CBS
 No need for compaction
 If you want to cap the total number of sequences, early chunks are simply removed and the linked list references updated.
 Readers only need to read sequences that start after their since value.
+
+For both scenarios sequenceID's should optionally point to multiple Document RevID's
