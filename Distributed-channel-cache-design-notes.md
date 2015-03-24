@@ -6,19 +6,37 @@ This imposes a high memory footprint on every Sync gateway instance and limits t
 
 
 #Distributed Cache Proposal
-This page captures the design notes for a proposed alternative distributed cache design. The goal of the distributed cache is to remove the need to every SG node in a cluster to store a cache of all applications channels. This should then allow SG to scale out to support any number of required users.
+This page captures the design notes for a proposed alternative distributed cache design.
+
+The goal of the distributed cache is to remove the need for every SG node in a cluster to store a cache  all of an applications channels. This should then allow SG to scale out to support any number of required users.
 
 A POC based on these design notes is being developed to test the viability and performance of the distributed cache vs the current in memory model.
 
 ##Distributed cache location
 The distributed cache will be stored in Couchbase Server, using a Couchbase bucket.
-The advantage of using a Couchbase bucket is that the cache is persistent, which means that there is near zero cache warmup time in the event that there is a complete system failure. The Couchbase bucket can also be configured to replicate cache data, this means that the cache will not become a single point of failure within a sync gateway cluster.
+The advantage of using a Couchbase bucket is that the cache is persistent, which means that there is near zero cache warmup time required on a system startup. A Couchbase bucket can replicate cache data across a CBS instances, so that the cache will not become a single point of failure within a sync gateway cluster.
 
 ##Data Model
 
+The cache consists of a set channels each channel contain the set of sequence ID's that are in that channel. A sequence ID either represents either a document revision being added to the channel or a document revision being remove from the channel.
+
+The cache for a single channel may consist of a single document or may be split into multiple documents, depending on the implementation chosen.
+
+For each sequence ID a separate document contains the details of the document revision (or revisions) referenced by that sequence.
+
+For each channel a separate document stores a counter for the channel, this is stored externally to the channel cache to reduce contention when accessing the counter.
+
+##Document Naming
+
+Channel Cache document represent the set of sequence ID's in the channel, a channel cache may consist of one or more blocks. Block numbers start at '0'.
+
+_cache:[channel name]:block[n]
+
+Sequence documents contain references to the document RevID's referenced by the sequence. Depending on the implementation either single or multiple RevID's may be references. If the design 
+
 _cache:seq:[sequence number]
 _cache:seq:[channel name]:[sequence number]
-_cache:[channel name]:block[n]
+
 _cache_count:[channel name]
 
 
@@ -61,5 +79,4 @@ For both scenarios sequenceID's should optionally point to multiple Document Rev
 Theoretically secondary indexes should out perform the chunked cache implementation for high load scenarios as the index can be traversed on the server without the need to transfer chunks to the client.
 
 We need to explore whether a secondary index can be built that has the functionality of the chucked cache.
-
 
