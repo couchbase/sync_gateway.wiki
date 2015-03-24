@@ -87,7 +87,7 @@ If none of the sequence ID's in a single channel cache document are in the chann
 
 The total number of sequence ID's stored in a channel cache could be capped, in this case once the limit was reached cache documents at the beginning of the cache are removed and the forward reference in the root document updated to point to the first populated cache document.
 
-There is no need for compaction as sequenceID's always exist in the contiguous cache documents, but documents with no sequenceID's set can be removed from the linked list.
+There is no need for compaction as sequenceID's always exist in the contiguous cache documents, but cache documents with no sequenceID's set can be removed from the linked list.
 
 Readers can efficiently start read sequence ID's that start after their since value, as they can seek to the since sequenceID with minimal reads.
 
