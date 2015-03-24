@@ -32,7 +32,7 @@ Channel Cache documents store the set of sequence ID's in the channel, a channel
 
 _cache:[channel name]:block[n]
 
-Sequence documents contain references to the document RevID's referenced by the sequence. Depending on the implementation a sequence ID can either represent a single or multiple RevID's. If a sequence ID only represents single RevID then the document name will only contain the sequence ID, if a sequence ID represents multiple RevID's then the document name will include the channel name as well. This is required as not all the RevID's represented by a sequence ID will be in the same channel set.
+Sequence documents contain the document RevID's referenced by the sequence ID. Depending on the implementation a sequence ID can either represent a single or multiple RevID's. If a sequence ID only represents single RevID then the document name will only contain the sequence ID, if a sequence ID represents multiple RevID's then the document name will include the channel name as well. This is required as not all the RevID's represented by a sequence ID will be in the same channel set.
 
 _cache:seq:[sequence number]
 _cache:seq:[channel name]:[sequence number]
