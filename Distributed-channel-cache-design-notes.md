@@ -84,7 +84,7 @@ A basic implementation would use enough documents to store all the possible sequ
 
 Various optimisations are possible.
 
-If none of the sequence ID's in a single channel cache document are in the channel, then that document can be committed, the previous documents forward reference would simply point to the next populated block.
+If none of the sequence ID's in a single channel cache document are in the channel, then that document can be ommitted, the previous documents forward reference would simply point to the next populated block.
 
 The total number of sequence ID's stored in a channel cache could be capped, in this case once the limit was reached cache documents at the beginning of the cache are removed and the forward reference in the root document updated to point to the first populated cache document.
 
