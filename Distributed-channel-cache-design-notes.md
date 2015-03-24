@@ -31,12 +31,15 @@ For both scenarios sequenceID's should optionally point to multiple Document Rev
 
 #Other Options
 
+##Using a set for the channel cache elements
+There is a good design for storing a set in memcached, [which is append only and uses compaction]
+(http://blog.couchbase.com/maintaining-set-memcached)
+
 ##Using secondary indexes to replace the channel cache.
 
 Theoretically secondary indexes should out perform the chunked cache implementation for high load scenarios as the index can be traversed on the server without the need to transfer chunks to the client.
 
 We need to explore whether a secondary index can be built that has the functionality of the chucked cache.
-
 
 
 
