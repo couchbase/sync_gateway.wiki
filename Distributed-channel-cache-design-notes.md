@@ -58,9 +58,11 @@ There is a good description of how to store a mutable set in memcached, which is
 
 
 ###Multiple cache documents per channel, linked list/array hybrid, with contiguous (dense) sequence entries.
-This implementation uses multiple documents for each channel cache, each document has a fixed size header, which stores a references to the next cache document. This model is based on a single linked list.
+This implementation uses multiple documents for each channel cache, there is a root document for each channel that provides cache metadata and a reference to the next cache document. The last document has a null reference to the next document to indicate that the end of the cache has been reached.
 
-Chunks consist of an array of contiguous sequence ID's, sequence ID values values consist of two bits:
+This model is based on a singly linked list, with a prefix sentinel document.
+
+Each cache document consist of an array of contiguous sequence ID's, sequence ID values values consist of two bits:
 
 Bit 1 indicates the absence or existence of the sequence in the channel
 
@@ -74,13 +76,23 @@ Bit 2 indicates whether this sequence represents an addition to the channel or a
 
 1: Document has been removed at this sequence ID
 
-Can hold all sequence ID's for a channel
-Chunks that contain all null values are not stored in CBS
-No need for compaction
-If you want to cap the total number of sequences, early chunks are simply removed and the linked list references updated.
-Readers only need to read sequences that start after their since value.
+The size of the cache documents can be configured for optimal overall performance, e.g. more smaller docs may perform better during high load read write operations.
 
-For both scenarios sequenceID's should optionally point to multiple Document RevID's
+The size of the cache documents is stored in the header document for the cache.
+
+A basic implementation would use enough documents to store all the possible sequences in a channel regardless if the sequences exist in the channel or not.
+
+Various optimisations are possible.
+
+If none of the sequence ID's in a single channel cache document are in the channel, then that document can be committed, the previous documents forward reference would simply point to the next populated block.
+
+The total number of sequence ID's stored in a channel cache could be capped, in this case once the limit was reached cache documents at the beginning of the cache are removed and the forward reference in the root document updated to point to the first populated cache document.
+
+There is no need for compaction as sequenceID's always exist in the contiguous cache documents.
+
+Readers can efficiently read sequences that start after their since sequenceID, as they can seek to that sequenceID with minimal reads.
+
+Writers can efficiently write out of order sequenceID's, as they can seek to where the sequenceID must be written with minimal reads.
 
 #Other Options
 
