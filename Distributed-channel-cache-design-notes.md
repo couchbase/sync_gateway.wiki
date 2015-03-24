@@ -28,7 +28,7 @@ For each channel a separate document stores a counter for the channel, this is s
 
 ##Document Naming
 
-Channel Cache document represent the set of sequence ID's in the channel, a channel cache may consist of one or more blocks. Block numbers start at '0'.
+Channel Cache documents store the set of sequence ID's in the channel, a channel cache may consist of one or more blocks. Block numbers start at '0'.
 
 _cache:[channel name]:block[n]
 
