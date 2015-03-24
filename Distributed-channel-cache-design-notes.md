@@ -32,31 +32,32 @@ Channel Cache document represent the set of sequence ID's in the channel, a chan
 
 _cache:[channel name]:block[n]
 
-Sequence documents contain references to the document RevID's referenced by the sequence. Depending on the implementation either single or multiple RevID's may be references. If the design 
+Sequence documents contain references to the document RevID's referenced by the sequence. Depending on the implementation a sequence ID can either represent a single or multiple RevID's. If a sequence ID only represents single RevID then the document name will only contain the sequence ID, if a sequence ID represents multiple RevID's then the document name will include the channel name as well. This is required as not all the RevID's represented by a sequence ID will be in the same channel set.
 
 _cache:seq:[sequence number]
 _cache:seq:[channel name]:[sequence number]
 
+The channel counter document format is as follows
+
 _cache_count:[channel name]
 
+##Cache Implementation options
+###Single cache document per channel, with sparse sequence entries.
 
-##Single cache document per channel, sparse entries.
+This option uses a single document for each channel cache, the cache will be limited to a maximum file size of 20MBytes.
 
-Can hold capped number of cache entries in maximum file size of 20Meg
-When limit is reached, remove lowest sequence ID's, these must be retrieved by CBS view query.
+When the file limit is reached, the lowest sequence ID's will be removed, sync Gateway will then have to retrieve these low sequence ID's using a CBS view query.
 
-Application takes on responsibility of managing cache entries:
+In this implementation Sync Gateway takes on responsibility for the following cache operations:
 
 Inserting out of order sequence ID's
 Compaction of removed sequence ID's
 Contention of multiple cache writers 
 
-There is a good description of how to store a mutable set in memcached, which is append only and implements compaction on read if necessary.
-
-(http://blog.couchbase.com/maintaining-set-memcached)
+There is a good description of how to store a mutable set in memcached, which is append only and implements compaction on read [here](http://blog.couchbase.com/maintaining-set-memcached).
 
 
-##Multiple cache documents per channel, using linked list/array hybrid.
+###Multiple cache documents per channel, using linked list/array hybrid.
 
 Can hold all sequence ID's for a channel
 Channel cache is stored in a number of file chunks, these may be 20Meg or smaller
@@ -79,4 +80,3 @@ For both scenarios sequenceID's should optionally point to multiple Document Rev
 Theoretically secondary indexes should out perform the chunked cache implementation for high load scenarios as the index can be traversed on the server without the need to transfer chunks to the client.
 
 We need to explore whether a secondary index can be built that has the functionality of the chucked cache.
-
