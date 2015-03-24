@@ -18,7 +18,7 @@ The advantage of using a Couchbase bucket is that the cache is persistent, which
 
 ##Data Model
 
-The cache contains one or more channel caches, each channel cache contains the set of sequence ID's that are in that channel. A sequence ID either represents either a document revision being added to the channel or a document revision being remove from the channel.
+The cache contains one or more channel caches, each channel cache contains the set of sequence ID's that are in that channel. A sequence ID represents either a document revision being added to the channel or a document revision being removed from the channel.
 
 The cache for a single channel may consist of a single document or may be split into multiple documents, depending on the implementation chosen.
 
