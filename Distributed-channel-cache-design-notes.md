@@ -96,7 +96,7 @@ Writers can efficiently write out of order sequenceID's, as they can seek to whe
 
 #Other Options
 
-##Hybrid approaches
+##Hybrid channel cache designs
 Alternative approaches might combine features from the two implementations described above.
 As an example a single document cache, with non-sparce sequenceID's using append only writes.
 
