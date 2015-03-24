@@ -12,7 +12,7 @@ The goal of the distributed cache is to remove the need for every SG node in a c
 
 A POC based on these design notes is being developed to test the viability and performance of the distributed cache vs the current in memory model.
 
-##Distributed cache location
+##Distributed cache storage
 The distributed cache will be stored in Couchbase Server, using a Couchbase bucket.
 The advantage of using a Couchbase bucket is that the cache is persistent, which means that there is near zero cache warmup time required on a system startup. A Couchbase bucket can replicate cache data across a CBS instances, so that the cache will not become a single point of failure within a sync gateway cluster.
 
