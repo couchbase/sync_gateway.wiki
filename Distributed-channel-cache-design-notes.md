@@ -103,6 +103,6 @@ As an example a single document cache, with non-sparce sequenceID's using append
 
 ##Using Couchbase Server secondary indexes to replace the channel cache.
 
-Theoretically secondary indexes should out perform the chunked cache implementation for high load scenarios as the index can be traversed on the server without the need to transfer chunks to the client.
+Theoretically secondary indexes should out perform the document based cache implementations for high load scenarios as indexes can be traversed on the server without the need to transfer data to the client.
 
-We need to explore whether a secondary index can be built that has the functionality of the chucked cache.
+We need to explore whether a secondary index can be built that has the functionality to support the channel cache.
