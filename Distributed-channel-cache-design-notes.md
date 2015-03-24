@@ -58,7 +58,7 @@ There is a good description of how to store a mutable set in memcached, which is
 
 
 ###Multiple cache documents per channel, linked list/array hybrid, with contiguous (dense) sequence entries.
-This implementation uses multiple documents for each channel cache, each document has a fixed size header, which stores a references to the next chunk. This model is based on a claim linked list.
+This implementation uses multiple documents for each channel cache, each document has a fixed size header, which stores a references to the next cache document. This model is based on a single linked list.
 
 Chunks consist of an array of contiguous sequence ID's, sequence ID values values consist of two bits:
 
@@ -70,9 +70,9 @@ Bit 1 indicates the absence or existence of the sequence in the channel
 
 Bit 2 indicates whether this sequence represents an addition to the channel or a removal from the channel.
 
-0: Document has been removed at this sequence ID
+0: Document has been added at this sequence ID
 
-1: Document has been added at this sequence ID
+1: Document has been removed at this sequence ID
 
 Can hold all sequence ID's for a channel
 Chunks that contain all null values are not stored in CBS
