@@ -47,3 +47,9 @@ bin/sync_gateway examples/admin_party.json
 ##Test Sync Gateway
 
 curl -X GET http://localhost:4985/db/
+
+#Known Issues
+
+Embedded Sync Gateway is using the walrus embedded DB, this DB is designed for local development and testing and does not provide write ahead logs for durability e.t.c
+
+Sync Gateway could use an Embedded ForestDB instance for durable and scalable storage/indexing. 
