@@ -1,4 +1,4 @@
-#Build and Run Sync Gateway on RPi 2
+#Running Sync Gateway on RPi 2
 
 Follow these steps to Build and Run Sync Gateway on  Raspberry Pi 2.
 
