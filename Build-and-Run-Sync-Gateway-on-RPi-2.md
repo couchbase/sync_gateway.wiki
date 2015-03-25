@@ -4,7 +4,7 @@ Follow these steps to Build and Run Sync Gateway on  Raspberry Pi 2.
 
 ##Why is this useful
 
-Couchbase mobile can support tree topologies, where local Sync Gateway instances are deployed to distributed geographical locations to provide local sync points.
+Couchbase mobile can support tree topologies, where Sync Gateway instances are deployed to distributed geographical locations to provide local sync points.
 
 These remote Sync Gateway instances can do local processing of documents and send aggregate information to a central Sync Gateway in a data centre.
 
