@@ -105,3 +105,83 @@ As an example a single document cache, with non-sparce sequenceID's using append
 Theoretically secondary indexes should out perform the document based cache implementations for high load scenarios as indexes can be traversed on the server without the need to transfer data to the client.
 
 We need to explore whether a secondary index can be built that has the functionality to support the channel cache.
+
+#Cache Writers and Readers
+
+Cache writers and readers are the objects in Sync Gateway that are responsible for interacting with the distributed cache.
+
+In the initial implementation of the POC it is assumed there is a single writer in a cluster and that there will be multiple readers servicing client _changes requests.
+
+Future implementations will support multiple writer within a cluster.
+
+##Writer Operations
+
+###AddToCache(entry LogEntry)
+
+Writes the sequence entry – contains DocId, RevId, sequence, Flags.
+
+Currently writing as JSON for simplicity, but could change that as needed
+
+For each channel:
+
+adds sequence to the cache block
+
+Does GetRaw on the appropriate block for the sequence (uses block number=uint16(sequence / cacheBlockCapacity) to get block as []byte
+
+If not found, initializes a new block
+
+Updates byte[sequence]
+
+There's some code in place for a fixed length offset at the start of the block to handle any block metadata (linked list reference) at the start of the block
+
+Does SetRaw to write the updated block
+
+this is usually the last sequence in the block (but not always, if we want to support late sequences like in issue #525)
+
+updates the cache clock.
+
+Currently I'm setting clock to the entry sequence value, only if the sequence is greater than the previous value.
+
+I think this should probably change to setting two values in the 'clock' file – the high sequence (as above), and a generic counter.
+
+This will ensure Notify gets triggered for late arriving sequences
+
+*Prune()
+    +Currently a no-op for the distributed cache.  Would remove old cache blocks based on some criteria?
+
+*Clear()
+    Currently a no-op.  Should flush the cache
+
+
+##Reader Operations
+
+###GetChanges()
+
+Calls GetCachedChanges, then does a view-based backfill if necessary
+
+###GetCachedChanges(channelName, ChangesOptions)
+
+We're caching the changes from the previous notify, to optimize when there are many continuous connections.  
+So first checks if the options.Since matches the cached notify.
+If so, returns that, otherwise…
+
+Gets the cache values (ascending)
+
+Gets the starting cache block based on the since value
+
+Sets startIndex to sequence
+
+Iterate over blocks, until nextBlock=nil
+
+Iterate within the block, from startIndex to end. 
+
+If byte[i] > 0,
+read the sequence entry (need DocId for next phase), and add to 'cacheContents'
+
+do 'removed' handling
+
+update startIndex to the start of the next block
+
+Deduplicate by iterating backwards over 'cacheContents', removing duplicate DocIDs
+
+Return 'cacheContents', to limit
