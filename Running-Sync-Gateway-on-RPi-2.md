@@ -33,7 +33,8 @@ sudo apt-get install git
 
 ##Download Sync Gateway source
 
-git clone https://github.com/couchbase/sync_gateway.git
+    git clone https://github.com/couchbase/sync_gateway.git
+    git submodule update --init --recursive
 
 ## Build Sync Gateway
 
