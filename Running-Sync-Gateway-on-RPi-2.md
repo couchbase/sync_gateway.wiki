@@ -20,7 +20,7 @@ Follow standard instructions to install Raspbian operating system
 
 ##Installing Go Lang tools on RPi
 
-    wget http://dave.cheney.net/paste/ go1.4.2.linux-arm~multiarch-armv7-1.tar.gz
+    wget http://dave.cheney.net/paste/go1.4.2.linux-arm~multiarch-armv7-1.tar.gz
     sudo tar -C /usr/local -xzf  go1.4.2.linux-arm~multiarch-armv7-1.tar.gz
 
 ##Add Go Lang tools to PATH
