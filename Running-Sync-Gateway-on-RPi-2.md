@@ -30,6 +30,7 @@ Follow standard instructions to install Raspbian operating system
 ##Install Git client 
 
 sudo apt-get install git
+sudo apt-get install bc
 
 ##Download Sync Gateway source
 
