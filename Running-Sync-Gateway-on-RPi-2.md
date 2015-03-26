@@ -39,16 +39,16 @@ sudo apt-get install bc
 
 ## Build Sync Gateway
 
-cd sync_gateway
-./build.sh
+    cd sync_gateway
+    ./build.sh
 
 ##Run Sync Gateway
 
-bin/sync_gateway examples/admin_party.json
+    bin/sync_gateway examples/admin_party.json
 
 ##Test Sync Gateway
 
-curl -X GET http://localhost:4985/db/
+    curl -X GET http://localhost:4985/db/
 
 #Known Issues
 
