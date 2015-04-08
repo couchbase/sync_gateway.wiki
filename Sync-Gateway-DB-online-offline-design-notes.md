@@ -10,8 +10,9 @@ There are a number of use cases where Admins are currently required to restart a
 
 Sync Gateway should determine when this situation is non transient and take the affected DB's offline.
 
+``
 [Adam] We should make explicit the use case that originally motivated this: Make it possible to restart/reset the Sync Gateway connection to a bucket without doing a full restart of the Sync Gateway process, to address issues like dropped TAP feeds.
-
+``
 
 #Requirements
 
@@ -22,7 +23,10 @@ Operations called on the REST API during DB state transitions should be rejected
 ##Bringing a DB online
 
 If the DB is offline because of a lost TAP feed then the DB must first be taken offline via the REST API, an appropriate status code and message will be returned.
+
+``
 [Adam] I think we only need one kind of 'offline' state for a DB - we don't need to differentiate between one that has been automatically moved offline by Sync Gateway in response to some kind of error, and one that's been administratively moved offline. However, I agree that the 'move DB online' should be rejected if the DB isn't in an offline state.
+``
 
 Config for DB instance being brought back online will be explicitly reloaded before bringing the DB online.
 
@@ -35,13 +39,22 @@ When a DB is being taken offline the following actions must be taken
 1. New REST calls on the DB are blocked and an appropriate status code returned.
 
 2. In progress _changes feeds against the DB will be terminated and an appropriate status code returned.
+
+``
 [Adam] "continuous and longpoll _changes feeds"
+``
 
 3. In progress _all_docs calls against the DB will be terminated and an appropriate status code returned.
+
+``
 [Adam] I'm not sure this is necessary - even though _all_docs requests are served by the change cache now, I don't think they run in continuous or longpoll mode.
+``
 
 Optionally when a DB is being taken offline all open requests against the DB would be terminated and and the appropriate error codes returned to the client. The current architecture may not easily support this,implementation will depend on the estimated level of effort. 
+
+``
 [Adam] I think we agreed this wasn't needed. However, we might need to consider the case where bringing the bucket offline and then back online causes unexpected behaviour for open requests (once the actual bucket connection cycled). A way to drain existing requests would be ideal, but might not be straightforward.
+``
 
 #Operations supported while a DB is offline.
 While a DB is offline the following administrative operations will still be functional.
@@ -51,9 +64,10 @@ While a DB is offline the following administrative operations will still be func
 2. PUT new config parameters for DB
 
 3. _resync: DB Should be offline when calling a resync, it is an error if DB is online when calling _resync. Taking a DB offline disconnects from it's backing store, but _resync requires a connection to underlying bucket. During _resync REST operations must remain offline.
-[Adam] We discussed that this implies that the bucket connection remains intact when a DB is moved to the offline state - all we're really doing is setting a flag to prevent subsequent incoming requests from being served.  I think this means that the bucket disconnect/reconnect happens during the 'go online' step.  This might be at cross purposes with the "load new config when going online" mentioned above.  e.g. if you wanted to update the sync function in the config .json and run resync, you'd need to go offline, go online (loads sync function), go offline, run resync, go online.  Possible approaches:
- - check for updated config at the start of resync (independent of 'go online')
- - load the updated config as part of 'go offline', instead of 'go online' (seems counter-intuitive)
+
+``
+[Adam] We discussed that this implies that the bucket connection remains intact when a DB is moved to the offline state - all we're really doing is setting a flag to prevent subsequent incoming requests from being served.  I think this means that the bucket disconnect/reconnect happens during the 'go online' step.  This might be at cross purposes with the "load new config when going online" mentioned above.  e.g. if you wanted to update the sync function in the config .json and run resync, you'd need to go offline, go online (loads sync function), go offline, run resync, go online.  Possible approaches: check for updated config at the start of resync (independent of 'go online'), load the updated config as part of 'go offline', instead of 'go online' (seems counter-intuitive)
+``
 
 ##Auto detect TAP feed offline
 
@@ -70,8 +84,9 @@ Can pass “offline”:true to REST API for “createDB” operation so that DB 
 ##Web Hooks
 
 New Bucket level events should be added to WebHooks, these could be used to trigger changes to external systems such as load balancers.
+```
 [Adam] Should be handled as a separate ticket - lower priority
-
+```
 ##Logging
 
 Additional logging should be added for the online/offline operations, these should be logged at level 'WARNING' as these operations can impact service availability.
