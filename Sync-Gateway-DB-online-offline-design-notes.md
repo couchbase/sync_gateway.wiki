@@ -38,20 +38,17 @@ State machine, taking offline disconnects from backing store, but _resync requir
 After _resync return to previous state.
 
 
-When explicitly taking a DB offline.
+##Taking a DB offline.
 
-New REST calls a blocked, existing processes are allowed to complete
+When a DB is being taken offline the following actions must be taken
 
-Need to kill in progress _changes against the bucket.
+1. New REST calls on the DB are blocked and an appropriate status code returned.
 
-Need to kill in progress _all_docs agains the bucket.
+2. In progress _changes feeds against the DB will be terminated and an appropriate status code returned.
 
+3. In progress _all_docs calls against the DB will be terminated and an appropriate status code returned.
 
-
-Lower Priority issue
-
-
-Hard kill all open requests agains the bucket.
+Optionally when a DB is being taken offline all open requests against the DB would be terminated and and the appropriate error codes returned to the client. The current architecture may not easily support this,implementation will depend on the estimated level of effort. 
 
 
 ##Auto detect TAP feed offline
