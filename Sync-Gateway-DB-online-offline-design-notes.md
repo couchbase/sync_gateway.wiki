@@ -1,7 +1,16 @@
-#Overriding Goal
+#Motivation
+There are a number of use cases where Admins are currently required to restart a Sync Gateway instance. These design notes capture how Sync Gateway will be updated so that these use cases can be completed without restarting Sync Gateway.
 
-Avoid SG shutdown and restart where possible.
+#Use Cases
+1. Admins wish to create new databases in an 'offline' state so that users can not immediately access the DB.
 
+2. Admins want to take a DB offline on one or more Sync Gateway instances without affecting the other DB's on those instances.
+
+3. It is possible for the TAP feed from Couchbase Server to become unavailable to a Sync Gateway instance, this results in no further entries appearing in the SG _changes feeds.
+
+Sync Gateway should determine when this situation is non transient and take the affected DB's offline.
+
+#Design
 
 
  Online/Offline are Idempotent operations
