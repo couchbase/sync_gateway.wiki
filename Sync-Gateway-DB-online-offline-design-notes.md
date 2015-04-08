@@ -14,28 +14,14 @@ Sync Gateway should determine when this situation is non transient and take the 
 
 ##Online/Offline operations must be Idempotent 
 
-Operations called on the REST API during DB state transitions should be rejected with appropriate return code.
+Operations called on the REST API during DB state transitions should be rejected with appropriate status code.
 
-Bringing it online
+##Bringing a DB online
 
-If we discover that it was soft offline, i.e. lost TAP feed then will require a hard take offline first.
+If the DB is offline because of a lost TAP feed then the DB must first be taken offline via the TEST API, an appropriate status code and message will be returned.
 
-We will explicitly reload config for specific DB instance as it is being brought online
+Config for DB instance being brought back online will be explicitly reloaded before bringing the DB online.
 
-Some operations may be supported while a DB is offline.
-
-
-Get DB config via REST API, add an “offline”:true/false to response.
-
-Will want to be able to pass “offline”:true to REST API “createDB” so that it is initially offline.
-
-PUT new config to DB (not persisted yet, there is an existing ticket)
-
-_resync: DB Should be offline when calling a resync, error if DB is online when calling _resync.
-
-State machine, taking offline disconnects from backing store, but _resync requires a connection to underlying bucket, REST operations remain offline.
-
-After _resync return to previous state.
 
 
 ##Taking a DB offline.
@@ -50,6 +36,14 @@ When a DB is being taken offline the following actions must be taken
 
 Optionally when a DB is being taken offline all open requests against the DB would be terminated and and the appropriate error codes returned to the client. The current architecture may not easily support this,implementation will depend on the estimated level of effort. 
 
+#Operations supported while a DB is offline.
+While a DB is offline the following administrative operations will still be functional.
+
+1. Get DB config via REST API, the response will contain the “offline”:true property.
+
+2. PUT new config parameters for DB
+
+3. _resync: DB Should be offline when calling a resync, it is an error if DB is online when calling _resync. Taking a DB offline disconnects from it's backing store, but _resync requires a connection to underlying bucket. During _resync REST operations must remain offline.
 
 ##Auto detect TAP feed offline
 
@@ -59,6 +53,9 @@ Once Sync Gateway determines that the loss of the TAP feed is impacting service 
 
 See ticket #.
 
+## Creating a DB
+
+Can pass “offline”:true to REST API for “createDB” operation so that DB is initially offline.
 
 ##Web Hooks
 
