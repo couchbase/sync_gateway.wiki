@@ -10,12 +10,11 @@ There are a number of use cases where Admins are currently required to restart a
 
 Sync Gateway should determine when this situation is non transient and take the affected DB's offline.
 
-#Design
+#Requirements
 
+##Online/Offline operations must be Idempotent 
 
- Online/Offline are Idempotent operations
-
-Ignore messages received during state transitions
+Operations called on the REST API during DB state transitions should be rejected with appropriate return code.
 
 Bringing it online
 
@@ -57,9 +56,11 @@ Hard kill all open requests agains the bucket.
 
 ##Auto detect TAP feed offline
 
-Differentiating between transient issue and permanent issue.
+Currently the SG detects when the TAP feed is not available but takes no action, Sync Gateway should differentiate between transient issues and service impacting issues with loosing the TAP feed.
 
-See other ticket.
+Once Sync Gateway determines that the loss of the TAP feed is impacting service availability it should automatically take all affected DB's offline following the standard offline operation semantics described above.
+
+See ticket #.
 
 
 ##Web Hooks
