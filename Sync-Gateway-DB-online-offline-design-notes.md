@@ -55,27 +55,29 @@ Lower Priority issue
 Hard kill all open requests agains the bucket.
 
 
-Auto detect TAP feed offline
+##Auto detect TAP feed offline
 
 Differentiating between transient issue and permanent issue.
 
 See other ticket.
 
 
-Web Hooks
+##Web Hooks
 
-Bucket level events, can be used to trigger LB changes e.t.c.
+New Bucket level events should be added to WebHooks, these could be used to trigger changes to external systems such as load balancers.
 
-Update logging
+##Logging
 
-WARNING: level messages
-
-
-Documentation
-
-Update Best Practices Guide/ Portal Docs
+Additional logging should be added for the online/offline operations, these should be logged at level 'WARNING' as these operations can impact service availability.
 
 
-Add New Ticket
+#Additional Actions
 
-Optionally add a reload config REST API, to reload all config
+##Documentation
+
+Update Best Practices Guid
+Update Developer Portal Docs
+
+##Tickets
+
+Add a reload config operation to the REST API, to reload all config for the SG instance.
