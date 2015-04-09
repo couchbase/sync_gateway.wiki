@@ -81,12 +81,6 @@ See ticket #722.
 
 Can pass “offline”:true to REST API for “createDB” operation so that DB is initially offline.
 
-##Web Hooks
-
-New Bucket level events should be added to WebHooks, these could be used to trigger changes to external systems such as load balancers.
-```
-[Adam] Should be handled as a separate ticket - lower priority
-```
 ##Logging
 
 Additional logging should be added for the online/offline operations, these should be logged at level 'WARNING' as these operations can impact service availability.
@@ -99,6 +93,8 @@ Additional logging should be added for the online/offline operations, these shou
 Update Best Practices Guide
 Update Developer Portal Docs
 
-##Tickets
+##Additional Tickets
 
 Add a reload config operation to the REST API, to reload all config for the SG instance.
+
+New Bucket level events should be added to WebHooks, these could be used to trigger changes to external systems such as load balancers.
