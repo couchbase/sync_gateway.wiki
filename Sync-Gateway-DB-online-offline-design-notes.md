@@ -38,11 +38,7 @@ When a DB is being taken offline the following actions must be taken
 
 1. New REST calls on the DB are blocked and an appropriate status code returned.
 
-2. In progress _changes feeds against the DB will be terminated and an appropriate status code returned.
-
-``
-[Adam] "continuous and longpoll _changes feeds"
-``
+2. In progress continuous, longpoll and web sockets _changes feeds against the DB will be terminated and an appropriate status code returned.
 
 3. In progress _all_docs calls against the DB will be terminated and an appropriate status code returned.
 
