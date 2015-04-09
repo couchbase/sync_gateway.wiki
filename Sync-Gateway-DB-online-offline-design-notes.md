@@ -40,12 +40,6 @@ When a DB is being taken offline the following actions must be taken
 
 2. In progress continuous, longpoll and web sockets _changes feeds against the DB will be terminated and an appropriate status code returned.
 
-3. In progress _all_docs calls against the DB will be terminated and an appropriate status code returned.
-
-``
-[Adam] I'm not sure this is necessary - even though _all_docs requests are served by the change cache now, I don't think they run in continuous or longpoll mode.
-``
-
 Optionally when a DB is being taken offline all open requests against the DB would be terminated and and the appropriate error codes returned to the client. The current architecture may not easily support this,implementation will depend on the estimated level of effort. 
 
 ``
