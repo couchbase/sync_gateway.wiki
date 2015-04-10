@@ -20,7 +20,7 @@ Operations called on a DB via the REST API during online/offline state transitio
 
 ##Bringing a DB online
 
-When a DB is brought online the following actions must be taken
+When a DB is going online the following actions must be taken
 
 1. Disconnect the DB from the underlying bucket
 
