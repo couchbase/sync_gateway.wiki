@@ -6,9 +6,7 @@ There are a number of use cases where Admins are currently required to restart a
 
 2. Admins want to take a DB offline on one or more Sync Gateway instances without affecting the other DB's on those instances. This makes it possible to restart/reset the Sync Gateway connection to a bucket without doing a full restart of the Sync Gateway process, to address issues like dropped TAP feeds.
 
-3. It is possible for the TAP feed from Couchbase Server to become unavailable to a Sync Gateway instance, this results in no further entries appearing in the SG _changes feeds.
-
-Sync Gateway should determine when this situation is non transient and take the affected DB's offline.
+3. It is possible for the TAP feed from Couchbase Server to become unavailable to a Sync Gateway instance, this results in no further entries appearing in the SG _changes feeds. Sync Gateway should automatically determine when this situation is non transient and take the affected DB's offline.
 
 #Requirements
 
