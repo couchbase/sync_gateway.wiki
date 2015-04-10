@@ -20,11 +20,17 @@ Operations called on a DB via the REST API during online/offline state transitio
 
 ##Bringing a DB online
 
-The config for a DB instance being brought back online will be explicitly reloaded prior to bringing the DB online.
+When a DB is brought online the following actions must be taken
+
+1. Disconnect the DB from the underlying bucket
+
+2. Reload the config for the DB instance being brought back online
+
+3. Reconnect the DB to the underlying bucket
 
 ##Taking a DB offline.
 
-When a DB is being taken offline the following actions must be taken
+When a DB is taken offline the following actions must be taken
 
 1. New REST calls on the DB are blocked and an appropriate status code returned.
 
@@ -32,6 +38,7 @@ When a DB is being taken offline the following actions must be taken
 
 3. (OPTIONAL) when a DB is being taken offline all open requests against the DB would be drained and the appropriate error codes returned to the client. The current architecture may not easily support this, the decision to implement will depend on the estimated level of effort vs the added value to clients.
 
+Internally the DB maintains it's connection to the underlying bucket, the connection to the bucket is cycled when the DB is brought back online. This allows some DB admin operation to be supported in the offline state.
 
 #Operations supported while a DB is offline.
 While a DB is offline the following administrative operations will still be functional.
@@ -40,11 +47,17 @@ While a DB is offline the following administrative operations will still be func
 
 2. PUT new config parameters for DB
 
-3. _resync: DB Should be offline when calling a resync, it is an error if DB is online when calling _resync. Taking a DB offline disconnects from it's backing store, but _resync requires a connection to underlying bucket. During _resync REST operations must remain offline.
+3. Run a _resync for an updated sync function
 
-``
-[Adam] We discussed that this implies that the bucket connection remains intact when a DB is moved to the offline state - all we're really doing is setting a flag to prevent subsequent incoming requests from being served.  I think this means that the bucket disconnect/reconnect happens during the 'go online' step.  This might be at cross purposes with the "load new config when going online" mentioned above.  e.g. if you wanted to update the sync function in the config .json and run resync, you'd need to go offline, go online (loads sync function), go offline, run resync, go online.  Possible approaches: check for updated config at the start of resync (independent of 'go online'), load the updated config as part of 'go offline', instead of 'go online' (seems counter-intuitive)
-``
+A DB Should be offline when calling _resync via the REST API, if the DB is online an error status code should be returned to the caller. 
+The main steps of a_resync function are:
+
+ 1. Disconnect from the underlying bucket
+ 2. Reload DB configuration to pick up new sync_function
+ 3. Reconnect to underlying bucket
+ 4. Resync all document in the DB 
+
+During a _resync operation all other REST operations will remain offline, an attempt to bring the DB online will return an error status code to the caller.
 
 ##Auto detect TAP feed offline
 
