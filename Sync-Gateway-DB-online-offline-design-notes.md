@@ -1,5 +1,5 @@
 #Motivation
-There are a number of use cases where Admins are currently required to restart a Sync Gateway instance. These design notes capture how Sync Gateway will be updated so that these use cases can be completed without restarting Sync Gateway.
+There are a number of use cases where Admins are currently required to restart a Sync Gateway instance. These design notes capture how Sync Gateway will be updated so that these use cases can be completed without requiring a restart Sync Gateway.
 
 #Use Cases
 1. Admins wish to create new databases in an 'offline' state so that users can not immediately access the DB.
