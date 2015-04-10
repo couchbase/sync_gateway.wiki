@@ -14,19 +14,13 @@ Sync Gateway should determine when this situation is non transient and take the 
 
 ##Online/Offline operations must be Idempotent 
 
-Operations called on the REST API during DB state transitions should be rejected with appropriate status code.
+A request to take a DB offline/online when the DB is already in the requested state, will have no effect, a success status code will be returned.
+
+Operations called on a DB via the REST API during online/offline state transitions should be rejected with an appropriate status code.
 
 ##Bringing a DB online
 
-If the DB is offline because of a lost TAP feed then the DB must first be taken offline via the REST API, an appropriate status code and message will be returned.
-
-``
-[Adam] I think we only need one kind of 'offline' state for a DB - we don't need to differentiate between one that has been automatically moved offline by Sync Gateway in response to some kind of error, and one that's been administratively moved offline. However, I agree that the 'move DB online' should be rejected if the DB isn't in an offline state.
-``
-
-Config for DB instance being brought back online will be explicitly reloaded before bringing the DB online.
-
-
+The config for a DB instance being brought back online will be explicitly reloaded prior to bringing the DB online.
 
 ##Taking a DB offline.
 
