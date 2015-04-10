@@ -26,7 +26,7 @@ When a DB is going online the following actions must be taken
 
 3. Reconnect the DB to the underlying bucket in defined in the reloaded config
 
-4. Reenable the processing of all REST API calls against the DB end-point
+4. Re-enable the processing of all REST API calls against the DB end-point
 
 ##Taking a DB offline.
 
