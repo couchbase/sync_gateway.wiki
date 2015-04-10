@@ -24,7 +24,7 @@ When a DB is going online the following actions must be taken
 
 2. Reload the config for the DB instance being brought back online
 
-3. Reconnect the DB to the underlying bucket
+3. Reconnect the DB to the underlying bucket in defined in the reloaded config
 
 ##Taking a DB offline.
 
