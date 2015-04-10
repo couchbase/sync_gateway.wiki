@@ -61,7 +61,7 @@ During a _resync operation all other REST operations will remain offline, an att
 
 ##Auto detect TAP feed offline
 
-Currently the SG detects when the TAP feed is not available but takes no action, Sync Gateway should differentiate between transient issues and service impacting issues with loosing the TAP feed.
+Currently the SG detects when the TAP feed is not available but takes no action, Sync Gateway should differentiate between transient issues and service impacting issues when loosing the TAP feed.
 
 Once Sync Gateway determines that the loss of the TAP feed is impacting service availability it should automatically take all affected DB's offline following the standard offline operation semantics described above.
 
@@ -69,7 +69,7 @@ See ticket #722.
 
 ## Creating a DB
 
-Can pass “offline”:true to REST API for “createDB” operation so that DB is initially offline.
+When creating a DB via REST API a caller can pass “offline”:true, Sync Gateway will create the DB but leave it in the offline state.
 
 ##Logging
 
