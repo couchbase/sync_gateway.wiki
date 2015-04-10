@@ -83,7 +83,7 @@ Additional logging should be added for the online/offline operations, these shou
 Update Best Practices Guide
 Update Developer Portal Docs
 
-##Additional Tickets
+##New Tickets
 
 Add a reload config operation to the REST API, to reload all config for the SG instance.
 
