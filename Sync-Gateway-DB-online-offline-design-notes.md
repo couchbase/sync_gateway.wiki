@@ -36,7 +36,7 @@ When a DB is taken offline the following actions must be taken
 
 2. In progress continuous, longpoll and web sockets _changes feeds against the DB will be terminated and an appropriate status code returned.
 
-3. (OPTIONAL) when a DB is being taken offline all open requests against the DB would be drained and the appropriate error codes returned to the client. The current architecture may not easily support this, the decision to implement will depend on the estimated level of effort vs the added value to clients.
+3. (OPTIONAL) when a DB is being taken offline all open requests against the DB should be drained and the appropriate error code returned to the client. The current architecture may not easily support this, the decision to implement will depend on the estimated level of effort vs the added value to clients.
 
 Internally the DB maintains it's connection to the underlying bucket, the connection to the bucket is cycled when the DB is brought back online. This allows some DB admin operation to be supported in the offline state.
 
