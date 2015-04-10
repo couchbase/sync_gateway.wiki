@@ -43,14 +43,14 @@ Internally the DB maintains it's connection to the underlying bucket, the connec
 #Operations supported while a DB is offline.
 While a DB is offline the following administrative operations will still be functional.
 
-1. Get DB config via REST API, the response will contain the “offline”:true property.
+1. Get DB config via REST API, the response will contain an “offline”:true property.
 
 2. PUT new config parameters for DB
 
 3. Run a _resync for an updated sync function
 
 A DB Should be offline when calling _resync via the REST API, if the DB is online an error status code should be returned to the caller. 
-The main steps of a_resync function are:
+The main steps of the _resync function are:
 
  1. Disconnect from the underlying bucket
  2. Reload DB configuration to pick up new sync_function
