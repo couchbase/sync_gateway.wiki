@@ -11,6 +11,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 ### Profiling and Monitoring
 
 * [[expvars]]
+* [[monitoring script]]
 
 ### Future Feature Development:
 
