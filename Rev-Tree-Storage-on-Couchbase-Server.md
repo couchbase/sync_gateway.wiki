@@ -17,7 +17,11 @@ When the document contains conflicting revisions, and has multiple branches off 
 
 ![diagram](http://couchbase-mobile.s3.amazonaws.com/images/revtrees.png)
 
+There is a slight caveat to that, in that non-leaf node revision bodies are *temporarily* stored in separate documents, with a default expiration TTL of 5 minutes.  This is described below in more detail.
+
 # Rev tree examples
+
+## Create document
 
 Create a document via Sync Gateway REST API, which results in the following Couchbase Document with a `_sync` metadata field:
 
@@ -53,6 +57,8 @@ Create a document via Sync Gateway REST API, which results in the following Couc
   "type": "test_doc"
 }
 ```
+
+## Update document
 
 Update the doc -- add a new revision which adds the doc to another channel.
 
@@ -98,7 +104,34 @@ Update the doc -- add a new revision which adds the doc to another channel.
 }
 ```
 
-Create a conflicting revision:
+At this point, the revision body of revision **1-51ba9d966e99179007b295b601b0e013** is no longer needed by the system for anything, since it is a non-leaf node and the only bodies needed for conflict resolution are those of *leaf* nodes, as mentioned above.  However, it is kept around temporarily (configurable -- 5 minutes by default), in case applications need to retrieve bodies of previous revisions for whatever reason.  
+
+The way it is kept around temporarily is by putting the revision body into a *separate document* on Couchbase Server, with a doc ID of `_sync:rev:<doc-id>:<length-of-rev-id>:<prev-rev-id>` and a default expiration TTL of five minutes.  In this particular case, the doc ID would be:
+
+```
+_sync:rev:b2193f56d5e7abc232ad9084bdb9b6b0:34:1-51ba9d966e99179007b295b601b0e013
+```
+
+and the document contents would be:
+
+```
+{
+  "channels": [
+    "NBC"
+  ],
+  "type": "test_doc"
+}
+```
+
+## Create a conflicting revision
+
+This can be done via a POST to the `_bulk_docs` endpoint, with `"new_edits": false` in the JSON body of the request.
+
+Note that:
+
+* There are now two different **2-** revisions in the **history/revs** section of the document (the winner being **2-e2**)
+* The revision body of the losing branch (**2-44**) is stored in the **history/bodymap** section
+* The channels that the revision belongs to is tracked in the **history/channels** array (mapped to revision by matching index of entry in **history/revs**)
 
 ```
 {
@@ -154,7 +187,13 @@ Create a conflicting revision:
 
 ```
 
-And, adding *another* branch to the rev tree:
+## Creating another conflict
+
+And, adding *another* branch to the rev tree, the document becomes as is shown below.
+
+Note that:
+
+* Since there are now two non-winner branches, there are two corresponding leaf-node revision bodies stored under **history/bodymap**. 
 
 ```
 {
