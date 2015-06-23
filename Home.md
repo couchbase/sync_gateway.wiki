@@ -40,3 +40,4 @@ There are also pages for design and implementation questions -- caveat emptor, t
 * "[[Bulk GET]]" replication protocol extension
 * "[[POST to _changes]]" replication protocol extension
 * [[Rev Tree Storage on Couchbase Server]]
+* [Distributed Index Design](https://github.com/couchbase/sync_gateway/tree/feature/distributed_index/docs/design/channel_index)
