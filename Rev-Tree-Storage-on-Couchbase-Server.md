@@ -9,7 +9,7 @@ Revision Trees, or "Rev Trees" for short, are required to support semantics surr
 
 * Sync Gateway enforces the Rev Tree semantics
 
-* Internally, Sync Gateway stores the Rev Tree in memory via [this structure](https://github.com/couchbase/sync_gateway/blob/47269b3f26bcdc7d80c136160e22485e6b7004c4/src/github.com/couchbase/sync_gateway/db/revtree.go#L23-L33), however when serialized to JSON it uses a more [space-efficient structure](https://github.com/couchbase/sync_gateway/blob/47269b3f26bcdc7d80c136160e22485e6b7004c4/src/github.com/couchbase/sync_gateway/db/revtree.go#L35-L45).
+* Internally, Sync Gateway stores the Rev Tree in memory via [this structure](https://github.com/couchbase/sync_gateway/blob/47269b3f26bcdc7d80c136160e22485e6b7004c4/src/github.com/couchbase/sync_gateway/db/revtree.go#L23-L33), however when serialized to JSON it uses a more [space-efficient structure](https://github.com/couchbase/sync_gateway/blob/47269b3f26bcdc7d80c136160e22485e6b7004c4/src/github.com/couchbase/sync_gateway/db/revtree.go#L35-L45).  JSON examples are shown below.
 
 # Which revision bodies are stored
 
@@ -178,7 +178,7 @@ And, adding *another* branch to the rev tree, the document becomes as is shown b
 
 Note that:
 
-* Since there are now two non-winner branches, there are two corresponding leaf-node revision bodies stored under **history/bodymap**. 
+* Since there are now two losing branches, there are two corresponding leaf-node revision bodies stored under **history/bodymap**. 
 
 ```
 {
@@ -242,9 +242,9 @@ Note that:
 
 # Storing non-leaf ancestor revisions in separate docs
 
-As mentioned above, non-leaf ancestor revisions that are no longer needed are stored temporarily, and then eventually discarded after a configurable time window (default: 5 minutes).
+As mentioned above, non-leaf ancestor revisions that are no longer needed are stored temporarily in *separate* Couchbase Server docs, and then eventually discarded after a configurable time window (default: 5 minutes).
 
-This is done by putting the revision body into a *separate document* on Couchbase Server, with a doc ID of `_sync:rev:<doc-id>:<length-of-rev-id>:<prev-rev-id>` and a default expiration TTL of five minutes.  An example of the doc ID would be:
+The doc ID used is of the form `_sync:rev:<doc-id>:<length-of-rev-id>:<prev-rev-id>`.  An example of the doc ID would be:
 
 ```
 _sync:rev:b2193f56d5e7abc232ad9084bdb9b6b0:34:1-51ba9d966e99179007b295b601b0e013
@@ -267,7 +267,6 @@ What happens under the hood:
 1. Create new Couchbase Server `_sync:rev:` doc
    * If fails, log a warning
 1. Remove the previous revision's Body from memory, since it is now in Couchbase Server
-
 
 # Pruning
 
