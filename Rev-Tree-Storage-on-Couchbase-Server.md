@@ -104,24 +104,9 @@ Update the doc -- add a new revision which adds the doc to another channel.
 }
 ```
 
-At this point, the revision body of revision **1-51ba9d966e99179007b295b601b0e013** is no longer needed by the system for anything, since it is a non-leaf node and the only bodies needed for conflict resolution are those of *leaf* nodes, as mentioned above.  However, it is kept around temporarily (configurable -- 5 minutes by default), in case applications need to retrieve bodies of previous revisions for whatever reason.  
+At this point, the revision body of revision **1-51ba9d966e99179007b295b601b0e013** is no longer needed by the system for anything, since it is a non-leaf node and the only bodies needed for conflict resolution are those of *leaf* nodes, as mentioned above.  However, it is kept around temporarily (configurable -- 5 minutes by default), in case applications need to retrieve bodies of previous revisions for whatever reason.
 
-The way it is kept around temporarily is by putting the revision body into a *separate document* on Couchbase Server, with a doc ID of `_sync:rev:<doc-id>:<length-of-rev-id>:<prev-rev-id>` and a default expiration TTL of five minutes.  In this particular case, the doc ID would be:
-
-```
-_sync:rev:b2193f56d5e7abc232ad9084bdb9b6b0:34:1-51ba9d966e99179007b295b601b0e013
-```
-
-and the document contents would be:
-
-```
-{
-  "channels": [
-    "NBC"
-  ],
-  "type": "test_doc"
-}
-```
+See the **Storing non-leaf ancestor revisions in separate docs** section below for more details.
 
 ## Create a conflicting revision
 
@@ -255,6 +240,35 @@ Note that:
 }
 ```
 
+# Storing non-leaf ancestor revisions in separate docs
+
+As mentioned above, non-leaf ancestor revisions that are no longer needed are stored temporarily, and then eventually discarded after a configurable time window (default: 5 minutes).
+
+This is done by putting the revision body into a *separate document* on Couchbase Server, with a doc ID of `_sync:rev:<doc-id>:<length-of-rev-id>:<prev-rev-id>` and a default expiration TTL of five minutes.  An example of the doc ID would be:
+
+```
+_sync:rev:b2193f56d5e7abc232ad9084bdb9b6b0:34:1-51ba9d966e99179007b295b601b0e013
+```
+
+and the document contents from the example above would be:
+
+```
+{
+  "channels": [
+    "NBC"
+  ],
+  "type": "test_doc"
+}
+```
+
+What happens under the hood:
+
+1. Get the previous revision's Body from memory
+1. Create new Couchbase Server `_sync:rev:` doc
+   * If fails, log a warning
+1. Remove the previous revision's Body from memory, since it is now in Couchbase Server
+
+
 # Pruning
 
 ## The problem that is being solved by pruning
@@ -262,16 +276,18 @@ Note that:
 ![screenshot](http://couchbase-mobile.s3.amazonaws.com/images/revtrees_pruning_problem.png)
 
 ## Pruning scenarios
+ 
+![screenshot](http://couchbase-mobile.s3.amazonaws.com/images/revtrees_colors.png)
 
-### Scenario 1: winning branch is pruned
+### Scenario 1: winning branch dictates pruning action
 
 ![diagram](http://couchbase-mobile.s3.amazonaws.com/images/revtrees_scenario.png)
  
-### Scenario 2: conflict prevents pruning
+### Scenario 2: conflict losing branch prevents pruning
 
 ![diagram](http://couchbase-mobile.s3.amazonaws.com/images/revtrees_scenario2.png)
 
-### Scenario 3: conflict losing branch is pruned
+### Scenario 3: conflict losing branch dictates pruning action
 
 ![diagram](http://couchbase-mobile.s3.amazonaws.com/images/revtrees_scenario3.png)
 
@@ -285,9 +301,9 @@ It creats a new "root revision branch" if it couldn't find a match for the anyth
 
 ## Ways in which Rev Trees can "blow up" in size
 
-* Due to conflicts that limit the prunability (**see Scenario 2 above**).  This results in storing excessive ancestor revision metadata (but the number of stored revision *bodies* are not affected by this)
+* As described in Scenario 2 above, due to conflicts that limit the prunability, excessive ancestor revision metadata will be stored (but the number of stored revision *bodies* are not affected by this)
 
-* Excessive number of conflicts (wide trees), will result in many revision bodies being stored, because:
+* As shown in the diagram below, Excessive number of conflicts (wide trees), will result in many revision bodies being stored, because:
 
     * As pruning only prunes *revision metadata*, and not bodies.
 
