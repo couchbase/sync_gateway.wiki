@@ -4,6 +4,8 @@
 Name  | Source (Client/Expvar/System) | Description | Status
 ------------- | ------------- | ------------- | ------------- 
 PushToSubscriberInteractive  | Client | Round Trip latency from client A pushing a document and client B to receive on _changes feed | OK
+PostBulkDocs | Client | The amount of time it takes for a client to complete a _bulk_docs request | OK
+TotalDocsPushed | Client | The total number of docs that have been pushed since the beginning of the performance test | OK
 Memory (RSS)  | System  | The overall "resident" memory in use by the Sync Gateway process | OK
 HeapInUse | Expvar | The size of the heap that's currently in use by the Sync Gateway process | OK
 CPU | System | The amount of CPU that is being used by the process | OK
