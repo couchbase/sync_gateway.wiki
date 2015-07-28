@@ -14,12 +14,18 @@ This guide is specifically geared towards installing Sync Gateway to run as a Sy
 
 1. Upload the tarball where you can access it from other machines.  For example, to upload to Filebin, use `curl -F file="@couchbase-sync-gateway.tar.gz" http://filebin.ca/upload.php`
 
-## Distribute tarball to another machine
+## Distribute tarball to another machine: run on command line
 
 1. Download the tarball `wget http://filebin.ca/2AE20VG9M96u/couchbase-sync-gateway.tar.gz`
 
 1. Extract it `tar xvfz couchbase-sync-gateway.tar.gz`
 
-1. Install it as a service 
+## Run as a Systemd service (optional)
+
+1. Create the sync_gateway user `sudo useradd -m sync_gateway`
+
+1. Move to the `/opt` directory `sudo mv couchbase-sync-gateway /opt`
+
+1. Install it as a service `cd /opt/couchbase-sync-gateway/service && sudo ./sync_gateway_service_install.sh`
 
 
