@@ -18,7 +18,11 @@ This guide is specifically geared towards installing Sync Gateway to run as a Sy
 
 1. Download the tarball `wget http://filebin.ca/2AE20VG9M96u/couchbase-sync-gateway.tar.gz`
 
-1. Extract it `tar xvfz couchbase-sync-gateway.tar.gz`
+1. Extract it `tar xvfz couchbase-sync-gateway.tar.gz && cd couchbase-sync-gateway`
+
+1. Download an example config `wget https://raw.githubusercontent.com/couchbase/sync_gateway/master/examples/basic-walrus-bucket.json -O config.json`
+
+1. Run Sync Gateway `./bin/sync_gateway config.json` -- you should see something like [this output](https://gist.github.com/tleyden/37dbcef08eef65bf2dfa)
 
 ## Run as a Systemd service (optional)
 
