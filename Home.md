@@ -7,6 +7,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [README](https://github.com/couchbase/sync_gateway/blob/master/README.md)
 * [Official Docs](http://developer.couchbase.com/mobile/develop/guides/sync-gateway/index.html)
 * [[Example Configs]]
+* [[Installing on Linux without package manager access]]
 
 ### Profiling and Monitoring
 
