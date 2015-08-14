@@ -8,18 +8,15 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [Official Docs](http://developer.couchbase.com/mobile/develop/guides/sync-gateway/index.html)
 * [[Example Configs]]
 * [[Installing on Linux without package manager access]]
+* [[SSL Support]]
+* [[Bucket Shadowing]]
+* [[Custom Auth Proxy]]
 
 ### Profiling and Monitoring
 
 * [[expvars]]
 * [[monitoring script]]
 * [[Performance Metrics]]
-
-### Future Feature Development:
-
-* [[Beta 3 Changes]]
-* [[Bucket Shadowing]]
-* [[Custom Auth Proxy]]
 
 ### Contributing
 
