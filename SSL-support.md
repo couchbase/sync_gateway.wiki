@@ -29,7 +29,7 @@ It's easy to create a self-signed certificate using the `openssl` command-line t
 
 ```
 openssl genrsa -out privkey.pem 2048
-openssl req -new -x509 -key privkey.pem -out cert.pem -days 1095
+openssl req -new -x509 -sha256 -key privkey.pem -out cert.pem -days 1095
 ```
 
 The second command is interactive and will ask you for information like country and city name that goes into the X.509 certificate. You can put whatever you want there; the only important part is the field `Common Name (e.g. server FQDN or YOUR name)` which needs to be the _exact hostname_ that clients will reach your server at. The client will verify that this name matches the hostname in the URL it's trying to access, and will reject the connection if it doesn't.
