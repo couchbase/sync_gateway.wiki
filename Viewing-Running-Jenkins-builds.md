@@ -1,9 +1,8 @@
 
 ## Viewing Builds
 
-Go to the [mobile jenkins](http://mobile.jenkins.couchbase.com/) server.  No login is needed to view build results.
+Go to the [mobile jenkins](http://mobile.jenkins.couchbase.com/) server.  
 
-## Kicking off Builds (internal only)
+## Kicking off Builds 
 
-* Sign in to the [mobile jenkins]
-* Go to the [Sync Gateway Dev Build](http://mobile.jenkins.couchbase.com/view/Sync_Gateway_Dev/job/sync-gateway-dev-build/build?delay=0sec) and choose the branch you want to build.
+* Go to the [Sync Gateway Dev Build](http://mobile.jenkins.couchbase.com/view/Sync_Gateway_Dev/job/sync-gateway-dev-build/build?delay=0sec) and choose the branch you want to build.  At the time of writing, no login is required to kick off builds.
