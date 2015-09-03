@@ -9,10 +9,10 @@ Example config:
         "*"
     ],
     "verbose":"true",
-    "cluster_config": {
-	"server":"http://localhost:8091",
+    "cluster_config":{
+        "server":"http://localhost:8091",
         "data_dir":"/tmp/sg",
-	"bucket":"default"
+        "bucket":"default"
     },
     "databases":{
         "db":{
