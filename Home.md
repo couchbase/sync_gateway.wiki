@@ -11,6 +11,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [[SSL Support]]
 * [[Bucket Shadowing]]
 * [[Custom Auth Proxy]]
+* [[Sync Gateway 1.2 Changes]]
 
 ### Profiling and Monitoring
 
