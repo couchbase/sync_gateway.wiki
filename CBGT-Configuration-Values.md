@@ -1,5 +1,17 @@
 
-Example config:
+## Configuration Values
+
+Path  | Example Value | Description
+------------- | ------------- | -------------
+datebases/db/feedtype  | DCPSHARD | Valid feed types are now TAP, DCP, and DCPSHARD.  To use the distributed index feature, it must be set to DCPSHARD.
+cluster_config/server  | http://localhost:8091 | The URL of the Couchbase Server
+cluster_config/bucket  | default | The name of the Couchbase bucket where CBGT can store it's metadata
+cluster_config/username  | user | The username for the Couchbase bucket (or blank)
+cluster_config/password  | password | The password for the Couchbase bucket (or blank)
+cluster_config/data_dir  | /var/lib/sync_dateway/data_dir | The directory where CBGT can persist the node's UDID and other metadata.
+
+
+## Example config:
 
 ```
 {
@@ -41,12 +53,3 @@ Example config:
     }
 }
 ```
-
-Path  | Example Value | Description
-------------- | ------------- | -------------
-datebases/db/feedtype  | DCPSHARD | Valid feed types are now TAP, DCP, and DCPSHARD.  To use the distributed index feature, it must be set to DCPSHARD.
-cluster_config/server  | http://localhost:8091 | The URL of the Couchbase Server
-cluster_config/bucket  | default | The name of the Couchbase bucket where CBGT can store it's metadata
-cluster_config/username  | user | The username for the Couchbase bucket (or blank)
-cluster_config/password  | password | The password for the Couchbase bucket (or blank)
-cluster_config/data_dir  | /var/lib/sync_dateway/data_dir | The directory where CBGT can persist the node's UDID and other metadata.
