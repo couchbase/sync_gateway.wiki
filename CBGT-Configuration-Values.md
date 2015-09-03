@@ -3,7 +3,7 @@
 
 Path  | Example Value | Description
 ------------- | ------------- | -------------
-datebases/db/feedtype  | DCPSHARD | Valid feed types are TAP, DCP, and DCPSHARD.  To use the distributed index feature, it must be set to DCPSHARD.
+databases/db/feedtype  | DCPSHARD | Valid feed types are TAP, DCP, and DCPSHARD.  To use the distributed index feature, it must be set to DCPSHARD.
 cluster_config/server  | http://localhost:8091 | The URL of the Couchbase Server
 cluster_config/bucket  | default | The name of the Couchbase bucket where CBGT can store it's metadata
 cluster_config/username  | user | The username for the Couchbase bucket (or blank)
