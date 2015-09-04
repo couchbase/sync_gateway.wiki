@@ -11,7 +11,7 @@ cluster_config/bucket  | default | The name of the Couchbase bucket where CBGT c
 cluster_config/username  | user | The username for the Couchbase bucket (or blank)
 cluster_config/password  | password | The password for the Couchbase bucket (or blank)
 cluster_config/data_dir  | /var/lib/sync_dateway/data_dir | The directory where CBGT can persist the node's UDID and other metadata.
-
+cluster_config/heartbeat_interval_seconds  | 10 | The interval in seconds that heartbeats are recorded.  Defaults to 10 
 
 ## Example config:
 
