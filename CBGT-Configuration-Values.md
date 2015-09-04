@@ -32,7 +32,7 @@ cluster_config/data_dir  | /var/lib/sync_dateway/data_dir | The directory where 
         "db":{
             "feed_type":"DCPSHARD",
             "feed_params":{
-                "max_partitions_per_pindex":64,
+                "num_shards":64,
                 "num_replicas":0
             },
             "server":"http://localhost:8091",
