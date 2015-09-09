@@ -1,4 +1,4 @@
-#Performance of current in memory channel cache
+#Performance of current in memory channel index
 
 Currently every Sync Gateway (ver<=1.0.4) instance in a cluster builds a cache of the sequence ID's in all channels in memory.
 
