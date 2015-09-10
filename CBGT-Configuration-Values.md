@@ -25,7 +25,7 @@ cluster_config/heartbeat_interval_seconds  | 10 | The interval in seconds that h
     "cluster_config":{
         "server":"http://localhost:8091",
         "data_dir":"/tmp/sg",
-        "bucket":"default"
+        "bucket":"channel_index"
     },
     "databases":{
         "db":{
