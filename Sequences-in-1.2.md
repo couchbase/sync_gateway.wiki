@@ -30,3 +30,11 @@ When using a distributed index, sequence formats have a somewhat different forma
 |200-0 | Distributed | Basic vector clock sequence.  In this example, 200 is the hashed sequence value, and 0 is the hash collision index |
 |50.123 | Distributed | Vbucket sequence format - used for some intermediary sequence values that aren't needed for subsequent client requests.  These are in the format vbucket.sequence - so in this example, the entry represents sequence 123 from vbucket 50|
 |200-0:50.123| Distributed | Vector clock sequences, doing channel backfill.  In this example, Sync Gateway is sending sequence 123 from vbucket 50, during a channel backfill triggered by the vector clock hashed to 200-0|
+
+###Usage
+
+As mentioned above, this change to the sequence format is designed to be transparent to clients.  Sequences have always been opaque to clients by design, so there aren't any client changes needed to support the new sequence formats.  However, there has been significant refactoring on the Sync Gateway side to support vector clock sequences - particularly around `_changes` feed processing.  
+
+
+###Storage and Configuration
+The sequence hashes are stored in a Couchbase bucket, to ensure they are available across the Sync Gateway cluster.  By default, they are stored in the same bucket used to store the channel index. However, users can opt to specify a separate bucket to be used strictly for hash management in the Sync Gateway config.
