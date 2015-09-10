@@ -1,3 +1,3 @@
 
 * [[CBGT Configuration Values]]
-* [[Sequences in 1.2]]
+* [[Sequence Handling when using a Distributed Index]]
