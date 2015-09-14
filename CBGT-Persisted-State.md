@@ -3,9 +3,9 @@
 
 The new distributed index 1.2 release will be using CBGT for the first time -- CBGT is the component that gives us the sharded DCP feed.  CBGT stores internal state in two places:
 
-Files - CBGT needs to store some files which persist some of it's node-specific internal state.  The directory for these files is specified in `db/cluster_config/data_dir`.
+**Files** - CBGT needs to store some files which persist some of it's node-specific internal state.  The directory for these files is specified in `db/cluster_config/data_dir`.
 
-Bucket - CBGT also stores it's "CFG" document in a bucket, which contains configuration/metadata that is relevant to all nodes in the cluster.
+**Bucket** - CBGT also stores it's "CFG" document in a bucket, which contains configuration/metadata that is relevant to all nodes in the cluster.
 
 ### Test case: delete data_dir
 
