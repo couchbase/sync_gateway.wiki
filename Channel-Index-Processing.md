@@ -4,9 +4,11 @@ To optimize index writes, kvChangeIndex batches up pending incoming mutations an
 
   1. Groups the updates by channel
   2. For each channel set:
+
     a. Updates the channel index blocks for channel presence
     b. Adds sequence entries
     c. Updates the channel clock
+
   3. Updates the stable sequence clock 
 
 ##Read Processing
