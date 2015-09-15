@@ -19,16 +19,18 @@ For 1.2, we want to support both options: in-memory cache, and a key value store
   - Detecting changes in the index and notifying active _changes feeds
   - Receiving feed events, and calling the appropriate channelIndexWriters
 
- **kvChannelIndex**      
- Manages writes and reads from ChannelStorage, and manages the channel clock value
 
- **ChannelStorage**     
- Interface - defines operations used to read and write from bucket.  Currently only one implementation of the interface exists (BitFlagStorage), but intended to isolate the index storage format to simplify any changes we decide to make based on performance results
 
- **BitFlagStorage**      
- ChannelStorage implementation that tracks channel presence using an array of bytes, where each byte represents presence/absence of the sequence in the channel, and whether it's a removal.
+**kvChannelIndex**      
+Manages writes and reads from ChannelStorage, and manages the channel clock value
 
- **SequenceClock**   
+**ChannelStorage**     
+Interface - defines operations used to read and write from bucket.  Currently only one implementation of the interface exists (BitFlagStorage), but intended to isolate the index storage format to simplify any changes we decide to make based on performance results
+
+**BitFlagStorage**      
+ChannelStorage implementation that tracks channel presence using an array of bytes, where each byte represents presence/absence of the sequence in the channel, and whether it's a removal.
+
+**SequenceClock**   
 
 Interface to manage the vector clock storage and manipulation.  Two implementations - SequenceClockImpl (for single-threaded use), and SyncSequenceClockImpl (synchronized).
 
