@@ -1,6 +1,6 @@
 ##Write Processing
 
-To optimize index writes, kvChangeIndex batches up pending incoming mutations and writes updates as a batch.  Mutations sent via DocChanged are added to a pending channel for processing.  A worker goroutine - kvChangeIndex - is continually working that pending channel and processing entries it finds as a batch.  For each batch, it does the following:
+To optimize index writes, kvChangeIndex batches up pending incoming mutations and writes updates as a batch.  Mutations sent via DocChanged are added to a pending channel for processing.  A worker goroutine - kvChangeIndex - is continually working that pending go-channel and processing entries it finds as a batch.  For each batch, it does the following:
 
   1. Groups the updates by channel
   2. For each channel set:
