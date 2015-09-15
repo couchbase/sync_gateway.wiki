@@ -4,7 +4,7 @@ The following document types are used to store channel index information in the 
 
 Most of these are stored as binary to optimize read/write and storage space, so unfortunately it's not possible to inspect their contents through the Couchbase Admin Console directly.  However, it's still useful when debugging to know what is stored where:
 
-| File Type | File Name | Description | 
+| Doc Type | Doc Name | Description | 
 |--------|--------|--------|
 | Stable Sequence| `_idx_stableSeq` | Stable sequence clock - the channel index is guaranteed to be complete up to this value |
 | Partition Map | `_idxPartitionMap` | Partition map.  Stored the mapping of vbuckets to index partitions.  Initialized based on the CBGT partition map when not found in the bucket.|
