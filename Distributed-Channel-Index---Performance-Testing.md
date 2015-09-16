@@ -16,3 +16,7 @@ Proposed performance testing matrix, ordered by priority:
 Notes:
 
 1. Haven't yet described tests where only a subset of the SG nodes are identified as index writers.  In those scenarios, gateload traffic should be directed to the non-index-writer nodes.
+
+
+
+
