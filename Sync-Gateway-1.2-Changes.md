@@ -5,3 +5,4 @@
 * [[Channel Index Storage]]
 * [[Channel Index Code Structure]]
 * [[Test Plan]]
+* [[Performance Testing]]
