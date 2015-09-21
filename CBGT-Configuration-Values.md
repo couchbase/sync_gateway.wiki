@@ -31,8 +31,7 @@ cluster_config/heartbeat_interval_seconds  | 10 | The interval in seconds that h
         "db":{
             "feed_type":"DCPSHARD",
             "feed_params":{
-                "num_shards":64,
-                "num_replicas":0
+                "num_shards":64
             },
             "server":"http://localhost:8091",
             "revs_limit":300,
