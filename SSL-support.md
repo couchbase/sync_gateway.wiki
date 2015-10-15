@@ -36,6 +36,12 @@ The second command is interactive and will ask you for information like country 
 
 The tool will then create two files: `privkey.pem` (the private key) and `cert.pem` (the public certificate.)
 
+To create a copy of the cert in binary DER format (often stored in a ".cer" file), do this:
+
+```
+openssl x509 -inform PEM -in cert.pem -outform DER -out cert.cer
+```
+
 ## Installing the cert
 
 Whichever way you obtained the cert, you will now have a private key and an X.509 certificate. Ensure that they're in separate files and in PEM format, and put them in a directory that's readable by the Sync Gateway process. The private key is very sensitive (it's _not_ encrypted) so make sure the file isn't readable by unauthorized processes.
