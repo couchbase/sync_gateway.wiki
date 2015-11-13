@@ -45,5 +45,5 @@ If you shut down the gateway (or it crashes), and changes are subsequently made 
 **Q:** What happens if the app updates a doc in the bucket at the same time that a mobile client pushes a change to it?  
 **A:** In the gateway's database you get a conflict, just as if two clients had changed the document. Both revisions exist, and one will be (arbitrarily) picked as the default. The default revision will be copied back to the app bucket. When a client resolves the conflict by adding or deleting revisions, the resolved revision will be copied to the app bucket.
 
-**Q:** Can I use this feature on Couchbase Cloud?  
-**A:** Nope. Couchbase Cloud doesn't let you create arbitrary Couchbase Server buckets. If you had your own app bucket somewhere else you _might_ be able to get Couchbase Cloud to shadow it ... but you'd have to make your Couchbase Server reachable from the outside Internet, which is very bad security. (And if you're already running Couchbase Server, why not just run your own Sync Gateway too?)
+**Q:** Can I set an expiry value on documents?  
+**A:** As documented in [issue 1161](https://github.com/couchbase/sync_gateway/issues/1161), documents that are added to the Couchbase bucket that have an expiry value set will be ignored by the Sync Gateway bucket shadowing process.
