@@ -37,8 +37,17 @@ If a document is added/removed from a channel multiple times, only the most rece
 
 ## Channel metadata usage
 
-The `channels` property has the following use cases:
- - Source data for the "channels" MR view - used to generate the complete set of documents in a given channel
- - Used to identify the sequence at which a document has been removed from a channel, to trigger removal notification during replication
- - Used during Couchbase Server mutation feed processing by Sync Gateway, to build the in-memory cache of recent channel history (used during replication)
+The `channels` property has several use cases.
+
+1. Channel Index processing
+
+Sync Gateway maintains it's own channel index (i.e. identifying the set of documents that belong to a particular channel).  This is done based on the Couchbase Server DCP feed - Sync Gateway nodes monitor the feed, and use the channel metadata included inline in the document to build the channel index.  Prior to SG 1.2, this is an in-memory index that's supplemented by MR views (see #2).  Post-1.2, SG also supports a persistent index that's shared across a SG cluster.  In both cases, the processing of the DCP feed and indexing of documents into channels is a very performance sensitive operation.  The channel index is the main driver for replication to Couchbase Lite.
+
+2. Sync Gateway internal views
+Sync Gateway maintains a set of internal MR views.  The `channels` view is used to supplement the indexing work described in #1 - it returns the set of documents belonging to a given channel, ordered by sequence.  
+
+3. Custom views
+When end users create a view through the Sync Gateway REST API, we need to apply channel security to the results of that view.  Currently this is done by modifying any user created views to also emit the channel metadata, and then filter on that metadata when returning view results.
+
+
 
