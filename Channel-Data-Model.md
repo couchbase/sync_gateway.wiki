@@ -37,17 +37,35 @@ If a document is added/removed from a channel multiple times, only the most rece
 
 ## Channel metadata usage
 
-The `channels` property has several use cases.
 
-1. Channel Index processing
+**1. Simple document retrieval**
+
+On a simple GET of a document through the SG REST API, the set of channels for the document will be compared to the set of channels granted to the user. 
+
+**2. Channel Index processing**
 
 Sync Gateway maintains it's own channel index (i.e. identifying the set of documents that belong to a particular channel).  This is done based on the Couchbase Server DCP feed - Sync Gateway nodes monitor the feed, and use the channel metadata included inline in the document to build the channel index.  Prior to SG 1.2, this is an in-memory index that's supplemented by MR views (see #2).  Post-1.2, SG also supports a persistent index that's shared across a SG cluster.  In both cases, the processing of the DCP feed and indexing of documents into channels is a very performance sensitive operation.  The channel index is the main driver for replication to Couchbase Lite.
 
-2. Sync Gateway internal views
-Sync Gateway maintains a set of internal MR views.  The `channels` view is used to supplement the indexing work described in #1 - it returns the set of documents belonging to a given channel, ordered by sequence.  
+**3. Sync Gateway internal views**
 
-3. Custom views
+Sync Gateway maintains a set of internal MR views.  The `channels` view is used to supplement the indexing work described in #1 - it returns the set of documents belonging to a given channel, ordered by sequence.  The relevant part of the map function in the channels view is below - it's processing the channel timed set from the document's _sync metadata, and handling both documents actively in a channel (the first emit), and documents that have been removed from a channel at a given revision (the second emit).
+```
+var channels = sync.channels;
+if (channels) {
+	for (var name in channels) {
+		removed = channels[name];
+		if (!removed)
+			emit([name, sequence], value);
+		else {
+			var flags = removed.del ? %d : %d; // channels.Removed/Deleted
+			emit([name, removed.seq], {rev:removed.rev, flags: flags});
+		}
+	}
+}
+```
+
+**4. Sync Gateway custom views**
+
 When end users create a view through the Sync Gateway REST API, we need to apply channel security to the results of that view.  Currently this is done by modifying any user created views to also emit the channel metadata, and then filter on that metadata when returning view results.
-
 
 
