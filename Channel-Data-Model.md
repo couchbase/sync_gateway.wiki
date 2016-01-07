@@ -49,7 +49,8 @@ Sync Gateway maintains it's own channel index (i.e. identifying the set of docum
 **3. Sync Gateway internal views**
 
 Sync Gateway maintains a set of internal MR views.  The `channels` view is used to supplement the indexing work described in #1 - it returns the set of documents belonging to a given channel, ordered by sequence.  The relevant part of the map function in the channels view is below - it's processing the channel timed set from the document's _sync metadata, and handling both documents actively in a channel (the first emit), and documents that have been removed from a channel at a given revision (the second emit).
-```
+
+```javascript
 var channels = sync.channels;
 if (channels) {
 	for (var name in channels) {
@@ -67,5 +68,4 @@ if (channels) {
 **4. Sync Gateway custom views**
 
 When end users create a view through the Sync Gateway REST API, we need to apply channel security to the results of that view.  Currently this is done by modifying any user created views to also emit the channel metadata, and then filter on that metadata when returning view results.
-
 
