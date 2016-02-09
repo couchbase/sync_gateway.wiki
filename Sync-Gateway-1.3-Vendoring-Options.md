@@ -1,3 +1,5 @@
+List of vendoring options for https://github.com/couchbase/sync_gateway/issues/1572
+
 ## Requirements
 
 * Capture (vendor) upstream 3rd party dependency repos in case they disappear 
@@ -48,7 +50,6 @@
 * All the cons of Option A
 * Standard go tooling no longer works out of the box
 * More dependencies required to build project
-
 
 
 
