@@ -11,7 +11,7 @@
 
 * All go tools work, no GOPATH mangling or submodules
 * IDE's/Editors will have no issues
-* 100% reproducible builds
+* 100% reproducible builds going back at any point in time
 
 **Cons**
 
@@ -28,22 +28,26 @@
 * All go tools work, no GOPATH mangling or submodules
 * Heavily used in golang community, solution will continue to improve
 * The tooling deals with transitive dependencies with very little manual/tedious work required
-* 100% reproducible 
+* 100% reproducible builds going back at any point in time
+* Manifest file that records state of project + deps
 
 **Cons**
 
-* Editor/IDE integration not there yet
+* Editor/IDE integration not there yet, no clear idea when these will be fixed (1.6 may help)
 * On Go 1.5, not all of the tools fully support `GO15VENDOREXPERIMENT` (will be fixed in 1.6)
 
 ## Option C: android repo tool + couchbase deps forks
 
 **Pros**
 
-
-
+* 100% reproducible builds going back at any point in time
+* Manifest file that records state of project + deps
 
 **Cons**
 
+* All the cons of Option A
+* Standard go tooling no longer works out of the box
+* More dependencies required to build project
 
 
 
