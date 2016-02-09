@@ -34,7 +34,7 @@
 **Cons**
 
 * Editor/IDE integration not there yet, no clear idea when these will be fixed (1.6 may help)
-* On Go 1.5, not all of the tools fully support `GO15VENDOREXPERIMENT` (will be fixed in 1.6)
+* On Go 1.5, not all of the tools fully support `GO15VENDOREXPERIMENT` (they are trying to fix this in 1.6)
 
 ## Option C: android repo tool + couchbase deps forks
 
