@@ -12,6 +12,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [[Bucket Shadowing]]
 * [[Custom Auth Proxy]]
 * [[Sync Gateway 1.2 Changes]]
+* [[Sync Gateway 1.3 Vendoring Options]]
 
 ### Profiling and Monitoring
 
