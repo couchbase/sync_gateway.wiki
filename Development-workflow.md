@@ -26,7 +26,9 @@ $ cd $GOPATH/src/github.com/couchbase/sync_gateway
 $ go test -v -run YourShinyNewUnitTest
 ```
 
-As long as you are adding code and unit tests, repeat this step.  Once you're ready to submit a PR, move on.
+As long as you are adding code and unit tests, repeat this step.  Once you're ready to submit a PR, move on.  
+
+*note: lazy developers can skip the rest of this document and submit a PR based on their changes so far, and depend on the CI system to catch any regressions they've introduced when it runs the full test suite*
 
 ## Get the code via `repo` and modify `$GOPATH`
 
