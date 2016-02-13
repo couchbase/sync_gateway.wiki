@@ -1,6 +1,6 @@
 
 
-| Team Member   | Editor/IDE    | 
+| Contributor   | Editor/IDE    | 
 | ------------- |:-------------:| 
 | Adam Fraser   | Sublime       | 
 | Andy Reslan   | IntelliJ      | 
