@@ -15,7 +15,7 @@ Now you have the code and all dependencies in your `$GOPATH`
 
 ## Open the code in your editor 
 
-Using your [favorite editor](https://gist.github.com/tleyden/cf381be652a822b98026), open the `main.go` file in `$GOPATH/src/github.com/couchbase/sync_gateway` and the code in the sub-packages in `$GOPATH/src/github.com/couchbase/sync_gateway/base`, etc..
+Using your [[favorite editor]], open the `main.go` file in `$GOPATH/src/github.com/couchbase/sync_gateway` and the code in the sub-packages in `$GOPATH/src/github.com/couchbase/sync_gateway/base`, etc..
 
 ## Add/update code and run newly added unit tests
 
