@@ -5,7 +5,7 @@
 | Adam Fraser   | Sublime       | 
 | Andy Reslan   | IntelliJ      | 
 | Jens Alfke    | Sublime       | 
-| Marty Schoch  | ???           | 
+| Marty Schoch  | [is building his own](https://twitter.com/mschoch/status/699349934336827392)           | 
 | @mjq          | ???           | 
 | Paul Capestany | Sublime (**1**)           | 
 | Seth Rosetter | vim (**2**) | 
