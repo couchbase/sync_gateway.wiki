@@ -7,8 +7,12 @@
 | Jens Alfke    | Sublime       | 
 | Marty Schoch  | ???           | 
 | @mjq          | ???           | 
-| Paul Capestany | ??? (something purchased with bitcoin)           | 
-| Seth Rosetter | vim (but has expressed interest in converting to emacs) | 
+| Paul Capestany | Sublime (**1**)           | 
+| Seth Rosetter | vim (**2**) | 
 | Traun Leyden  | [Emacs24](http://tleyden.github.io/blog/2014/05/22/configure-emacs-as-a-go-editor-from-scratch/) | 
 | Vlado Atanasov | ??           |
 | Zack Gramana  | Visual Studio Code | 
+
+**1** until he can find an editor that can be purchased with bitcoin
+
+**2** but has expressed strong interest in converting to emacs
