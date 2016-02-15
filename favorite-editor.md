@@ -9,6 +9,7 @@
 | @mjq          | ???           | 
 | Paul Capestany | Sublime (**1**)           | 
 | Seth Rosetter | vim (**2**) | 
+| Steve Yen | Emacs24 (sans customization) | 
 | Traun Leyden  | [Emacs24](http://tleyden.github.io/blog/2014/05/22/configure-emacs-as-a-go-editor-from-scratch/) | 
 | Vlado Atanasov | ??           |
 | Zack Gramana  | Visual Studio Code | 
