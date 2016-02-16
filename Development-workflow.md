@@ -60,7 +60,18 @@ $ go test ./...
 
 At this point, you can commit to the git repository under `~/Development/sync_gateway` and push to a branch or a personal fork and issue a PR against it.
 
+## Testing manifest changes that are on a branch
 
+Instructions for testing that this change didn't break anything by running with the manifest from this PR:
+
+* Follow README instructions for doing a repo based build
+* `pushd godeps/src/github.com/couchbase/sync_gateway/`
+* `git checkout -t remotes/couchbase/feature/YOUR_FEATURE_BRANCH`
+* `cp manifest/default.xml ~/Development/sync_gateway/.repo/manifest.xml`  (may need to change path based on where you did repo init)
+* `git checkout master`
+* `popd`
+* `repo sync`
+* `GOPATH=`pwd`/godeps go test github.com/couchbase/sync_gateway/...`
 
 
 
