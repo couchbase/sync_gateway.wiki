@@ -35,7 +35,7 @@ Ubuntu: `sudo apt-get install python-pip`
 
 `pip install PyInstaller`
 
-## Mac OSX
+## Mac OSX (El Capitan)
 
 **PyInstaller**
 
