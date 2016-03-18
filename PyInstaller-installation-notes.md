@@ -43,4 +43,12 @@ Ubuntu: `sudo apt-get install python-pip`
 
 ## Windows
 
+Download the appropriate Python 2.7 installer from https://www.python.org/downloads. e.g. Windows x86-64 MSI installer.
+
+Install Python 2.7 onto Windows host.
+
+Add ROOT folder of Python install directory and <ROOT>/Scripts to Windows PATH Environment variable
+
+Run `pip install pyinstaller`
+
 
