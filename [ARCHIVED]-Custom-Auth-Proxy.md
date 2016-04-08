@@ -1,6 +1,6 @@
 # ARCHIVED
 
-** This functionality is being superseded by implementation of OpenID Connect. This page is here for historical purposes until OIDC relying-party support ships.**
+**This functionality is being superseded by implementation of OpenID Connect. This page is here for historical purposes until OIDC relying-party support ships.**
 
 ## Problem
 
