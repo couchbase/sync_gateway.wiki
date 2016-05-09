@@ -73,6 +73,8 @@ We want Sync Gateway support two of the standard OIDC authentication flows.
 
 The Auth Code flow supports authentication without revealing access/refresh tokens to the end-user, and so is the recommended approach for non-mobile clients (browser/REST API).
 
+
+
 ### 2.1.2 Implicit Flow
 
 The Implicit flow allows clients to securely store refresh tokens locally, to avoid repeated end-user authentication against the OP.  
