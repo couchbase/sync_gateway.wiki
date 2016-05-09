@@ -1,0 +1,193 @@
+# TSA: OpenID Connect for Sync Gateway
+
+Author: [Adam Fraser](mailto:adamf@couchbase.com)  
+Contributors: -  
+Reviewers: —  
+
+# 1. Introduction
+
+We want to be able to support Sync Gateway authentication using the OpenID Connect authentication protocol.
+
+## 1.1 Scope
+
+The SAAS Mobile product will be enhanced to support offline access to SAAS data and features.
+
+### What Is In Scope
+
+The following functionality will be delivered:
+
+* Authentication using the [OpenID Connect Authorization Code Flow](http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
+* Authentication using the [Implicit Flow](http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth)
+* Authentication and stateless session management using a validated ID token.
+* Token refresh when using ID token in conjunction with Authorization Code Flow or Implicit Flow
+* Option for user creation on first sign-in (similar to what's done for Facebook auth today)
+
+
+### What Is Out Of Scope
+
+The following functionality will _not_ be delivered:
+
+* Sync Gateway as an OpenID Connect Provider/IdP
+* Authentication using the Hybrid flow
+
+### 1.2 Milestone Objectives and Priorities
+
+* ID token validation based on validation key
+* Create stateful session (existing SG session model) after authentication via Auth Code Flow
+* Create stateful session (existing SG session model) after authentication via Implicit Flow
+* Use ID token for stateless sessions, instead of 
+* Refreshing expired ID tokens using cached refresh, access tokens
+
+## 1.3 Design Goals
+
+* Leverage existing libraries that are proven, stable and actively maintained for the standard OpenID Connect flows, where possible.
+* Adhere to security standards for caching and management of tokens.
+* Implementation should be straightforward for client apps to interact with.
+* Implementation should be straightforward for users to configure on the Sync Gateway side.
+
+## 1.4 Technology
+
+The following libraries are recommended to be used:
+
+* [https://github.com/coreos/go-oidc](https://github.com/coreos/go-oidc) for Auth Code and Implicit flows
+* [https://github.com/auth0/go-jwt-middleware](https://github.com/auth0/go-jwt-middleware) for ID token validation
+
+## 1.5 Terminology
+
+The OpenID Connect spec can be a bit inconsistent in their use of terms for the three participants in the authentication flows.  Here we'll try to adhere to the following terms:
+
+ - **OpenId Connect Provider (OP)** An OAuth 2.0 Authorization Server that authenticates the end-user.  
+ - **Relying Party** Sync Gateway in our case; the application that the end-user is trying to access.  The RP is sometimes referred to as 'client' in the OpenID Connect docs, because the RP is the client of the OP API.  Will try to only refer to it as 'Relying Party' here to avoid confusion with clients of the SG REST API.
+ - **End-user** The end user trying to authenticate against the relying party.  For our case it's any consumer of the SG public API - either Couchbase Lite, or a web application targeting the REST API directly.
+
+
+# 2. Technical Solution Overview
+
+## 2.1 Architecture
+
+We want Sync Gateway support two of the standard OIDC authentication flows.  
+ - The **Implicit Flow** is the preferred flow for mobile applications, as it supports secure client storage of a refresh token.  This allows clients to avoid forcing users to re-enter username/password information every time their current session expires.  
+ - The **Authorization Code Flow** is the preferred flow for browser-based applications, or any other client that doesn't have secure storage for a refresh token.  
+
+### 2.1.1 Authorization Code Flow 
+
+The Auth Code flow supports authentication without revealing access/refresh tokens to the end-user, and so is the recommended approach for non-mobile clients (browser/REST API).
+
+### 2.1.2 Implicit Flow
+
+The Implicit flow allows clients to securely store refresh tokens locally, to avoid repeated end-user authentication against the OP.  
+
+
+## 2.2 Database Config Properties
+
+The following database-level config properties will be added to Sync Gateway to support OIDC, in an `oidc` map.  
+
+| Name  | Value |
+|---|---|
+| `oidc_discovery`  | URL of OP discovery endpoint|
+| `client_id`  | Client ID defined for Sync Gateway in OP|
+| `register` | Whether SG should auto-create users |
+| `validation_key`  | Key used to validation ID tokens|
+| `signing_method`  | Signing method used for validation key (optional, provides additional security)|
+
+## 2.3 Public API Changes
+
+The following new API endpoints will be added to Sync Gateway to support the OIDC Authorization Code flow.
+
+### 2.3.1 GET /{db}/oidc
+
+Called by clients to initiate the OIDC Authorization Code flow.  The incoming scope allows clients to specify whether they are using the authorization code (`openid`) or implicit (`openid offline_access`) flow.   
+
+####Request 
+
+| Name  | Value |
+|---|---|
+| `scope`  | `openid` or `openid offline_access`|
+
+####Response
+If OIDC is configured for the DB, Sync Gateway will return a redirect to the OP, in the [format described here.](http://openid.net/specs/openid-connect-basic-1_0.html#AuthenticationRequest)
+
+Notes on redirect parameters as used by Sync Gateway:
+
+| Name  | Value |
+|---|---|
+| `response_type`  | `code`  |
+| `client_id`  | OP Client identifier, as defined in SG database config  |
+| `scope` | `openid` |
+| `redirect_uri` | `https://{sg public interface}/{db}/oidc_callback` |
+| `state` | Generated value for CSRF mitigation | 
+
+
+
+### 2.3.2 GET {db}/oidc_callback
+
+The callback clients are redirected to after successful authentication against the OP.
+
+###Request Parameters
+
+| Name  | Value |
+|---|---|
+| `code`  | OIDC authentication code (auth code flow)|
+| `id_token`  | ID token (implicit flow)|
+| `state` | Generated value for CSRF mitigation
+
+###Response Values
+
+| Name  | Value |
+|---|---|
+| `id_token`  | JWT Token to be used for authentication in subsequent API requests |
+
+### 2.3.3 GET {db}/oidc_refresh
+
+Used to obtain an new ID token, based on authentication with a valid ID token.  Intended for use with the authorization code flow, for web clients that are managing their own ID token lifecycle without exposing the refresh token to the end-user.  Uses a refresh_token stored internally by Sync Gateway to obtain the new ID token without requiring end-user re-authentication against the OP.
+
+###Request Parameters
+
+
+| Name  | Value |
+|---|---|
+| `refresh_token`  | Refresh token (optional, used by implicit flow) |
+
+###Response Values
+
+
+| Name  | Value |
+|---|---|
+| `id_token`  | JWT Token to be used for authentication in subsequent API requests |
+
+### 2.4 Bearer token handling
+
+The ID token should be set by end users as a bearer token in the Authenticate header.  Incoming bearer tokens will be validated using the [go-jwt-middleware](https://github.com/auth0/go-jwt-middleware/blob/master/README.md) library, based on the validation key and (optional) signing method.   
+
+### 2.5 Refresh handling
+
+In the auth code flow, clients must refresh their ID token before it expires, using the {db}/oidc_refresh endpoint.
+
+For the implicit flow, clients can refresh their ID token 
+
+# 3. Issues
+
+### Open Issues
+
+| Bug# | Description |
+| --- | --- |
+| -  | Are there client enhancements required to properly handle the redirect responses coming from Sync Gateway? |
+| - | Should the GET /{db}/oidc/ request take a flow_type parameter (values implicit/authcode) instead of the actual scope that gets passed to the OP?  Current proposal is scope, as it reduces the risk of API signature changes if we want to support other flows in future.  If we leave it as scope, however, should we enforce only the tested/supported values?  (`openid`, `openid_connect`) |
+| - | Should we support clients using cookies to provide the ID token? |
+| - | If oidc is configured for a database, should we still fall back to a basic auth check if a bearer token isn't present?|
+
+### Closed Issues
+
+| Bug# | Description |
+| --- | --- |
+|  |  |
+
+# 4. References
+
+* [OpenID Connect core spec](http://openid.net/specs/openid-connect-core-1_0.html)
+* [OpenID Connect Auth Code Flow Implementer's Guide](http://openid.net/specs/openid-connect-basic-1_0.html)
+* [OpenID Connect Implicit Flow Implementer's Guide](http://openid.net/specs/openid-connect-implicit-1_0.html)
+* [Auth0 notes on refresh tokens](https://github.com/auth0/auth0-angular/blob/master/docs/refresh-token.md)
+* [Auth0 jwt go library](https://github.com/auth0/go-jwt-middleware/blob/master/README.md)
+* [coreos oidc go libraries](https://github.com/coreos/go-oidc)
+
