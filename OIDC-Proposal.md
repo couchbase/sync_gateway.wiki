@@ -98,7 +98,7 @@ The following database-level config properties will be added to Sync Gateway to 
 
 The following new API endpoints will be added to Sync Gateway to support the OIDC Authorization Code flow.
 
-### 2.3.1 GET /{db}/oidc
+### 2.3.1 GET /{db}/_oidc
 
 Called by clients to initiate the OIDC Authorization Code flow.  The incoming scope allows clients to specify whether they are using the authorization code (`openid`) or implicit (`openid offline_access`) flow.   
 
@@ -123,7 +123,7 @@ Notes on redirect parameters as used by Sync Gateway:
 
 
 
-### 2.3.2 GET {db}/oidc_callback
+### 2.3.2 GET {db}/_oidc_callback
 
 The callback clients are redirected to after successful authentication against the OP.
 
@@ -141,7 +141,7 @@ The callback clients are redirected to after successful authentication against t
 |---|---|
 | `id_token`  | JWT Token to be used for authentication in subsequent API requests |
 
-### 2.3.3 GET {db}/oidc_refresh
+### 2.3.3 GET {db}/_oidc_refresh
 
 Used to obtain an new ID token, based on authentication with a valid ID token.  Intended for use with the authorization code flow, for web clients that are managing their own ID token lifecycle without exposing the refresh token to the end-user.  Uses a refresh_token stored internally by Sync Gateway to obtain the new ID token without requiring end-user re-authentication against the OP.
 
