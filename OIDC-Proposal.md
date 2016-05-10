@@ -32,9 +32,9 @@ The following functionality will _not_ be delivered:
 
 ### 1.2 Milestone Objectives and Priorities
 
-* ID token validation based on validation key
 * Create stateful session (existing SG session model) after authentication via Implicit Flow
 * Create stateful session (existing SG session model) after authentication via Auth Code Flow
+* ID token validation based on validation key
 * Use ID token for stateless sessions, instead of session tokens
 * Refreshing expired ID tokens using cached refresh, access tokens
 
