@@ -179,7 +179,7 @@ For the implicit flow, clients can refresh their ID token
 | - | Should the GET /{db}/oidc/ request take a flow_type parameter (values implicit/authcode) instead of the actual scope that gets passed to the OP?  Current proposal is scope, as it reduces the risk of API signature changes if we want to support other flows in future.  If we leave it as scope, however, should we enforce only the tested/supported values?  (`openid`, `openid offline_access`) |
 | - | Should we support clients using cookies to provide the ID token? |
 | - | If oidc is configured for a database, should we still fall back to a basic auth check if a bearer token isn't present?|
-| - | Do we support dynamic registration of Sync Gateway as an OIDC RP in 1.3?
+| - | Do we support dynamic registration of Sync Gateway as an OIDC RP in 1.3? (http://openid.net/specs/openid-connect-registration-1_0.html)
 
 ### Closed Issues
 
