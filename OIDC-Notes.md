@@ -176,7 +176,7 @@ For the implicit flow, clients can refresh their ID token
 | Bug# | Description |
 | --- | --- |
 | -  | Are there client enhancements required to properly handle the redirect responses coming from Sync Gateway? |
-| - | Should the GET /{db}/oidc/ request take a flow_type parameter (values implicit/authcode) instead of the actual scope that gets passed to the OP?  Current proposal is scope, as it reduces the risk of API signature changes if we want to support other flows in future.  If we leave it as scope, however, should we enforce only the tested/supported values?  (`openid`, `openid_connect`) |
+| - | Should the GET /{db}/oidc/ request take a flow_type parameter (values implicit/authcode) instead of the actual scope that gets passed to the OP?  Current proposal is scope, as it reduces the risk of API signature changes if we want to support other flows in future.  If we leave it as scope, however, should we enforce only the tested/supported values?  (`openid`, `openid offline_access`) |
 | - | Should we support clients using cookies to provide the ID token? |
 | - | If oidc is configured for a database, should we still fall back to a basic auth check if a bearer token isn't present?|
 
