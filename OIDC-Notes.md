@@ -180,7 +180,7 @@ For the implicit flow, clients can refresh their ID token
 | - | Should we support clients using cookies to provide the ID token? |
 | - | If oidc is configured for a database, should we still fall back to a basic auth check if a bearer token isn't present?|
 | - | Do we support dynamic registration of Sync Gateway as an OIDC RP in 1.3? (http://openid.net/specs/openid-connect-registration-1_0.html)
-| - | Need ability to handle non-standard auth endpoint parameters.  For example, Google's OpenID Connect endpoint requires setting the access_type to get a refresh token (https://developers.google.com/identity/protocols/OpenIDConnect#authenticationuriparameters).  This differs from the offline_access scope defined in the OIDC spec.  A possible implementation would be to allow users to include these optional parameters in the URL specified in the config (this is the approach used by [Salesforce for RP config](https://help.salesforce.com/apex/HTViewHelpDoc?id=sso_provider_openid_connect.htm&language=th))
+| - | Need ability to handle non-standard auth endpoint parameters.  For example, [Google's OpenID Connect endpoint requires setting the access_type to get a refresh token] (https://developers.google.com/identity/protocols/OpenIDConnect#authenticationuriparameters).  This differs from the offline_access scope defined in the OIDC spec.  A possible implementation would be to allow users to include these optional parameters in the URL specified in the config (this is the approach used by [Salesforce for RP config](https://help.salesforce.com/apex/HTViewHelpDoc?id=sso_provider_openid_connect.htm&language=th))
 
 ### Closed Issues
 
