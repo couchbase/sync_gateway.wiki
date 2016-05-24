@@ -10,8 +10,6 @@ We want to be able to support Sync Gateway authentication using the OpenID Conne
 
 ## 1.1 Scope
 
-The SAAS Mobile product will be enhanced to support offline access to SAAS data and features.
-
 ### What Is In Scope
 
 The following functionality will be delivered:
