@@ -10,7 +10,6 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [[Installing on Linux without package manager access]]
 * [[SSL Support]]
 * [[Bucket Shadowing]]
-* [[Custom Auth Proxy]]
 * [[Sync Gateway 1.2 Changes]]
 * [[Sync Gateway 1.3 Vendoring Options]]
 
@@ -28,7 +27,6 @@ Before you create a pull request, you should [join the mailing list](https://gro
 * [[Building a fork via repo]]
 * [[Filing Bugs]]
 * A guide to the [[source files]]
-* [[Running the Tests]]
 * [[Viewing/Running Jenkins builds]]
 * [[Profiling]] to identify performance problems
 * [Sign the Contributor License Agreement](http://review.couchbase.org/#/settings/agreements)
