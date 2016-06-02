@@ -194,3 +194,19 @@ For the implicit flow, clients can refresh their ID token
 * [Auth0 notes on refresh tokens](https://github.com/auth0/auth0-angular/blob/master/docs/refresh-token.md)
 * [Auth0 jwt go library](https://github.com/auth0/go-jwt-middleware/blob/master/README.md)
 * [coreos oidc go libraries](https://github.com/coreos/go-oidc)
+
+# 5. Testing Notes
+
+## Testing using Google as OP
+
+1. Set up your app definition in Google.  This is steps 1-5 in [this documentation]( https://auth0.com/docs/connections/social/google).  At step 5, you can use localhost:4984 as YOUR_NAMESPACE for testing purposes.
+2. Set the OIDC properties in your Sync Gateway database config, similar to the following:
+```
+"oidc": {
+          "issuer":"https://accounts.google.com",
+          "client_id":"[AS_DEFINED_IN_STEP_1]",
+          "validation_key":"[AS_DEFINED_IN_STEP_1]",
+          "callback_url":"http://localhost:4984/default/_oidc_callback",
+          "register":true
+        },
+```
