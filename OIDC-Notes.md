@@ -15,9 +15,8 @@ We want to be able to support Sync Gateway authentication using the OpenID Conne
 The following functionality will be delivered:
 
 * Authentication using the [OpenID Connect Authorization Code Flow](http://openid.net/specs/openid-connect-core-1_0.html#CodeFlowAuth)
-* Authentication using the [Implicit Flow](http://openid.net/specs/openid-connect-core-1_0.html#ImplicitFlowAuth)
 * Authentication and stateless session management using a validated ID token.
-* Token refresh when using ID token in conjunction with Authorization Code Flow or Implicit Flow
+* Token refresh when using ID token in conjunction with Authorization Code Flow 
 * Option for user creation on first sign-in (similar to what's done for Facebook auth today)
 
 
@@ -26,7 +25,7 @@ The following functionality will be delivered:
 The following functionality will _not_ be delivered:
 
 * Sync Gateway as an OpenID Connect Provider/IdP
-* Authentication using the Hybrid flow
+* Authentication using the Implicit or Hybrid flows
 
 ### 1.2 Milestone Objectives and Priorities
 
@@ -63,9 +62,7 @@ The OpenID Connect spec can be a bit inconsistent in their use of terms for the 
 
 ## 2.1 Architecture
 
-We want Sync Gateway support two of the standard OIDC authentication flows.  
- - The **Implicit Flow** is the preferred flow for mobile applications, as it supports secure client storage of a refresh token.  This allows clients to avoid forcing users to re-enter username/password information every time their current session expires.  
- - The **Authorization Code Flow** is the preferred flow for browser-based applications, or any other client that doesn't have secure storage for a refresh token.  
+We want Sync Gateway support the OIDC **Authorization Code Flow**.  This is the preferred flow for mobile applications, as it supports retrieval and secure client storage of a refresh token.  This allows clients to avoid forcing users to re-enter username/password information every time their current session expires.  
 
 ### 2.1.1 Authorization Code Flow 
 
