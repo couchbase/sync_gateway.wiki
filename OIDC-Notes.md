@@ -29,7 +29,6 @@ The following functionality will _not_ be delivered:
 
 ### 1.2 Milestone Objectives and Priorities
 
-* Create stateful session (existing SG session model) after authentication via Implicit Flow
 * Create stateful session (existing SG session model) after authentication via Auth Code Flow
 * ID token validation based on validation key
 * Use ID token for stateless sessions, instead of session tokens
