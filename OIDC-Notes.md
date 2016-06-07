@@ -71,23 +71,55 @@ The Auth Code flow supports authentication without revealing access/refresh toke
 ![Auth Code Flow](https://cloud.githubusercontent.com/assets/8866453/15128138/f3b6db9c-15ee-11e6-8ed0-6e209b25fe74.png)
 
 
-### 2.1.2 Implicit Flow
-
-The Implicit flow allows clients to securely store refresh tokens locally, to avoid repeated end-user authentication against the OP.  
-
-![Implicit Flow](https://cloud.githubusercontent.com/assets/8866453/15128144/fbaccadc-15ee-11e6-8aa0-42475c98fcf4.png)
-
 ## 2.2 Database Config Properties
 
-The following database-level config properties will be added to Sync Gateway to support OIDC, in an `oidc` map.  
+An `oidc` property has been added to the database configuration options in the Sync Gateway config, with the following properties
 
 | Name  | Value |
 |---|---|
-| `oidc_discovery`  | URL of OP discovery endpoint|
-| `client_id`  | Client ID defined for Sync Gateway in OP|
-| `register` | Whether SG should auto-create users |
-| `validation_key`  | Key used to validation ID tokens|
-| `signing_method`  | Signing method used for validation key (optional, provides additional security)|
+| `providers`  | A map of OIDC provider definitions (see below)|
+| `default_provider`  | (optional) Provider to use for OIDC requests that don't specify a provider.  If only one provider is specified in the `providers` map, it is used as the default provider. If multiple providers are defined and default_provider is not specified, requests to /db/_oidc must specify the provider parameter.|
+
+The `providers` map is a named collection of providers, with the following properties for each provider:
+
+| Name  | Value |
+|---|---|
+| `issuer` | The OpenID Connect Provider issuer.  Sync Gateway expects to be able to retrieve the provider configuration at issuer/.well-known/openid-configuration |
+| `client_id` | The client ID defined in the provider for Sync Gateway. |
+| `validation_key`  | Key used to validation ID tokens.  |
+| `signing_method`  | (Optional) Signing method used for validation key (provides additional security)|
+| `callback_url` | The callback URL to be invoked after the end-user obtains a client token.  When using the default provider, will be of the form `https://host:port/db/_oidc_callback`.  For a named provider, should be of the form https://host:port/db/_oidc_callback?provider=PROVIDER_NAME` |
+| `register` | (optional) Whether Sync Gateway should automatically create users for successfully authenticated users that don't have an already existing user in Sync Gateway. |
+| `disable_session` | (optional) By default, Sync Gateway will create a new session for the user upon successful OIDC authentication, and set that session in the usual way on the `_oidc_callback` and `_oidc_refresh` responses.  If `disable_session` is set to true, the session is not created (clients must use the ID token for subsequent authentications).|
+
+
+Sample Sync Gateway config with OIDC enabled: 
+```
+{
+   "interface":":4984",
+   "log":["*"],
+   "databases": {
+      "default": {
+        "server": "http://localhost:8091",
+        "bucket": "default",
+        "oidc": {
+          "default_provider":"google",
+          "providers": {
+            "google": {
+                "issuer":"https://accounts.google.com",
+                "client_id":"279085463427-b4tluo601dovlf1ks4kk4p8tgkps9uso.apps.googleusercontent.com",
+                "validation_key":"FfjeQU2nwUauWA2zhwQuRcw8",
+                "callback_url":"http://localhost:4984/default/_oidc_callback",
+                "register":true,
+                "disable_session":true
+            }
+          }
+        }
+      }
+   }
+}
+```
+
 
 ## 2.3 Public API Changes
 
