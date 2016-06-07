@@ -102,6 +102,7 @@ Called by clients to initiate the OIDC Authorization Code flow.  The incoming sc
 | Name  | Value |
 |---|---|
 | `offline`  | When true, requests a refresh token from the OP.  Sets access_type=offline and prompt=consent on the redirect to the OP.  Secure clients should set offline=true and persist the returned refresh token to secure storage.|
+| `provider` | (optional) OpenId Connect to be used for authentication, from the list of providers defined in the Sync Gateway Config.  If not specified, will attempt to authenticate using the default provider.`
 
 ####Response
 If OIDC is configured for the DB, Sync Gateway will return a redirect to the OP, in the [format described here.](http://openid.net/specs/openid-connect-basic-1_0.html#AuthenticationRequest)
@@ -128,6 +129,7 @@ The callback clients are redirected to after successful authentication against t
 |---|---|
 | `code`  | OIDC authentication code (auth code flow)|
 | `state` | Generated value for CSRF mitigation
+| `provider` | (optional) OpenId Connect to be used for authentication, from the list of providers defined in the Sync Gateway Config.  If not specified, will attempt to authenticate using the default provider.`
 
 ###Response Values
 
