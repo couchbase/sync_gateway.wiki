@@ -213,7 +213,7 @@ For the implicit flow, clients can refresh their ID token
 
 ## Testing using Sync Gateway test OP
 
-1. The test OP is enabled per database, add the following to Sync Gateway database config:
+1. Sync Gateway provides a minimal OP to support out of the box OpenID connect testing. The test OP should not be used for production, it does provide a complete OIDC OP implementation. The test OP is enabled per database, add the following to Sync Gateway database config:
 ```
 "unsupported": {
     "oidc_test_provider": {
