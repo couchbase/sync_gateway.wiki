@@ -127,14 +127,16 @@ The callback clients are redirected to after successful authentication against t
 | Name  | Value |
 |---|---|
 | `code`  | OIDC authentication code (auth code flow)|
-| `id_token`  | ID token (implicit flow)|
 | `state` | Generated value for CSRF mitigation
 
 ###Response Values
 
 | Name  | Value |
 |---|---|
-| `id_token`  | JWT Token to be used for authentication in subsequent API requests |
+| `id_token`  | JWT Token that can be used for authentication in subsequent API requests |
+| `refresh_token`  | (Optional) Refresh token to be used to obtain a new ID token/session via the _oidc_refresh endpoint |
+| `name`  | Name of the Sync Gateway user associated with the returned tokens. |
+| `session_id`  | (Optional) Sync Gateway session ID created by this authentication |
 
 ### 2.3.3 GET {db}/_oidc_refresh
 
@@ -153,6 +155,8 @@ Used to obtain an new ID token, based on authentication with a valid ID token.  
 | Name  | Value |
 |---|---|
 | `id_token`  | JWT Token to be used for authentication in subsequent API requests |
+| `name`  | Name of the Sync Gateway user associated with the returned tokens. |
+| `session_id`  | (Optional) Sync Gateway session ID created by this authentication |
 
 ### 2.4 Bearer token handling
 
