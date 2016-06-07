@@ -210,3 +210,31 @@ For the implicit flow, clients can refresh their ID token
           "register":true
         },
 ```
+
+## Testing using Sync Gateway test OP
+
+1. The test OP is enabled per database, add the following to Sync Gateway database config:
+```
+"unsupported": {
+    "oidc_test_provider": {
+        "enabled":true
+    }
+},
+```
+2. Set the OIDC properties in your Sync Gateway database config, similar to the following:
+```
+"oidc": {
+    "providers": {
+        "test": {
+            "issuer":"http://localhost:4984/db/_oidc_testing",
+            "client_id":"sync_gateway",
+            "validation_key":"R75hfd9lasdwertwerutecw8",
+            "callback_url":"http://localhost:4984/db/_oidc_callback"
+        }
+    }
+}
+```
+The `issuer` URL must point to the database containing the config suffixed with `/_oidc_testing`.
+The `client_id` value must be `"sync_gateway"`
+The `validation_key` can be set to any value, the OIDC client and the testing OP will use for token requests.
+The `callback` URL must point to the database containing the config suffixed with `/_oidc_callback`
