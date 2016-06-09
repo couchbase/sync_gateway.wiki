@@ -90,7 +90,8 @@ The `providers` map is a named collection of providers, with the following prope
 | `callback_url` | The callback URL to be invoked after the end-user obtains a client token.  When using the default provider, will be of the form `https://host:port/db/_oidc_callback`.  For a named provider, should be of the form https://host:port/db/_oidc_callback?provider=PROVIDER_NAME` |
 | `register` | (optional) Whether Sync Gateway should automatically create users for successfully authenticated users that don't have an already existing user in Sync Gateway. |
 | `disable_session` | (optional) By default, Sync Gateway will create a new session for the user upon successful OIDC authentication, and set that session in the usual way on the `_oidc_callback` and `_oidc_refresh` responses.  If `disable_session` is set to true, the session is not created (clients must use the ID token for subsequent authentications).|
-
+| `scope` | (optional) By default, Sync Gateway uses the scope "openid email" when calling the OP authorize endpoint.  If the scope property is defined in the config (as a map of string values), it will be used. |
+| `include_access` | (optional) When true, the _oidc_callback response will include the access_token, expires_at and token_type properties returned by the OP.
 
 Sample Sync Gateway config with OIDC enabled: 
 ```
