@@ -174,7 +174,7 @@ The callback clients are redirected to after successful authentication against t
 
 ### 2.3.3 GET {db}/_oidc_refresh
 
-Used to obtain an new ID token, based on authentication with a valid ID token.  Intended for use with the authorization code flow, for web clients that are managing their own ID token lifecycle without exposing the refresh token to the end-user.  Uses a refresh_token stored internally by Sync Gateway to obtain the new ID token without requiring end-user re-authentication against the OP.
+Used to obtain an new ID token, based on authentication with a valid ID token.  Intended for use with the authorization code flow, for web clients that are managing their own ID token lifecycle without exposing the refresh token to the end-user.  Uses a refresh_token stored internally by Sync Gateway to obtain the new ID token without requiring end-user re-authentication against the OP.|
 
 ###Request Parameters
 
