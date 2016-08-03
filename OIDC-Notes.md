@@ -127,7 +127,7 @@ The following new API endpoints will be added to Sync Gateway to support the OID
 
 ### 2.3.1 GET /{db}/_oidc
 
-Called by clients to initiate the OIDC Authorization Code flow.  The incoming scope allows clients to specify whether they are using the authorization code (`openid`) or implicit (`openid offline_access`) flow.   
+Called by clients to initiate the OIDC Authorization Code flow. 
 
 ####Request 
 
