@@ -14,7 +14,7 @@ Define a new bucket in your Couchbase Server - this is the bucket Sync Gateway a
 
 ### Setting up your Sync Gateway Accelerator cluster
 
-1. Download and install sg_accel on the nodes in your Sync Gateway Accelerator cluster. You can download Sync Gateway from [Add-ons section](http://www.couchbase.com/nosql-databases/downloads#couchbase-mobile) or using rpm.
+1. Download and install sg_accel on the nodes in your Sync Gateway Accelerator cluster. You can download Sync Gateway from the [Add-ons section](http://www.couchbase.com/nosql-databases/downloads#couchbase-mobile) or using rpm. See the [Sync Gateway installation guide](http://developer.couchbase.com/documentation/mobile/1.3/installation/sync-gateway/index.html).
 2. Next, you can specify the location of the channel bucket and of the data bucket in the Sync Gateway accel configuration file.
 
 ```javascript
@@ -76,9 +76,3 @@ sg_accel /path/to/sg-accel-config.json
   ```bash
   sync_gateway /path/to/sync-gateway-config.json
   ```
-
-Feedback:
-- Capitalization of Sync Gateway accel. Sync Gateway accel vs sg-accel.
-- "(For 1.4 we'll be able to provide more detailed sizing recommendations)"
-- Command to install sg-accel through wget?
-- Diagrams for with and without sg accel?
