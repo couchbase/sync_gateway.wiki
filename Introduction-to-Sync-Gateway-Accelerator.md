@@ -16,6 +16,7 @@ Define a new bucket in your Couchbase Server - this is the bucket Sync Gateway a
 
 1. Download and install sg_accel on the nodes in your Sync Gateway Accelerator cluster. You can download Sync Gateway from [Add-ons section](http://www.couchbase.com/nosql-databases/downloads#couchbase-mobile) or using rpm.
 2. Next, you can specify the location of the channel bucket and of the data bucket in the Sync Gateway accel configuration file.
+
 ```javascript
 {
   "log": ["HTTP+"],
@@ -51,27 +52,30 @@ sg_accel /path/to/sg-accel-config.json
 
 1. Install sync_gateway on the nodes in your sync_gateway cluster.
 2. Create a new file called `sync-gateway-config.json` to hold the configuration for Sync Gateway. On each node, customize your database config to add the `channel_index` property.
-```javascript
-{
-  "log": ["HTTP+"],
-  "adminInterface": "127.0.0.1:4985",
-  "interface": "0.0.0.0:4984",
-  "databases": {
-    "default": {
-      "server": "http://localhost:8091",
-      "bucket": "default",
-      "channel_index": {
-        "server":"http://localhost:8091",
-        "bucket":"channel_bucket"
+
+  ```javascript
+  {
+    "log": ["HTTP+"],
+    "adminInterface": "127.0.0.1:4985",
+    "interface": "0.0.0.0:4984",
+    "databases": {
+      "default": {
+        "server": "http://localhost:8091",
+        "bucket": "default",
+        "channel_index": {
+          "server":"http://localhost:8091",
+          "bucket":"channel_bucket"
+        }
       }
     }
   }
-}
-```
+  ```
+
 3. Start sg_accel on each node from the command line
-```bash
-sync_gateway /path/to/sync-gateway-config.json
-```
+
+  ```bash
+  sync_gateway /path/to/sync-gateway-config.json
+  ```
 
 Feedback:
 - Capitalization of Sync Gateway accel. Sync Gateway accel vs sg-accel.
