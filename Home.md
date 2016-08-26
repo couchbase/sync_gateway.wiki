@@ -44,3 +44,7 @@ There are also pages for design and implementation questions -- caveat emptor, t
 * [[Rev Tree Storage on Couchbase Server]]
 * [Distributed Index Design](https://github.com/couchbase/sync_gateway/tree/feature/distributed_index/docs/design/channel_index)
 * [OpenID Connect Notes](https://github.com/couchbase/sync_gateway/wiki/OIDC-Notes)
+
+### Deploying
+
+* [[Testfest deployment steps]]
