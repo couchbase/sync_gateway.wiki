@@ -1,1 +1,1 @@
-The content of this wiki page has moved to the [official Couchbase Sync Gateway documentation](http://developer.couchbase.com/documentation/mobile/current/develop/guides/sync-gateway/configuring-ssl/index.htm).
+The content of this wiki page has moved to the [official Couchbase Sync Gateway documentation](http://developer.couchbase.com/documentation/mobile/current/develop/guides/sync-gateway/configuring-ssl/index.html).
