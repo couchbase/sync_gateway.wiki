@@ -112,7 +112,7 @@ New log keys have been introduced in 1.4 for SG/A
 
 sgcollect_info.exe has been updated for 1.4 to capture the base log file defined by the logFilePath property as well as any historical timestamped versions for the base log file.
 
-## General changes to behaviour
+## General changes to behavior
 
 Sync Gateway Accelerator uses CBGT which will create multiple directories in the execution directory with the following naming format:
 
