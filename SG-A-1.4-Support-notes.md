@@ -110,9 +110,45 @@ New log keys have been introduced in 1.4 for SG/A
 
 #### DIndex+
 
-Error getting count:<ERROR> - Unable to get an incremented value from the countKey in CBS
+##### Sync Gateway
+
+Error getting count:<ERROR>
 
 No clock found for channel %s, assuming no entries in index", channelName
+
+getOrCreateReader: Created new reader for channel %s", channelName
+
+getOrCreateReader: Using existing reader for channel %s", channelName
+
+No existing channel clock for key %s:%v.  Using empty channel clock", key, err
+
+Error unmarshalling channel clock for channel %s, clock value %v", k.channelName, value
+
+Unable to find existing channel clock for channel %s - treating as new", k.channelName
+
+Add to channel index [%s], vbNo=%d, isRemoval:%v", b.channelName, entry.VbNo, entry.IsRemoved()
+
+Invalid Range for block [%s] (from, to): (%d, %d).  MinSeq:%d", b.Key(), fromSeq, toSeq, b.value.MinSequence
+
+Invalid Range for block (from, to): (%d, %d).  MinSeq:%d", fromSeq, toSeq, b.minSequence
+
+CAS fail - reapplying changes for hash storage for key: %s
+
+Reattempting stored hash write for key %s:", key
+
+##### Sync Gateway Accelerator
+
+Adding set of %d entries to channel %s", len(entries), k.channelName
+
+Unable to find existing channel clock for channel %s - treating as new", k.channelName
+
+Received #%d after %3dms (%q / %q)", logEntry.Sequence, int(feedLag/time.Millisecond), logEntry.DocID, logEntry.RevID
+
+StaleHeartBeatDetected for node: %v", nodeUuid
+
+Telling CBGT to remove node: %v (kind: %v, cbgt version: %v)", nodeUuid, kind, h.CbgtVersion
+
+
 
 #### ChannelStorage+
 
