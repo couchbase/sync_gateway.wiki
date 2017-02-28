@@ -136,12 +136,19 @@ data-bucket<HASH>.pindex
 The Index bucket contains files with the following key formats, their function is described below:
 
 _idx:blist:p10:A
+
 _idx:block0:p10:A
+
 _idx:chClock:A
+
 _idx:rbClock:p10:A
+
 _idxPartitionMap
+
 _idx_c:_idx_stableSeq:clock-10
+
 _idx_checkpoint:0
+
 _sequence:1
 
 TBC
