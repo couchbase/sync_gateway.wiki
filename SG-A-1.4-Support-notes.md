@@ -210,3 +210,5 @@ TBC
 https://github.com/couchbaselabs/sync-gateway-accel/issues/17
 https://github.com/couchbaselabs/sync-gateway-accel/issues/85
 https://github.com/couchbaselabs/sync-gateway-accel/issues/92
+
+## References
