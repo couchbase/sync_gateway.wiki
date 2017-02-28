@@ -100,6 +100,14 @@ The "logging" object must contain exactly one property called "default" which ha
 "maxbackups" The maximum number of old log files to keep
 "localtime" the timestamp format to use on rotated log files
 
+### New log keys
+New log keys have been introduced in 1.4 for SG/A
+
+ 1. DIndex+
+ 1. ChannelStorage+
+
+
+
 ### gscollect_info.exe
 
 sgcollect_info.exe has been updated for 1.4 to capture the base log file defined by the logFilePath property as well as any historical timestamped versions for the base log file.
