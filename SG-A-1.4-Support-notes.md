@@ -106,6 +106,15 @@ New log keys have been introduced in 1.4 for SG/A
  1. DIndex+
  1. ChannelStorage+
 
+### New Log messages
+
+#### DIndex+
+
+Error getting count:<ERROR> - Unable to get an incremented value from the countKey in CBS
+
+No clock found for channel %s, assuming no entries in index", channelName
+
+#### ChannelStorage+
 
 
 ### gscollect_info.exe
@@ -142,4 +151,3 @@ TBC
 https://github.com/couchbaselabs/sync-gateway-accel/issues/17
 https://github.com/couchbaselabs/sync-gateway-accel/issues/85
 https://github.com/couchbaselabs/sync-gateway-accel/issues/92
-
