@@ -147,45 +147,26 @@ New log keys have been introduced in 1.4 for SG/A
 |------------|--------|-----------|
 |Block full - returning entries as overflow.  #entries:[%d]|||
 |Error adding entries to block. %v|||
-CAS error writing block to database. %v", err
-
-Successfully added set to block. key:[%s] #added:[%d] #overflow:[%d] #pendingRemoval:[%d]",
-		d.Key, len(entries)-len(overflow), len(overflow), len(pendingRemoval)
-
-Error adding entry to block.  key:[%s] error:%v", entry.DocID, err
-
-Index already has entries later than or matching sequence - skipping.  key:[%s] seq:[%d] index_seq[%d] blockKey:[%s]",
-			logEntry.DocID, logEntry.Sequence, clockSequence, d.Key
-
-Error writing block to database. %v", err
-
-Successfully removed set from block. key:[%s] #removed:[%d] #pending:[%d]",
-			d.Key, len(entries)-len(pendingRemoval), len(pendingRemoval)
-
-Error writing block to database. %v", err
-
-Successfully removed entries from block during rollback. key:[%s] #removed:[%d] complete?:[%v]",
-			d.Key, numRemoved, rollbackComplete
-
-Adding block to list. channel:[%s] partition:[%d] index:[%d]", l.channelName, l.partition, nextIndex
-
-Successfully added block to list. channel:[%s] partition:[%d] index:[%d]", l.channelName, l.partition, nextIndex
-
-Creating new block list. channel:[%s] partition:[%d] cas:[%d]", l.channelName, l.partition, l.activeCas
-
-Unexpected error attempting to retrieve active block list.  key:[%s] err:[%v]", l.activeKey, readError
-
-No block found for requested partition range.  channel:[%s] partition:[%d]", r.channelName, r.partitionNo
-
-
+|CAS error writing block to database. %v|||
+|Successfully added set to block. key:[%s] #added:[%d] #overflow:[%d] #pendingRemoval:[%d]|||
+|Error adding entry to block.  key:[%s] error:%v|||
+|Index already has entries later than or matching sequence - skipping.  key:[%s] seq:[%d] index_seq[%d] blockKey:[%s]|||
+|Error writing block to database. %v|||
+|Successfully removed set from block. key:[%s] #removed:[%d] #pending:[%d]|||
+|Error writing block to database. %v|||
+|Successfully removed entries from block during rollback. key:[%s] #removed:[%d] complete?:[%v]|||
+|Adding block to list. channel:[%s] partition:[%d] index:[%d]|||
+|Successfully added block to list. channel:[%s] partition:[%d] index:[%d]|||
+|Creating new block list. channel:[%s] partition:[%d] cas:[%d]|||
+|Unexpected error attempting to retrieve active block list.  key:[%s] err:[%v]|||
+|No block found for requested partition range.  channel:[%s] partition:[%d]|||
 
 ##### Sync Gateway Accelerator
 
-Adding entry set to partition storage.  channel:[%s] partition:[%d] #entries:[%d]", dps.channelName, dps.partitionNo, len(entries)
-
-Block overflow, adding new block. channel:[%s] partition:[%d] block:[%s] count:[%d] #overflow:[%d]",
-			dps.channelName, dps.partitionNo, dps.getActiveBlock().Key, dps.getActiveBlock().Count(), len(overflow)
-
+|Error Mesage|Severity|Description|
+|------------|--------|-----------|
+|Adding entry set to partition storage.  channel:[%s] partition:[%d] #entries:[%d]|||
+|Block overflow, adding new block. channel:[%s] partition:[%d] block:[%s] count:[%d] #overflow:[%d]|||
 
 
 ### gscollect_info.exe
