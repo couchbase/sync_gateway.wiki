@@ -136,3 +136,10 @@ _idx_checkpoint:0
 _sequence:1
 
 TBC
+
+## Issues targeted for 1.4.1 Milestone
+
+https://github.com/couchbaselabs/sync-gateway-accel/issues/17
+https://github.com/couchbaselabs/sync-gateway-accel/issues/85
+https://github.com/couchbaselabs/sync-gateway-accel/issues/92
+
