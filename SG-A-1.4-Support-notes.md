@@ -189,9 +189,13 @@ To debug the majority of issues the following log settings are recommended:
 
 #### log tags/keys 
 
-["",""]
+##### When using channel index
 
-do we need to debug the majority of issues? (Obviously, there will be edge cases where it's reasonable to ask customers to up their logging, but it's good to catch the majority in the first instance)
+["HTTP","DCP","Cache","Cache+","CRUD","Changes"]
+
+##### When using distributed index
+
+["DIndex+","ChannelStorage+","ChannelIndex","DCP"]
 
 #### max log size before rotation
 
