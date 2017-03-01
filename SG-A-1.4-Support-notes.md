@@ -183,6 +183,28 @@ data-bucket<HASH>.pindex
 
 ## Troubleshooting
 
+### Data Collection
+
+To debug the majority of issues the following log settings are recommended:
+
+#### log tags/keys 
+
+["",""]
+
+do we need to debug the majority of issues? (Obviously, there will be edge cases where it's reasonable to ask customers to up their logging, but it's good to catch the majority in the first instance)
+
+#### max log size before rotation
+
+100 MBytes
+
+#### max backups to keep
+
+200
+
+#### Required disk space
+
+20 GBytes
+
 ### Index Bucket files
 
 The Index bucket contains files with the following key formats, their function is described below:
@@ -203,7 +225,6 @@ _idx_checkpoint:0
 
 _sequence:1
 
-TBC
 
 ## Issues targeted for 1.4.1 Milestone
 
