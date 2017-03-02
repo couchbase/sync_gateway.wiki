@@ -110,8 +110,6 @@ New log keys have been introduced in 1.4 for SG/A
 
 #### DIndex+
 
-##### Sync Gateway
-
 |Error Mesage|Severity|Context|
 |------------|--------|-----------|
 |Error getting count:<ERROR>| Warning | Unable to increment bucket based counter |
@@ -126,16 +124,10 @@ New log keys have been introduced in 1.4 for SG/A
 |Invalid Range for block (from, to): (%d, %d).  MinSeq:%d| Warn | Failed range validation against block bounds |
 |CAS fail - reapplying changes for hash storage for key: %s| Info | CAS check failed when writing hash |
 |Reattempting stored hash write for key %s:| Info | hash write retry |
-
-##### Sync Gateway Accelerator
-
-|Error Mesage|Severity|Description|
-|------------|--------|-----------|
-|Adding set of %d entries to channel %s|||
-|Unable to find existing channel clock for channel %s - treating as new|||
-|Received #%d after %3dms (%q / %q)|||
-|StaleHeartBeatDetected for node: %v|||
-|Telling CBGT to remove node: %v (kind: %v, cbgt version: %v)|||
+|Adding set of %d entries to channel %s| Info | Adding set of entries to channel|
+|Received #%d after %3dms (%q / %q)| Info | Channel index writer processing doc revision|
+|StaleHeartBeatDetected for node: %v| Info | CBGT cluster stale heartbeat detected |
+|Telling CBGT to remove node: %v (kind: %v, cbgt version: %v)| Info | removing node with stale heartbeat from CBGT|
 
 
 
@@ -145,28 +137,22 @@ New log keys have been introduced in 1.4 for SG/A
 
 |Error Mesage|Severity|Description|
 |------------|--------|-----------|
-|Block full - returning entries as overflow.  #entries:[%d]|||
-|Error adding entries to block. %v|||
-|CAS error writing block to database. %v|||
-|Successfully added set to block. key:[%s] #added:[%d] #overflow:[%d] #pendingRemoval:[%d]|||
-|Error adding entry to block.  key:[%s] error:%v|||
-|Index already has entries later than or matching sequence - skipping.  key:[%s] seq:[%d] index_seq[%d] blockKey:[%s]|||
-|Error writing block to database. %v|||
-|Successfully removed set from block. key:[%s] #removed:[%d] #pending:[%d]|||
-|Error writing block to database. %v|||
-|Successfully removed entries from block during rollback. key:[%s] #removed:[%d] complete?:[%v]|||
-|Adding block to list. channel:[%s] partition:[%d] index:[%d]|||
-|Successfully added block to list. channel:[%s] partition:[%d] index:[%d]|||
-|Creating new block list. channel:[%s] partition:[%d] cas:[%d]|||
-|Unexpected error attempting to retrieve active block list.  key:[%s] err:[%v]|||
-|No block found for requested partition range.  channel:[%s] partition:[%d]|||
-
-##### Sync Gateway Accelerator
-
-|Error Mesage|Severity|Description|
-|------------|--------|-----------|
-|Adding entry set to partition storage.  channel:[%s] partition:[%d] #entries:[%d]|||
-|Block overflow, adding new block. channel:[%s] partition:[%d] block:[%s] count:[%d] #overflow:[%d]|||
+|Block full - returning entries as overflow.  #entries:[%d]| Info | Block is already full, return all entries as overflow|
+|Error adding entries to block. %v| Warn | Error adding entries - reset the block and return error|
+|CAS error writing block to database. %v| Warn | CAS write failure|
+|Successfully added set to block. key:[%s] #added:[%d] #overflow:[%d] #pendingRemoval:[%d]| Info | Set added successfully |
+|Error adding entry to block.  key:[%s] error:%v| Error | Unable to write entry to dense block |
+|Index already has entries later than or matching sequence - skipping.  key:[%s] seq:[%d] index_seq[%d] blockKey:[%s]| Info | Ensure entry hasn't already been written by another writer|
+|Error writing block to database. %v| Error | Attempting to remove entires from block |
+|Successfully removed set from block. key:[%s] #removed:[%d] #pending:[%d]| Info | completed removing entries from block |
+|Successfully removed entries from block during rollback. key:[%s] #removed:[%d] complete?:[%v]| Info | Completed removing entries during a rollback |
+|Adding block to list. channel:[%s] partition:[%d] index:[%d]| Info | About to add block to list|
+|Successfully added block to list. channel:[%s] partition:[%d] index:[%d]| Info | Completed adding block to list|
+|Creating new block list. channel:[%s] partition:[%d] cas:[%d]| Info | Initialising dense block list |
+|Unexpected error attempting to retrieve active block list.  key:[%s] err:[%v]| Error | Error loading dense block list|
+|No block found for requested partition range.  channel:[%s] partition:[%d]| Warn | Unable to find blocks in the requested range|
+|Adding entry set to partition storage.  channel:[%s] partition:[%d] #entries:[%d]| Info | Adding entry set to partition storage |
+|Block overflow, adding new block. channel:[%s] partition:[%d] block:[%s] count:[%d] #overflow:[%d]| Info | Current channel storage block full |
 
 
 ### gscollect_info.exe
