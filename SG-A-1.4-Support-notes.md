@@ -112,20 +112,20 @@ New log keys have been introduced in 1.4 for SG/A
 
 ##### Sync Gateway
 
-|Error Mesage|Severity|Description|
+|Error Mesage|Severity|Context|
 |------------|--------|-----------|
-|Error getting count:<ERROR>| | |
-|No clock found for channel %s, assuming no entries in index|||
-|getOrCreateReader: Created new reader for channel %s|||
-|getOrCreateReader: Using existing reader for channel %s|||
-|No existing channel clock for key %s:%v. Using empty channel clock|||
-|Error unmarshalling channel clock for channel %s, clock value %v|||
-|Unable to find existing channel clock for channel %s - treating as new|||
-|Add to channel index [%s], vbNo=%d, isRemoval:%v|||
-|Invalid Range for block [%s] (from, to): (%d, %d).  MinSeq:%d|||
-|Invalid Range for block (from, to): (%d, %d).  MinSeq:%d|||
-|CAS fail - reapplying changes for hash storage for key: %s|||
-|Reattempting stored hash write for key %s:|||
+|Error getting count:<ERROR>| Warning | Unable to increment bucket based counter |
+|No clock found for channel %s, assuming no entries in index| Info | Unable to get clock for a given channel |
+|getOrCreateReader: Created new reader for channel %s| Info | no reader found for given channel name |
+|getOrCreateReader: Using existing reader for channel %s| Info | reader found for given channel name |
+|No existing channel clock for key %s:%v. Using empty channel clock| Info | no clock found for given channel name |
+|Error unmarshalling channel clock for channel %s, clock value %v| Warn | failed to unmarshal clock for channel |
+|Unable to find existing channel clock for channel %s - treating as new| Info | no clock found for given channel name |
+|Add to channel index [%s], vbNo=%d, isRemoval:%v| Info | Adding new entry sequence in a cache block |
+|Invalid Range for block [%s] (from, to): (%d, %d).  MinSeq:%d| Warn | Failed range validation against block bounds |
+|Invalid Range for block (from, to): (%d, %d).  MinSeq:%d| Warn | Failed range validation against block bounds |
+|CAS fail - reapplying changes for hash storage for key: %s| Info | CAS check failed when writing hash |
+|Reattempting stored hash write for key %s:| Info | hash write retry |
 
 ##### Sync Gateway Accelerator
 
