@@ -65,8 +65,6 @@ We want Sync Gateway support the OIDC **Authorization Code Flow**.  This is the 
 
 ### 2.1.1 Authorization Code Flow 
 
-The Auth Code flow supports authentication without revealing access/refresh tokens to the end-user, and so is the recommended approach for non-mobile clients (browser/REST API).
-
 ![Auth Code Flow](https://cloud.githubusercontent.com/assets/8866453/15128138/f3b6db9c-15ee-11e6-8ed0-6e209b25fe74.png)
 
 
