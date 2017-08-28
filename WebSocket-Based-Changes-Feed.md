@@ -15,7 +15,7 @@ The client requests WebSockets by setting the `_changes` URL's `feed` query para
 
 ## Specifying options
 
-After the connection opens, the client MUST send a single textual message to the server, specifying the feed options. This message is identical to the body of a regular HTTP POST to `_changes`, i.e. it's a JSON object whose keys are the parameters (for example, `{"since": 112233, "include_docs": true}`)
+After the connection opens, the client MUST send a single textual message to the server, specifying the feed options. This message is identical to the body of a regular HTTP POST to `_changes`, i.e. it's a JSON object whose keys are the parameters (for example, `{"since": 112233, "include_docs": true}`). Depending on which client you use, make sure that options are sent as binary. See https://github.com/couchbase/sync_gateway/issues/2855 for more info.
 
 The client should not send any further messages.
 
