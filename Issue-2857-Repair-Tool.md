@@ -2,10 +2,10 @@ Documentation for the repair tool developed in [Issue #2857](https://github.com/
 
 ### Step: Determine if your Sync Gateway version is affected
 
-If you have one of these versions, you *might* be affected.
+If you have one of these versions, you *might* have been affected, depending on your `revs_limit` parameter value and exact usage.  
 
-1. 1.3.1.2 
-2. 1.4.1.1
+* 1.3.1.2 
+* 1.4.1.1
 
 To verify whether or not you are affected, use the Dry Run mechanism described below.
 
