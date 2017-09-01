@@ -33,9 +33,10 @@ curl -X POST \
 }'
 ```
 
-The response JSON will return the doc id's that would have been repaired by the dry run.
+The response JSON will return:
 
-You can see the actual transformed docs Couchbase Server document named `_sync:repair:dryrun:[key]`.  These docs will auto-delete in 24 hours.
+- The doc IDs that would have been repaired by the dry run.
+- The doc ID of the "dry run doc", which shows what the actual transformed doc will look like when an actual repair takes place.  The doc ID will have the form `_sync:repair:dryrun:[key]`, and will auto-delete in 24 hours.
 
 ### Step: Repair Bucket
 
