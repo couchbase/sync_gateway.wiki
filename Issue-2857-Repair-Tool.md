@@ -80,7 +80,7 @@ And replace **your_doc_id** with a doc that had known issues, and verify that yo
 
 ### Step: Restart Sync Gateway
 
-This is OS dependent
+This is required to flush out any stale values that might be in the Revision Cache.
 
 ### Step: (optional) Restore from backup
 
