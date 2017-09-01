@@ -12,6 +12,7 @@ This is the place to discuss development and contribution to Couchbase Sync Gate
 * [[Bucket Shadowing]]
 * [[Sync Gateway 1.2 Changes]]
 * [[Sync Gateway 1.3 Vendoring Options]]
+* [[Issue 2857 Repair Tool]]
 
 ### Profiling and Monitoring
 
