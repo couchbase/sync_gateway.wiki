@@ -35,6 +35,19 @@ curl -X POST \
 
 The response JSON will return:
 
+```
+[
+    {
+        "dry_run": true,
+        "backup_or_dryrun_doc_id": "_sync:repair:dryrun:data_for_test",
+        "id": "data_for_test",
+        "repair_job_type": [
+            "RepairRevTreeCycles"
+        ]
+    }
+]
+```
+
 - The doc IDs that would have been repaired by the dry run.
 - The doc ID of the "dry run doc", which shows what the actual transformed doc will look like when an actual repair takes place.  The doc ID will have the form `_sync:repair:dryrun:[key]`, and will auto-delete in 24 hours.
 
