@@ -1,16 +1,13 @@
-Documentation for the repair tool developed in [Issue #2857](https://github.com/couchbase/sync_gateway/issues/2857)
-
+Documentation for the repair tool developed in [Issue #2857](https://github.com/couchbase/sync_gateway/issues/2857) to fix issue introduced in [issues #2651](https://github.com/couchbase/sync_gateway/issues/2651).
 
 ### Step: Determine if your Sync Gateway version is affected
 
 If you have one of these versions, you *might* be affected.
 
-* 1.3.1 backport: https://github.com/couchbase/sync_gateway/issues/2690
-        * 1.4.1.1 backport: https://github.com/couchbase/sync_gateway/commit/a3b4cbd16c740639b6a406f13eb715cc2731c3d1
+1. 1.3.1.2 
+2. 1.4.1.1
 
 To verify whether or not you are affected, use the Dry Run mechanism described below.
-
-NOTE: The change that introduced the issue is [issues #2651](https://github.com/couchbase/sync_gateway/issues/2651).
 
 ### Step: Backup your data
 
