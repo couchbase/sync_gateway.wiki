@@ -73,14 +73,18 @@ Expected JSON response:
 
 ```
 [
-    {
-        "id": "data_for_test",
-        "repair_job_type": [
-            "RepairRevTreeCycles"
-        ]
-    }
+    {
+        "dry_run": false,
+        "backup_or_dryrun_doc_id": "_sync:repair:backup:data_for_test",
+        "id": "data_for_test",
+        "repair_job_type": [
+            "RepairRevTreeCycles"
+        ]
+    }
 ]
 ```
+
+* backup_or_dryrun_doc_id will contain the backup copy of the document before it was repaired.  This will auto-delete in 24 hours.
 
 ### Step: Verify
 
