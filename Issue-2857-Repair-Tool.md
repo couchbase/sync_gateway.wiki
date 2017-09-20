@@ -105,3 +105,31 @@ This is required to flush out any stale values that might be in the Revision Cac
 Repaired docs will be backed up in a temporary Couchbase Server document named `_sync:repair:backup:[key]` for 24 hours.
 
 If something goes wrong, you can restore back to the original docs using these backup copies.
+
+### Step: (optional) Additional configuration options
+
+The following optional properties can be set for a repair or dry run.
+
+
+|Property|Description|
+|---|---|
+|`view_query_page_size` | Batch size used when processing results.  Default value is 5000.|
+|`repair_output_ttl_seconds` |Time to retain repair output documents - either dry run docs or repair backups.  If set to zero, these documents are not stored.  Default value is 24 hours.|
+
+Sample curl showing usage of these properties:
+
+```
+curl -X POST \
+  http://localhost:4985/db/_repair \
+  -H 'content-type: application/json' \
+  -d '{
+  "dry_run": true,
+  "view_query_page_size": 10000,
+  "repair_output_ttl_seconds": 3600,
+  "repair_jobs": [
+     {
+     	"type": "RepairRevTreeCycles"
+     }	
+  ]
+}'
+```
