@@ -2,6 +2,7 @@ Welcome to the Sync Gateway wiki!
 
 This is the place to discuss development and contribution to Couchbase Sync Gateway. You'll find pages about coding style and running the tests. There are also pages about experimental features (either things that are still in the design phase, or things that are checked in on a branch.) As the features become adopted into the product, their content will move to [official documentation](http://docs.couchbase.com/sync-gateway/). So think of this wiki as the cutting edge for contributors.
 
+
 ### Documentation
 
 * [README](https://github.com/couchbase/sync_gateway/blob/master/README.md)
@@ -32,10 +33,13 @@ Before you create a pull request, you should [join the mailing list](https://gro
 * [[Profiling]] to identify performance problems
 * [Sign the Contributor License Agreement](http://review.couchbase.org/#/settings/agreements)
 
-### Design Notes
+### Deploying
 
-There are also pages for design and implementation questions -- caveat emptor, these may be obsolete or may never even have been implemented.
+* [[Testfest deployment steps]]
 
+### Developer
+
+* [[Error Wrapping Best Practices]]
 * [[Multi-Channel Replication]]
 * [[Schema]]
 * [[Shared-Nothing Deployment]]
@@ -45,7 +49,3 @@ There are also pages for design and implementation questions -- caveat emptor, t
 * [[Rev Tree Storage on Couchbase Server]]
 * [Distributed Index Design](https://github.com/couchbase/sync_gateway/tree/feature/distributed_index/docs/design/channel_index)
 * [OpenID Connect Notes](https://github.com/couchbase/sync_gateway/wiki/OIDC-Notes)
-
-### Deploying
-
-* [[Testfest deployment steps]]
