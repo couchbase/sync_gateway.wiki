@@ -14,7 +14,8 @@ This doc assumes that:
 
 ## Required steps for Sync Gateway repo
 
-1. Repeat steps 1-4 from the "Required steps for dependent repo", but on the Sync Gateway repo.  You can name the branch the same, or change the issue number in the branch name to match the Sync Gateway issue number.  (just make sure it's clear from the branch name which issue is being addressed)
+1. Repeat steps 1-4 from the "Required steps for dependent repo", but on the Sync Gateway repo.  
+    1. NOTE: you can use the same name for the Sync Gateway branch as you used on the dependent repo, or change the issue number in the branch name to match the Sync Gateway issue number, just make sure it's clear from the branch name which issue is being addressed.  Typically you'll have a single Sync Gateway issue and recycle that issue ID on dependent repos.
 1. Update the `manifest/default.xml` to point to the latest commit of your feature branch for the dependent repo.  From the example above, that would be the latest commit on `feature/issue_3136_blip_compression`.
     1. If you're *adding* a brand new dependency, you will have to make additional changes to `manifest/default.xml` to add a new dependent repo.
 1. Push the updated `manifest/default.xml` to your feature branch on github
