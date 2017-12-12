@@ -10,7 +10,7 @@ This doc assumes that:
 1. Make your changes
 1. Push your branch up to github
 1. If a lot of time has passed between creating the feature branch and the time when you are about to push it, you should do a `git pull --rebase` to rebase your branch off of the latest master branch.
-1. Open a PR against your branch
+1. Open a PR against your branch on the dependent repo
 
 ## Required steps for Sync Gateway repo
 
@@ -19,8 +19,9 @@ This doc assumes that:
 1. Update the `manifest/default.xml` to point to the latest commit of your feature branch for the dependent repo.  From the example above, that would be the latest commit on `feature/issue_3136_blip_compression`.
     1. If you're *adding* a brand new dependency, you will have to make additional changes to `manifest/default.xml` to add a new dependent repo.
 1. Push the updated `manifest/default.xml` to your feature branch on github
-1. A Drone CI build will be kicked off automatically that will build the code and run the unit tests against Walrus
-1. If the Drone CI build succeeds, then assign the PR to a reviewer
+1. Open a PR against your branch on the Sync Gateway repo
+1. A Drone CI build will be kicked off automatically that will build the code and run the unit tests against Walrus.  
+1. If the Drone CI build succeeds, then assign the PR to a reviewer.  (note: the status of the Drone CI build will be in the PR)
 
 ## Optional steps
 
