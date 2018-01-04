@@ -39,7 +39,7 @@ Before you create a pull request, you should [join the mailing list](https://gro
 
 ### Developer
 
-* [[How to submit PR's]]
+* [[How to submit Sync Gateway pull requests]]
 * [[Error Wrapping Best Practices]]
 * [[Multi-Channel Replication]]
 * [[Schema]]
