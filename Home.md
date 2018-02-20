@@ -50,4 +50,4 @@ Before you create a pull request, you should [join the mailing list](https://gro
 * [[Rev Tree Storage on Couchbase Server]]
 * [Distributed Index Design](https://github.com/couchbase/sync_gateway/tree/feature/distributed_index/docs/design/channel_index)
 * [OpenID Connect Notes](https://github.com/couchbase/sync_gateway/wiki/OIDC-Notes)
-* [Couchbase Lite 2.0 Websockets Replication Protocol](https://github.com/couchbase/couchbase-lite-core/wiki/Replication-Protocol)
+* [Couchbase Lite 2.0 Websockets Replication Protocol](https://github.com/couchbase/couchbase-lite-core/blob/master/modules/docs/pages/replication-protocol.adoc)
