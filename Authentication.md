@@ -1,0 +1,1 @@
+The content of this wiki page has moved to the [Authorizing Users](https://developer.couchbase.com/documentation/mobile/current/guides/sync-gateway/authorizing-users/index.html) page.
