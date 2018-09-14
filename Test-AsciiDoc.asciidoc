@@ -1,0 +1,10 @@
+[%hardbreaks]
+
+= Sync Gateway Support FAQ
+:toc: left
+:toclevels: 3
+
+== What does the message "Ignoring duplicate" mean for SG cache?
+
+The 'ignoring duplicate' Cache+ logging occurs when we attempt to process a sequence that's already been processed.  The 'Received deduplicated" logging occurs as James describes - when we see recent sequences that are more recent than Sync Gateway's 'next expected sequence', we log that message and trigger caching
+
